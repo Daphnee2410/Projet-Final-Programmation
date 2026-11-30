@@ -20,36 +20,31 @@ CREATE PROCEDURE sp_AjouterAdherent(
 BEGIN
 
     IF p_nom IS NULL OR TRIM(p_nom) = ''
-       OR p_prenom IS NULL OR TRIM(p_prenom) = ''
-       OR p_adresse IS NULL OR TRIM(p_adresse) = ''
-       OR p_date_naissance IS NULL THEN
+        OR p_prenom IS NULL OR TRIM(p_prenom) = ''
+        OR p_adresse IS NULL OR TRIM(p_adresse) = ''
+        OR p_date_naissance IS NULL THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Tous les champs de l adherent sont obligatoires.';
+            SET MESSAGE_TEXT = 'Tous les champs de l adherent sont obligatoires.';
 
     END IF;
 
     -- L'identifiant et l'age sont generes par le trigger.
-    INSERT INTO Adherent (
-        numero_identification,
-        nom,
-        prenom,
-        adresse,
-        date_naissance
-    )
-    VALUES (
-        '',
-        p_nom,
-        p_prenom,
-        p_adresse,
-        p_date_naissance
-    );
+    INSERT INTO Adherent (numero_identification,
+                          nom,
+                          prenom,
+                          adresse,
+                          date_naissance)
+    VALUES ('',
+            p_nom,
+            p_prenom,
+            p_adresse,
+            p_date_naissance);
 
-    SELECT
-        numero_identification,
-        nom,
-        prenom,
-        age
+    SELECT numero_identification,
+           nom,
+           prenom,
+           age
     FROM Adherent
     WHERE nom = p_nom
       AND prenom = p_prenom
@@ -73,32 +68,29 @@ CREATE PROCEDURE sp_ModifierAdherent(
 )
 BEGIN
 
-    IF NOT EXISTS (
-        SELECT 1
-        FROM Adherent
-        WHERE numero_identification = p_numero_identification
-    ) THEN
+    IF NOT EXISTS (SELECT 1
+                   FROM Adherent
+                   WHERE numero_identification = p_numero_identification) THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Adherent introuvable.';
+            SET MESSAGE_TEXT = 'Adherent introuvable.';
 
     END IF;
 
     IF p_nom IS NULL OR TRIM(p_nom) = ''
-       OR p_prenom IS NULL OR TRIM(p_prenom) = ''
-       OR p_adresse IS NULL OR TRIM(p_adresse) = ''
-       OR p_date_naissance IS NULL THEN
+        OR p_prenom IS NULL OR TRIM(p_prenom) = ''
+        OR p_adresse IS NULL OR TRIM(p_adresse) = ''
+        OR p_date_naissance IS NULL THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Les informations de l adherent sont invalides.';
+            SET MESSAGE_TEXT = 'Les informations de l adherent sont invalides.';
 
     END IF;
 
     UPDATE Adherent
-    SET
-        nom = p_nom,
-        prenom = p_prenom,
-        adresse = p_adresse,
+    SET nom            = p_nom,
+        prenom         = p_prenom,
+        adresse        = p_adresse,
         date_naissance = p_date_naissance
     WHERE numero_identification = p_numero_identification;
 
@@ -120,26 +112,26 @@ CREATE PROCEDURE sp_SupprimerAdherent(
 )
 BEGIN
 
-    IF NOT EXISTS (
-        SELECT 1
-        FROM Adherent
-        WHERE numero_identification = p_numero_identification
-    ) THEN
+    IF NOT EXISTS (SELECT 1
+                   FROM Adherent
+                   WHERE numero_identification = p_numero_identification) THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Impossible de supprimer : adherent introuvable.';
+            SET MESSAGE_TEXT = 'Impossible de supprimer : adherent introuvable.';
 
     END IF;
 
     -- Supprimer les inscriptions une par une
     -- Le trigger AFTER DELETE liberera les places
 
-    DELETE FROM Inscription
+    DELETE
+    FROM Inscription
     WHERE numero_identification = p_numero_identification;
 
     -- Supprimer ensuite l'adherent
 
-    DELETE FROM Adherent
+    DELETE
+    FROM Adherent
     WHERE numero_identification = p_numero_identification;
 
     SELECT 'Adherent supprime avec succes.' AS resultat;
@@ -154,33 +146,29 @@ DROP PROCEDURE IF EXISTS sp_InscrireAdherent$$
 CREATE PROCEDURE sp_InscrireAdherent(
     IN p_numero_identification VARCHAR(20),
     IN p_id_seance INT,
-    IN p_note DECIMAL(2,1)
+    IN p_note DECIMAL(2, 1)
 )
 BEGIN
 
     -- Verifier l'existence de l'adherent.
 
-    IF NOT EXISTS (
-        SELECT 1
-        FROM Adherent
-        WHERE numero_identification = p_numero_identification
-    ) THEN
+    IF NOT EXISTS (SELECT 1
+                   FROM Adherent
+                   WHERE numero_identification = p_numero_identification) THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Adherent introuvable.';
+            SET MESSAGE_TEXT = 'Adherent introuvable.';
 
     END IF;
 
     -- Verifier l'existence de la seance.
 
-    IF NOT EXISTS (
-        SELECT 1
-        FROM Seance
-        WHERE id_seance = p_id_seance
-    ) THEN
+    IF NOT EXISTS (SELECT 1
+                   FROM Seance
+                   WHERE id_seance = p_id_seance) THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Seance introuvable.';
+            SET MESSAGE_TEXT = 'Seance introuvable.';
 
     END IF;
 
@@ -189,23 +177,19 @@ BEGIN
     IF p_note IS NOT NULL AND (p_note < 0 OR p_note > 5) THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'La note doit etre comprise entre 0 et 5.';
+            SET MESSAGE_TEXT = 'La note doit etre comprise entre 0 et 5.';
 
     END IF;
 
     -- Le trigger BEFORE INSERT verifie les places
     -- et les inscriptions multiples.
 
-    INSERT INTO Inscription (
-        numero_identification,
-        id_seance,
-        note
-    )
-    VALUES (
-        p_numero_identification,
-        p_id_seance,
-        p_note
-    );
+    INSERT INTO Inscription (numero_identification,
+                             id_seance,
+                             note)
+    VALUES (p_numero_identification,
+            p_id_seance,
+            p_note);
 
     -- Le trigger AFTER INSERT diminue les places disponibles
 
@@ -227,25 +211,23 @@ BEGIN
 
     -- Verifier l'existence de l'activite.
 
-    IF NOT EXISTS (
-        SELECT 1
-        FROM Activite
-        WHERE id_activite = p_id_activite
-    ) THEN
+    IF NOT EXISTS (SELECT 1
+                   FROM Activite
+                   WHERE id_activite = p_id_activite) THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Activite introuvable.';
+            SET MESSAGE_TEXT = 'Activite introuvable.';
 
     END IF;
 
     -- Verifier les dates.
 
     IF p_date_heure_debut IS NULL
-       OR p_date_heure_fin IS NULL
-       OR p_date_heure_fin <= p_date_heure_debut THEN
+        OR p_date_heure_fin IS NULL
+        OR p_date_heure_fin <= p_date_heure_debut THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Les dates de la seance sont invalides.';
+            SET MESSAGE_TEXT = 'Les dates de la seance sont invalides.';
 
     END IF;
 
@@ -254,34 +236,29 @@ BEGIN
     IF p_places_max IS NULL OR p_places_max <= 0 THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Le nombre de places doit etre positif.';
+            SET MESSAGE_TEXT = 'Le nombre de places doit etre positif.';
 
     END IF;
 
     -- Creer la seance (Au depart, toutes les places sont disponibles)
 
-    INSERT INTO Seance (
-        id_activite,
-        date_heure_debut,
-        date_heure_fin,
-        places_max,
-        places_disponibles
-    )
-    VALUES (
-        p_id_activite,
-        p_date_heure_debut,
-        p_date_heure_fin,
-        p_places_max,
-        p_places_max
-    );
+    INSERT INTO Seance (id_activite,
+                        date_heure_debut,
+                        date_heure_fin,
+                        places_max,
+                        places_disponibles)
+    VALUES (p_id_activite,
+            p_date_heure_debut,
+            p_date_heure_fin,
+            p_places_max,
+            p_places_max);
 
-    SELECT
-        id_seance,
-        id_activite,
-        date_heure_debut,
-        date_heure_fin,
-        places_max,
-        places_disponibles
+    SELECT id_seance,
+           id_activite,
+           date_heure_debut,
+           date_heure_fin,
+           places_max,
+           places_disponibles
     FROM Seance
     WHERE id_seance = LAST_INSERT_ID();
 
