@@ -1,22 +1,22 @@
-﻿using CentreLoisirs.Models;
-using Microsoft.WindowsAppSDK.Runtime.Packages;
-using MySql.Data;
-using MySql.Data.MySqlClient;
-using MySqlX.XDevAPI;
+﻿
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+using CentreLoisirs.Models;
+using MySql.Data.MySqlClient;
 
 namespace CentreLoisirs.Singletons
 {
     internal class DatabaseSingleton
     {
-
         string connectionString;
         ObservableCollection<Adherent> listeAdherents;
 
         static DatabaseSingleton instance = null;
+
         private DatabaseSingleton()
         {
             connectionString = "Server=cours.cegep3r.info;" +
@@ -25,11 +25,10 @@ namespace CentreLoisirs.Singletons
                                "Uid=2463261;" +
                                "Pwd=2463261;";
 
-
             listeAdherents = new ObservableCollection<Adherent>();
         }
 
-        //retourne l’instance du singleton
+        // Retourne l'instance du singleton
         public static DatabaseSingleton getInstance()
         {
             if (instance == null)
@@ -38,37 +37,180 @@ namespace CentreLoisirs.Singletons
             return instance;
         }
 
-        //Propriété qui retourne la liste des clients
+        // Propriete qui retourne la liste des adherents
         public ObservableCollection<Adherent> ListeAdherents => listeAdherents;
 
-        public async Task chargerClients() //charge la liste avec tous les clients
+        // Charge la liste avec tous les adherents
+        public async Task chargerAdherents()
         {
-            List<Client> tempListe = new List<Client>(); //Liste temporaire pour recueillir les données
+            List<Adherent> tempListe = new List<Adherent>();
 
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
+
             commande.Connection = con;
-            commande.CommandText = "Select * from client";
+            commande.CommandText = "SELECT * FROM adherent";
+
             await con.OpenAsync();
+
             using var r = await commande.ExecuteReaderAsync();
+
             while (await r.ReadAsync())
             {
-                int id = r.GetInt32("id");
+                string numeroIdentification = r.GetString("numero_identification");
                 string nom = r.GetString("nom");
                 string prenom = r.GetString("prenom");
-                string email = r.GetString("email");
+                string adresse = r.GetString("adresse");
+                DateTime dateNaissance = r.GetDateTime("date_naissance");
                 int age = r.GetInt32("age");
-                Client client = new Client { Id = id, Nom = nom, Prenom = prenom, Email = email, Age = age };
 
-                tempListe.Add(client);
+                Adherent adherent = new Adherent
+                {
+                    NumeroIdentification = numeroIdentification,
+                    Nom = nom,
+                    Prenom = prenom,
+                    Adresse = adresse,
+                    DateNaissance = dateNaissance,
+                    Age = age
+                };
+
+                tempListe.Add(adherent);
             }
 
-            listeClients.Clear(); //permet de vider la liste avant de la recharger
+            listeAdherents.Clear();
 
-            foreach (Client client in tempListe)
+            foreach (Adherent adherent in tempListe)
+                listeAdherents.Add(adherent);
+        }
+
+        // Retourne le nombre d'adherents
+        public async Task<int> nombreAdherents()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM adherent";
+
+            await con.OpenAsync();
+
+            var res = await commande.ExecuteScalarAsync();
+
+            if (res is not null)
+                return Convert.ToInt32(res);
+            else
+                return 0;
+        }
+
+        // Ajoute un adherent
+        public async Task ajouterAdherent(string nom, string prenom, string adresse, DateTime dateNaissance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "INSERT INTO adherent (numero_identification, nom, prenom, adresse, date_naissance) VALUES ('', @nom, @prenom, @adresse, @dateNaissance)";
+
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@prenom", prenom);
+            commande.Parameters.AddWithValue("@adresse", adresse);
+            commande.Parameters.AddWithValue("@dateNaissance", dateNaissance);
+
+            await con.OpenAsync();
+
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
             {
-                listeClients.Add(client);
+                await chargerAdherents();
             }
+        }
+
+        // Modifie un adherent
+        public async Task modifierAdherent(string numeroIdentification, string nom, string prenom, string adresse, DateTime dateNaissance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "UPDATE adherent SET nom=@nom, prenom=@prenom, adresse=@adresse, date_naissance=@dateNaissance WHERE numero_identification=@numero";
+
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@prenom", prenom);
+            commande.Parameters.AddWithValue("@adresse", adresse);
+            commande.Parameters.AddWithValue("@dateNaissance", dateNaissance);
+
+            await con.OpenAsync();
+
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                await chargerAdherents();
+            }
+        }
+
+        // Supprime un adherent
+        public async Task supprimerAdherent(string numeroIdentification)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM adherent WHERE numero_identification = @numero";
+
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+
+            await con.OpenAsync();
+
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Adherent adherent = listeAdherents.FirstOrDefault(a => a.NumeroIdentification == numeroIdentification);
+
+                if (adherent != null)
+                    listeAdherents.Remove(adherent);
+            }
+        }
+
+        // Recherche un adherent en fonction de son nom
+        public async Task rechercheParNom(string recherche)
+        {
+            List<Adherent> tempListe = new List<Adherent>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM adherent WHERE nom LIKE @recherche";
+
+            commande.Parameters.AddWithValue("@recherche", $"{recherche}%");
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                Adherent adherent = new Adherent
+                {
+                    NumeroIdentification = r.GetString("numero_identification"),
+                    Nom = r.GetString("nom"),
+                    Prenom = r.GetString("prenom"),
+                    Adresse = r.GetString("adresse"),
+                    DateNaissance = r.GetDateTime("date_naissance"),
+                    Age = r.GetInt32("age")
+                };
+
+                tempListe.Add(adherent);
+            }
+
+            listeAdherents.Clear();
+
+            foreach (Adherent adherent in tempListe)
+                listeAdherents.Add(adherent);
         }
     }
 }
