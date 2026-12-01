@@ -76,6 +76,13 @@ namespace CentreLoisirs.Views
                 return;
             }
 
+            if (date > DateTime.Today.AddYears(-18))
+            {
+                txtErreur.Text = "Il faut avoir 18 ans.";
+                txtErreur.Visibility = Visibility.Visible;
+                return;
+            }
+
             if (numeroAdherentAModifier == "")
             {
                 await bd.ajouterAdherent(nom, prenom, adresse, date);
