@@ -9,52 +9,99 @@
     mc:Ignorable="d"
     Loaded="Page_Loaded">
 
-    <Grid Padding="30">
+    <ScrollViewer>
+        <Grid Padding="30">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <TextBlock
-            Text="Gestion des adhérents"
-            FontSize="30"
-            FontWeight="Bold"
-            Margin="0,0,0,20"/>
+            <TextBlock
+                Text="Gestion des adhérents"
+                FontSize="30"
+                FontWeight="Bold"
+                Margin="0,0,0,20"/>
 
-        <Button
-            Grid.Row="1"
-            Content="Actualiser"
-            HorizontalAlignment="Left"
-            Margin="0,0,0,20"
-            Click="btnActualiser_Click"/>
+            <Button
+                Grid.Row="1"
+                Content="Actualiser"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,20"
+                Click="btnActualiser_Click"/>
 
-        <ListView
-    Grid.Row="2"
-    x:Name="listeAdherents">
+            <StackPanel Grid.Row="2" Spacing="10" Margin="0,0,0,25">
 
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Padding="10" Spacing="5">
-                        <TextBlock Text="{Binding Nom}" FontWeight="Bold" FontSize="18"/>
-                        <TextBlock Text="{Binding Prenom}"/>
-                        <TextBlock Text="{Binding NumeroIdentification}"/>
-                        <TextBlock Text="{Binding Adresse}"/>
-                        <TextBlock Text="{Binding Age}"/>
-                    </StackPanel>
-                </DataTemplate>
-            </ListView.ItemTemplate>
+                <TextBlock
+                    Text="Ajouter un adhérent"
+                    FontSize="20"
+                    FontWeight="SemiBold"/>
 
-            <ListView.Header>
+                <TextBox
+                    x:Name="txtNom"
+                    Header="Nom"
+                    PlaceholderText="Entrez le nom"/>
+
+                <TextBox
+                    x:Name="txtPrenom"
+                    Header="Prénom"
+                    PlaceholderText="Entrez le prénom"/>
+
+                <TextBox
+                    x:Name="txtAdresse"
+                    Header="Adresse"
+                    PlaceholderText="Entrez l'adresse"/>
+
+                <CalendarDatePicker
+    x:Name="dateNaissance"
+    Header="Date de naissance"
+    DateFormat="{}{day.integer} {month.full} {year.full}"/>
+
+                <Button
+                    x:Name="btnAjouter"
+                    Content="Ajouter"
+                    HorizontalAlignment="Left"
+                    Click="btnAjouter_Click"/>
+
+                <TextBlock
+                    x:Name="txtErreur"
+                    Foreground="Red"
+                    Visibility="Collapsed"
+                    TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Spacing="10">
+
                 <TextBlock
                     Text="Liste des adhérents"
                     FontSize="20"
-                    FontWeight="SemiBold"
-                    Margin="0,0,0,10"/>
-            </ListView.Header>
+                    FontWeight="SemiBold"/>
 
-        </ListView>
+                <ListView x:Name="listeAdherents">
 
-    </Grid>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Padding="10" Spacing="5">
+                                <TextBlock Text="{Binding Nom}" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="{Binding Prenom}"/>
+                                <TextBlock Text="{Binding NumeroIdentification}"/>
+                                <TextBlock Text="{Binding Adresse}"/>
+                                <TextBlock Text="{Binding Age}"/>
+
+                                <Button
+                                    Content="Modifier"
+                                    HorizontalAlignment="Left"
+                                    Click="btnModifier_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+
+                </ListView>
+
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
 </Page>

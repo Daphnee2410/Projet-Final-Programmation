@@ -1,31 +1,17 @@
+
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 using CentreLoisirs.Models;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CentreLoisirs.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class AdherentsPage : Page
     {
         DatabaseSingleton bd;
+        string numeroAdherentAModifier = "";
+
         public AdherentsPage()
         {
             InitializeComponent();
@@ -43,6 +29,89 @@ namespace CentreLoisirs.Views
         private async void btnActualiser_Click(object sender, RoutedEventArgs e)
         {
             await bd.chargerAdherents();
+        }
+
+        private async void btnAjouter_Click(object sender, RoutedEventArgs e)
+        {
+            string nom = txtNom.Text;
+            string prenom = txtPrenom.Text;
+            string adresse = txtAdresse.Text;
+
+            txtErreur.Visibility = Visibility.Collapsed;
+
+            if (string.IsNullOrWhiteSpace(nom))
+            {
+                txtErreur.Text = "Veuillez entrer le nom de l'adhérent.";
+                txtErreur.Visibility = Visibility.Visible;
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(prenom))
+            {
+                txtErreur.Text = "Veuillez entrer le prénom de l'adhérent.";
+                txtErreur.Visibility = Visibility.Visible;
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(adresse))
+            {
+                txtErreur.Text = "Veuillez entrer l'adresse de l'adhérent.";
+                txtErreur.Visibility = Visibility.Visible;
+                return;
+            }
+
+            if (!dateNaissance.Date.HasValue)
+            {
+                txtErreur.Text = "Veuillez sélectionner une date de naissance.";
+                txtErreur.Visibility = Visibility.Visible;
+                return;
+            }
+
+            DateTime date = dateNaissance.Date.Value.Date;
+
+            if (date > DateTime.Today)
+            {
+                txtErreur.Text = "La date de naissance ne peut pas être dans le futur.";
+                txtErreur.Visibility = Visibility.Visible;
+                return;
+            }
+
+            if (numeroAdherentAModifier == "")
+            {
+                await bd.ajouterAdherent(nom, prenom, adresse, date);
+            }
+            else
+            {
+                await bd.modifierAdherent(numeroAdherentAModifier, nom, prenom, adresse, date);
+            }
+
+            numeroAdherentAModifier = "";
+
+            txtNom.Text = "";
+            txtPrenom.Text = "";
+            txtAdresse.Text = "";
+            dateNaissance.Date = null;
+
+            btnAjouter.Content = "Ajouter";
+
+            await bd.chargerAdherents();
+        }
+
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = (Button)sender;
+
+            Adherent adherent = (Adherent)bouton.DataContext;
+
+            numeroAdherentAModifier = adherent.NumeroIdentification;
+
+            txtNom.Text = adherent.Nom;
+            txtPrenom.Text = adherent.Prenom;
+            txtAdresse.Text = adherent.Adresse;
+
+            dateNaissance.Date = adherent.DateNaissance;
+
+            btnAjouter.Content = "Enregistrer modification";
         }
     }
 }
