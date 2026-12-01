@@ -1,9 +1,11 @@
 
 using System;
+using CentreLoisirs.Models;
 using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using CentreLoisirs.Models;
+using MySql.Data.MySqlClient;
+using MySqlX.XDevAPI;
 
 namespace CentreLoisirs.Views
 {
@@ -120,5 +122,16 @@ namespace CentreLoisirs.Views
 
             btnAjouter.Content = "Enregistrer modification";
         }
+
+        private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = (Button)sender;
+
+            Adherent adherent = (Adherent)bouton.DataContext;
+
+            await bd.supprimerAdherent(adherent.NumeroIdentification);
+        }
+
+
     }
 }

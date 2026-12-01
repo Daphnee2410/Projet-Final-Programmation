@@ -19,11 +19,12 @@ namespace CentreLoisirs.Singletons
 
         private DatabaseSingleton()
         {
+            // Remets ici ta chaîne de connexion locale.
             connectionString = "Server=cours.cegep3r.info;" +
-                               "Port=3306;" +
-                               "Database=a2026_420335-345ri_eq11;" +
-                               "Uid=2463261;" +
-                               "Pwd=2463261;";
+                             "Port=3306;" +
+                             "Database=a2026_420335-345ri_eq11;" +
+                             "Uid=2463261;" +
+                             "Pwd=2463261;";
 
             listeAdherents = new ObservableCollection<Adherent>();
         }

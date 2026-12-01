@@ -94,6 +94,11 @@
                                     Content="Modifier"
                                     HorizontalAlignment="Left"
                                     Click="btnModifier_Click"/>
+                                
+                                <Button
+                                    Content="Supprimer"
+                                    HorizontalAlignment="Left"
+                                    Click="btnSupprimer_Click"/>
                             </StackPanel>
                         </DataTemplate>
                     </ListView.ItemTemplate>
