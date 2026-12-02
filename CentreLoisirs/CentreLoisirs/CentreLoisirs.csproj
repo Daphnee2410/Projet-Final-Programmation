@@ -17,6 +17,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Views\AdherentsPage.xaml" />
+    <None Remove="Views\DetailsAdherent.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -61,6 +62,11 @@
   <ItemGroup>
     <Folder Include="Helpers\" />
     <Folder Include="Singletons\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\DetailsAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\AdherentsPage.xaml">

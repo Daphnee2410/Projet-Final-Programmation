@@ -1,104 +1,115 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="CentreLoisirs.Views.AdherentsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:CentreLoisirs.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    Loaded="Page_Loaded">
+    Loaded="Page_Loaded"
+    mc:Ignorable="d">
 
     <ScrollViewer>
         <Grid Padding="30">
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <TextBlock
-                Text="Gestion des adhérents"
+                Margin="0,0,0,20"
                 FontSize="30"
                 FontWeight="Bold"
-                Margin="0,0,0,20"/>
+                Text="Gestion des adhérents" />
 
             <Button
                 Grid.Row="1"
-                Content="Actualiser"
-                HorizontalAlignment="Left"
                 Margin="0,0,0,20"
-                Click="btnActualiser_Click"/>
+                HorizontalAlignment="Left"
+                Click="btnActualiser_Click"
+                Content="Actualiser" />
 
-            <StackPanel Grid.Row="2" Spacing="10" Margin="0,0,0,25">
+            <StackPanel
+                Grid.Row="2"
+                Margin="0,0,0,25"
+                Spacing="10">
 
                 <TextBlock
-                    Text="Ajouter un adhérent"
                     FontSize="20"
-                    FontWeight="SemiBold"/>
+                    FontWeight="SemiBold"
+                    Text="Ajouter un adhérent" />
 
                 <TextBox
                     x:Name="txtNom"
                     Header="Nom"
-                    PlaceholderText="Entrez le nom"/>
+                    PlaceholderText="Entrez le nom" />
 
                 <TextBox
                     x:Name="txtPrenom"
                     Header="Prénom"
-                    PlaceholderText="Entrez le prénom"/>
+                    PlaceholderText="Entrez le prénom" />
 
                 <TextBox
                     x:Name="txtAdresse"
                     Header="Adresse"
-                    PlaceholderText="Entrez l'adresse"/>
+                    PlaceholderText="Entrez l'adresse" />
 
                 <CalendarDatePicker
-    x:Name="dateNaissance"
-    Header="Date de naissance"
-    DateFormat="{}{day.integer} {month.full} {year.full}"/>
+                    x:Name="dateNaissance"
+                    DateFormat="{}{day.integer} {month.full} {year.full}"
+                    Header="Date de naissance" />
 
                 <Button
                     x:Name="btnAjouter"
-                    Content="Ajouter"
                     HorizontalAlignment="Left"
-                    Click="btnAjouter_Click"/>
+                    Click="btnAjouter_Click"
+                    Content="Ajouter" />
 
                 <TextBlock
                     x:Name="txtErreur"
                     Foreground="Red"
-                    Visibility="Collapsed"
-                    TextWrapping="Wrap"/>
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
             </StackPanel>
 
             <StackPanel Grid.Row="3" Spacing="10">
 
                 <TextBlock
-                    Text="Liste des adhérents"
                     FontSize="20"
-                    FontWeight="SemiBold"/>
+                    FontWeight="SemiBold"
+                    Text="Liste des adhérents" />
 
                 <ListView x:Name="listeAdherents">
 
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Padding="10" Spacing="5">
-                                <TextBlock Text="{Binding Nom}" FontWeight="Bold" FontSize="18"/>
-                                <TextBlock Text="{Binding Prenom}"/>
-                                <TextBlock Text="{Binding NumeroIdentification}"/>
-                                <TextBlock Text="{Binding Adresse}"/>
-                                <TextBlock Text="{Binding Age}"/>
+                                <TextBlock
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    Text="{Binding Nom}" />
+                                <TextBlock Text="{Binding Prenom}" />
+                                <TextBlock Text="{Binding NumeroIdentification}" />
+                                <TextBlock Text="{Binding Adresse}" />
+                                <TextBlock Text="{Binding Age}" />
 
                                 <Button
-                                    Content="Modifier"
                                     HorizontalAlignment="Left"
-                                    Click="btnModifier_Click"/>
-                                
+                                    Click="btnModifier_Click"
+                                    Content="Modifier" />
+
                                 <Button
-                                    Content="Supprimer"
                                     HorizontalAlignment="Left"
-                                    Click="btnSupprimer_Click"/>
+                                    Click="btnSupprimer_Click"
+                                    Content="Supprimer" />
+
+                                <Button
+                                    HorizontalAlignment="Right"
+                                    Click="btnDetails_Click"
+                                    Content="Détails" />
                             </StackPanel>
                         </DataTemplate>
                     </ListView.ItemTemplate>

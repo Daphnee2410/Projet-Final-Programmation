@@ -6,6 +6,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using MySql.Data.MySqlClient;
 using MySqlX.XDevAPI;
+using CentreLoisirs.Models;
+using CentreLoisirs.Views;
 
 namespace CentreLoisirs.Views
 {
@@ -132,6 +134,13 @@ namespace CentreLoisirs.Views
             await bd.supprimerAdherent(adherent.NumeroIdentification);
         }
 
+        private void btnDetails_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = (Button)sender;
+            Adherent adherent = (Adherent)bouton.DataContext;
+
+            Frame.Navigate(typeof(DetailsAdherent), adherent);
+        }
 
     }
 }
