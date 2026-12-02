@@ -342,5 +342,23 @@ namespace CentreLoisirs.Singletons
             await chargerCategories();
         }
 
+        // Modifier une categorie
+        public async Task modifierCategorie(int idCategorie, string nom)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "UPDATE Categorie SET nom = @nom WHERE id_categorie = @id";
+
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@id", idCategorie);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerCategories();
+        }
+
     }
 }

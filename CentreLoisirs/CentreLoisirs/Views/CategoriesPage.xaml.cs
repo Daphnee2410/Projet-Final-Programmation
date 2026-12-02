@@ -27,6 +27,8 @@ namespace CentreLoisirs.Views
     {
         DatabaseSingleton bd;
 
+        int idCategorieAModifier = 0;
+
         public CategoriesPage()
         {
             this.InitializeComponent();
@@ -42,7 +44,6 @@ namespace CentreLoisirs.Views
         }
 
 
-
         private async void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
             string nom = txtNomCategorie.Text.Trim();
@@ -55,19 +56,40 @@ namespace CentreLoisirs.Views
 
             foreach (Categorie categorie in bd.ListeCategories)
             {
-                if (categorie.Nom.ToLower() == nom.ToLower())
+                if (categorie.IdCategorie != idCategorieAModifier &&
+                    categorie.Nom.ToLower() == nom.ToLower())
                 {
                     txtErreur.Text = "Cette catégorie existe déjà.";
                     return;
                 }
             }
 
-            await bd.ajouterCategorie(nom);
+            if (idCategorieAModifier == 0)
+            {
+                await bd.ajouterCategorie(nom);
+            }
+            else
+            {
+                await bd.modifierCategorie(idCategorieAModifier, nom);
+
+                idCategorieAModifier = 0;
+                btnAjouter.Content = "Ajouter";
+            }
 
             txtNomCategorie.Text = "";
             txtErreur.Text = "";
         }
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = (Button)sender;
+            Categorie categorie = (Categorie)bouton.DataContext;
 
+            txtNomCategorie.Text = categorie.Nom;
+            idCategorieAModifier = categorie.IdCategorie;
+
+            btnAjouter.Content = "Enregistrer";
+            txtErreur.Text = "";
+        }
 
     }
 }

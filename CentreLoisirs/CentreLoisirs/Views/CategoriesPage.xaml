@@ -36,7 +36,10 @@
                     Width="250"
                     PlaceholderText="Nom de la catégorie" />
 
-                <Button Click="btnAjouter_Click" Content="Ajouter" />
+                <Button
+                    x:Name="btnAjouter"
+                    Click="btnAjouter_Click"
+                    Content="Ajouter" />
 
             </StackPanel>
 
@@ -49,12 +52,23 @@
 
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel Padding="10">
+
+                    <StackPanel
+                        Padding="10"
+                        Orientation="Horizontal"
+                        Spacing="15">
+
                         <TextBlock
+                            Width="250"
+                            VerticalAlignment="Center"
                             FontSize="20"
                             FontWeight="Bold"
                             Text="{Binding Nom}" />
+
+                        <Button Click="btnModifier_Click" Content="Modifier" />
+
                     </StackPanel>
+
                 </DataTemplate>
             </ListView.ItemTemplate>
 
