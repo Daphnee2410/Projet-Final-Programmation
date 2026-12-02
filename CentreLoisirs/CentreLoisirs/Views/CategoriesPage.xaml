@@ -67,6 +67,8 @@
 
                         <Button Click="btnModifier_Click" Content="Modifier" />
 
+                        <Button Click="btnSupprimer_Click" Content="Supprimer" />
+
                     </StackPanel>
 
                 </DataTemplate>

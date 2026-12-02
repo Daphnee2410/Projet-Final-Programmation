@@ -238,42 +238,6 @@ namespace CentreLoisirs.Singletons
                 listeActivites.Add(nomActivite);
             }
         }
-
-        // Chercher toutes les categories
-        public ObservableCollection<Categorie> ListeCategories { get; set; } = new ObservableCollection<Categorie>();
-
-        public async Task chargerCategories()
-        {
-            List<Categorie> tempListe = new List<Categorie>();
-
-            using MySqlConnection con = new MySqlConnection(connectionString);
-            using MySqlCommand commande = new MySqlCommand();
-
-            commande.Connection = con;
-            commande.CommandText = "SELECT * FROM Categorie ORDER BY nom";
-
-            await con.OpenAsync();
-
-            using var r = await commande.ExecuteReaderAsync();
-
-            while (await r.ReadAsync())
-            {
-                Categorie categorie = new Categorie();
-
-                categorie.IdCategorie = r.GetInt32("id_categorie");
-                categorie.Nom = r.GetString("nom");
-
-                tempListe.Add(categorie);
-            }
-
-            ListeCategories.Clear();
-
-            foreach (Categorie categorie in tempListe)
-            {
-                ListeCategories.Add(categorie);
-            }
-        }
-
         // Chercher toutes les activites
         public ObservableCollection<Activite> ListeActivites { get; set; } = new ObservableCollection<Activite>();
 
@@ -323,6 +287,41 @@ namespace CentreLoisirs.Singletons
             }
         }
 
+
+        // Chercher toutes les categories
+        public ObservableCollection<Categorie> ListeCategories { get; set; } = new ObservableCollection<Categorie>();
+
+        public async Task chargerCategories()
+        {
+            List<Categorie> tempListe = new List<Categorie>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Categorie ORDER BY nom";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                Categorie categorie = new Categorie();
+
+                categorie.IdCategorie = r.GetInt32("id_categorie");
+                categorie.Nom = r.GetString("nom");
+
+                tempListe.Add(categorie);
+            }
+
+            ListeCategories.Clear();
+
+            foreach (Categorie categorie in tempListe)
+            {
+                ListeCategories.Add(categorie);
+            }
+        }
         // Ajouter une categorie
 
         public async Task ajouterCategorie(string nom)
@@ -358,6 +357,30 @@ namespace CentreLoisirs.Singletons
             await commande.ExecuteNonQueryAsync();
 
             await chargerCategories();
+        }
+
+        // Supprimer une categorie
+        public async Task supprimerCategorie(int id)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM Categorie WHERE id_categorie = @id";
+
+            commande.Parameters.AddWithValue("@id", id);
+
+            await con.OpenAsync();
+
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Categorie categorie = ListeCategories.FirstOrDefault(c => c.IdCategorie == id);
+
+                if (categorie != null)
+                    ListeCategories.Remove(categorie);
+            }
         }
 
     }
