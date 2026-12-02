@@ -19,12 +19,12 @@ namespace CentreLoisirs.Singletons
 
         private DatabaseSingleton()
         {
-            // Remets ici ta chaîne de connexion locale.
+            // Chaine de connexion
             connectionString = "Server=cours.cegep3r.info;" +
-                             "Port=3306;" +
-                             "Database=a2026_420335-345ri_eq11;" +
-                             "Uid=2463261;" +
-                             "Pwd=2463261;";
+                 "Port=3306;" +
+                 "Database=a2026_420335-345ri_eq11;" +
+                 "Uid=2463261;" +
+                 "Pwd=2463261;";
 
             listeAdherents = new ObservableCollection<Adherent>();
         }
@@ -38,7 +38,7 @@ namespace CentreLoisirs.Singletons
             return instance;
         }
 
-        // Propriete qui retourne la liste des adherents
+        // Retourne la liste des adherents
         public ObservableCollection<Adherent> ListeAdherents => listeAdherents;
 
         // Charge la liste avec tous les adherents
@@ -122,9 +122,7 @@ namespace CentreLoisirs.Singletons
             int i = await commande.ExecuteNonQueryAsync();
 
             if (i > 0)
-            {
                 await chargerAdherents();
-            }
         }
 
         // Modifie un adherent
@@ -147,9 +145,7 @@ namespace CentreLoisirs.Singletons
             int i = await commande.ExecuteNonQueryAsync();
 
             if (i > 0)
-            {
                 await chargerAdherents();
-            }
         }
 
         // Supprime un adherent
@@ -212,6 +208,35 @@ namespace CentreLoisirs.Singletons
 
             foreach (Adherent adherent in tempListe)
                 listeAdherents.Add(adherent);
+        }
+
+        // Charge les activites auxquelles un adherent a participe
+        public async Task chargerActivitesAdherent(string numeroIdentification, List<string> listeActivites)
+        {
+            listeActivites.Clear();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = "SELECT DISTINCT Activite.nom " +
+                                   "FROM Inscription " +
+                                   "INNER JOIN Seance ON Inscription.id_seance = Seance.id_seance " +
+                                   "INNER JOIN Activite ON Seance.id_activite = Activite.id_activite " +
+                                   "WHERE Inscription.numero_identification = @numero";
+
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                string nomActivite = r.GetString("nom");
+                listeActivites.Add(nomActivite);
+            }
         }
     }
 }

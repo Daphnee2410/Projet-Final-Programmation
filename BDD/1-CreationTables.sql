@@ -123,3 +123,14 @@ CREATE TABLE Inscription
     CONSTRAINT chk_inscription_note
         CHECK (note IS NULL OR (note >= 0 AND note <= 5))
 );
+
+SELECT DISTINCT Activite.nom
+FROM Inscription
+INNER JOIN Seance
+    ON Inscription.id_seance = Seance.id_seance
+INNER JOIN Activite
+    ON Seance.id_activite = Activite.id_activite
+WHERE Inscription.numero_identification = 'AT-2003-205';
+
+SELECT *
+FROM Inscription;
