@@ -238,5 +238,89 @@ namespace CentreLoisirs.Singletons
                 listeActivites.Add(nomActivite);
             }
         }
+
+        public ObservableCollection<Categorie> ListeCategories { get; set; } = new ObservableCollection<Categorie>();
+
+
+        public async Task chargerCategories()
+        {
+            List<Categorie> tempListe = new List<Categorie>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Categorie ORDER BY nom";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                Categorie categorie = new Categorie();
+
+                categorie.IdCategorie = r.GetInt32("id_categorie");
+                categorie.Nom = r.GetString("nom");
+
+                tempListe.Add(categorie);
+            }
+
+            ListeCategories.Clear();
+
+            foreach (Categorie categorie in tempListe)
+            {
+                ListeCategories.Add(categorie);
+            }
+        }
+
+        public ObservableCollection<Activite> ListeActivites { get; set; } = new ObservableCollection<Activite>();
+
+
+        public async Task chargerActivites()
+        {
+            List<Activite> tempListe = new List<Activite>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Activite ORDER BY nom";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                Activite activite = new Activite();
+
+                activite.IdActivite = r.GetInt32("id_activite");
+                activite.Nom = r.GetString("nom");
+
+                if (r["image_url"] == DBNull.Value)
+                {
+                    activite.ImageUrl = "";
+                }
+                else
+                {
+                    activite.ImageUrl = r.GetString("image_url");
+                }
+
+                activite.CoutOrganisation = r.GetDecimal("cout_organisation");
+                activite.PrixVente = r.GetDecimal("prix_vente");
+                activite.IdCategorie = r.GetInt32("id_categorie");
+
+                tempListe.Add(activite);
+            }
+
+            ListeActivites.Clear();
+
+            foreach (Activite activite in tempListe)
+            {
+                ListeActivites.Add(activite);
+            }
+        }
+
     }
 }

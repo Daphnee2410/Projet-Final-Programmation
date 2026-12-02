@@ -15,6 +15,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -24,11 +25,19 @@
             </TitleBar.IconSource>
         </TitleBar>
 
-        <!--
-            The Frame hosts pages for your application content. Add your UI to
-            MainPage.xaml rather than here so you can use Page features such as
-            navigation events and the Loaded lifecycle.
-        -->
-        <Frame x:Name="RootFrame" Grid.Row="1" />
+        <StackPanel
+            Grid.Row="1"
+            Padding="10"
+            Orientation="Horizontal"
+            Spacing="10">
+
+            <Button Click="btnAdherents_Click" Content="Adhérents" />
+
+            <Button Click="btnActivites_Click" Content="Activités" />
+
+        </StackPanel>
+
+        <Frame x:Name="RootFrame" Grid.Row="2" />
+
     </Grid>
 </Window>

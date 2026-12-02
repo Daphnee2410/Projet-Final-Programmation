@@ -25,5 +25,15 @@ namespace CentreLoisirs
             // Navigate the root frame to the main page on startup.
             RootFrame.Navigate(typeof(AdherentsPage));
         }
+
+        private void btnAdherents_Click(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Navigate(typeof(AdherentsPage));
+        }
+
+        private void btnActivites_Click(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Navigate(typeof(ActivitesPage));
+        }
     }
 }
