@@ -23,20 +23,27 @@
             FontWeight="Bold"
             Text="Gestion des catégories" />
 
+
         <StackPanel
             Grid.Row="1"
             Margin="0,0,0,15"
-            Orientation="Horizontal"
-            Spacing="10">
+            Spacing="5">
 
-            <TextBox
-                x:Name="txtNomCategorie"
-                Width="250"
-                PlaceholderText="Nom de la catégorie" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
 
-            <Button Click="btnAjouter_Click" Content="Ajouter" />
+                <TextBox
+                    x:Name="txtNomCategorie"
+                    Width="250"
+                    PlaceholderText="Nom de la catégorie" />
+
+                <Button Click="btnAjouter_Click" Content="Ajouter" />
+
+            </StackPanel>
+
+            <TextBlock x:Name="txtErreur" Foreground="Red" />
 
         </StackPanel>
+
 
         <ListView x:Name="listeCategories" Grid.Row="2">
 

@@ -13,6 +13,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using CentreLoisirs.Models;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -41,17 +42,32 @@ namespace CentreLoisirs.Views
         }
 
 
+
         private async void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNomCategorie.Text))
+            string nom = txtNomCategorie.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(nom))
             {
+                txtErreur.Text = "Veuillez entrer un nom.";
                 return;
             }
 
-            await bd.ajouterCategorie(txtNomCategorie.Text);
+            foreach (Categorie categorie in bd.ListeCategories)
+            {
+                if (categorie.Nom.ToLower() == nom.ToLower())
+                {
+                    txtErreur.Text = "Cette catégorie existe déjà.";
+                    return;
+                }
+            }
+
+            await bd.ajouterCategorie(nom);
 
             txtNomCategorie.Text = "";
+            txtErreur.Text = "";
         }
+
 
     }
 }
