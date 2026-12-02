@@ -7,6 +7,6 @@ namespace CentreLoisirs.Models
     internal class Categorie
     {
         public int IdCategorie { get; set; }
-        public string Nom { get; set; } 
+        public string Nom { get; set; } = "";
     }
 }

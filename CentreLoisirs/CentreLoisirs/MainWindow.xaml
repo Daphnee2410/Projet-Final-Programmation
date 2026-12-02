@@ -35,6 +35,8 @@
 
             <Button Click="btnActivites_Click" Content="Activités" />
 
+            <Button Click="btnCategories_Click" Content="Catégories" />
+
         </StackPanel>
 
         <Frame x:Name="RootFrame" Grid.Row="2" />

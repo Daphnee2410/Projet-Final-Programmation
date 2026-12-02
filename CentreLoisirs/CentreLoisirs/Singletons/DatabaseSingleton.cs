@@ -239,8 +239,8 @@ namespace CentreLoisirs.Singletons
             }
         }
 
+        // Chercher toutes les categories
         public ObservableCollection<Categorie> ListeCategories { get; set; } = new ObservableCollection<Categorie>();
-
 
         public async Task chargerCategories()
         {
@@ -274,6 +274,7 @@ namespace CentreLoisirs.Singletons
             }
         }
 
+        // Chercher toutes les activites
         public ObservableCollection<Activite> ListeActivites { get; set; } = new ObservableCollection<Activite>();
 
 
@@ -320,6 +321,25 @@ namespace CentreLoisirs.Singletons
             {
                 ListeActivites.Add(activite);
             }
+        }
+
+        // Ajouter une categorie
+
+        public async Task ajouterCategorie(string nom)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "INSERT INTO Categorie (nom) VALUES (@nom)";
+
+            commande.Parameters.AddWithValue("@nom", nom);
+
+            await con.OpenAsync();
+
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerCategories();
         }
 
     }

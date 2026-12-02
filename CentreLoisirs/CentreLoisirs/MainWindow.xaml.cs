@@ -35,5 +35,10 @@ namespace CentreLoisirs
         {
             RootFrame.Navigate(typeof(ActivitesPage));
         }
+
+        private void btnCategories_Click(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Navigate(typeof(CategoriesPage));
+        }
     }
 }
