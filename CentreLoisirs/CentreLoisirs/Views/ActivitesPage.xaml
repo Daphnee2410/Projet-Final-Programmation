@@ -15,30 +15,95 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock
+        <StackPanel
+            Grid.Row="0"
             Margin="0,0,0,15"
-            FontSize="28"
-            FontWeight="Bold"
-            Text="Gestion des activités" />
+            Spacing="5">
+
+            <TextBlock
+                FontSize="28"
+                FontWeight="Bold"
+                Text="Gestion des activités" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+
+                <TextBox
+                    x:Name="txtNomActivite"
+                    Width="200"
+                    PlaceholderText="Nom de l'activité" />
+
+                <TextBox
+                    x:Name="txtImageUrl"
+                    Width="200"
+                    PlaceholderText="URL de l'image (facultatif)" />
+
+                <TextBox
+                    x:Name="txtCoutOrganisation"
+                    Width="150"
+                    PlaceholderText="Coût d'organisation" />
+
+                <TextBox
+                    x:Name="txtPrixVente"
+                    Width="150"
+                    PlaceholderText="Prix de vente" />
+
+                <ComboBox
+                    x:Name="cmbCategorie"
+                    Width="180"
+                    DisplayMemberPath="Nom"
+                    PlaceholderText="Catégorie" />
+
+                <Button
+                    x:Name="btnAjouter"
+                    Click="AjouterActivite_Click"
+                    Content="Ajouter" />
+
+            </StackPanel>
+
+            <TextBlock x:Name="txtErreur" Foreground="Red" />
+
+        </StackPanel>
 
         <ListView x:Name="listeActivites" Grid.Row="1">
 
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel Padding="12" Spacing="5">
+                    <Border
+                        Margin="0,0,0,10"
+                        Padding="15"
+                        Background="#2B2B2B"
+                        CornerRadius="8">
 
-                        <TextBlock
-                            FontSize="20"
-                            FontWeight="Bold"
-                            Text="{Binding Nom}" />
+                        <StackPanel Spacing="6">
 
-                        <TextBlock Text="{Binding CoutOrganisation}" />
+                            <TextBlock
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Text="{Binding Nom}" />
 
-                        <TextBlock Text="{Binding PrixVente}" />
+                            <TextBlock FontSize="14" Text="{Binding NomCategorie}" />
 
-                        <TextBlock Text="{Binding IdCategorie}" />
+                            <TextBlock FontSize="14" Text="Note moyenne :" />
 
-                    </StackPanel>
+                            <TextBlock FontSize="14" Text="{Binding NoteMoyenneFormatee}" />
+
+                            <TextBlock FontSize="14" Text="Coût d'organisation :" />
+
+                            <TextBlock FontSize="14" Text="{Binding CoutOrganisationFormate}" />
+
+                            <TextBlock FontSize="14" Text="Prix de vente :" />
+
+
+                            <TextBlock FontSize="14" Text="{Binding PrixVenteFormate}" />
+
+                            <Button Click="btnModifier_Click" Content="Modifier" />
+
+                            <Button Click="btnSupprimer_Click" Content="Supprimer" />
+
+
+                        </StackPanel>
+                    </Border>
+
                 </DataTemplate>
             </ListView.ItemTemplate>
 

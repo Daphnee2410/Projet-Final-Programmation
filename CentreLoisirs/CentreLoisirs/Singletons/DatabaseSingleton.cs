@@ -238,7 +238,7 @@ namespace CentreLoisirs.Singletons
                 listeActivites.Add(nomActivite);
             }
         }
-        // Chercher toutes les activites
+        // Chaarger toutes les activites
         public ObservableCollection<Activite> ListeActivites { get; set; } = new ObservableCollection<Activite>();
 
 
@@ -250,7 +250,27 @@ namespace CentreLoisirs.Singletons
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "SELECT * FROM Activite ORDER BY nom";
+            commande.CommandText = @"
+                                    SELECT 
+                                        Activite.*,
+                                        Categorie.nom AS nom_categorie,
+                                        AVG(Inscription.note) AS note_moyenne
+                                    FROM Activite
+                                    INNER JOIN Categorie
+                                        ON Activite.id_categorie = Categorie.id_categorie
+                                    LEFT JOIN Seance
+                                        ON Activite.id_activite = Seance.id_activite
+                                    LEFT JOIN Inscription
+                                        ON Seance.id_seance = Inscription.id_seance
+                                    GROUP BY 
+                                        Activite.id_activite,
+                                        Activite.nom,
+                                        Activite.image_url,
+                                        Activite.cout_organisation,
+                                        Activite.prix_vente,
+                                        Activite.id_categorie,
+                                        Categorie.nom
+                                    ORDER BY Activite.nom";
 
             await con.OpenAsync();
 
@@ -275,6 +295,16 @@ namespace CentreLoisirs.Singletons
                 activite.CoutOrganisation = r.GetDecimal("cout_organisation");
                 activite.PrixVente = r.GetDecimal("prix_vente");
                 activite.IdCategorie = r.GetInt32("id_categorie");
+                activite.NomCategorie = r.GetString("nom_categorie");
+
+                if (r["note_moyenne"] == DBNull.Value)
+                {
+                    activite.NoteMoyenne = 0;
+                }
+                else
+                {
+                    activite.NoteMoyenne = r.GetDecimal("note_moyenne");
+                }
 
                 tempListe.Add(activite);
             }
@@ -288,7 +318,87 @@ namespace CentreLoisirs.Singletons
         }
 
 
-        // Chercher toutes les categories
+        // Ajouter une activite
+        public async Task ajouterActivite(string nom, string imageUrl, decimal coutOrganisation, decimal prixVente, int idCategorie)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "INSERT INTO Activite (nom, image_url, cout_organisation, prix_vente, id_categorie) VALUES (@nom, @imageUrl, @coutOrganisation, @prixVente, @idCategorie)";
+
+            commande.Parameters.AddWithValue("@nom", nom);
+
+            if (string.IsNullOrWhiteSpace(imageUrl))
+                commande.Parameters.AddWithValue("@imageUrl", DBNull.Value);
+            else
+                commande.Parameters.AddWithValue("@imageUrl", imageUrl);
+
+            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", prixVente);
+            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
+
+            await con.OpenAsync();
+
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerActivites();
+        }
+
+        // Modifier une activite
+        public async Task modifierActivite(int idActivite, string nom, string imageUrl, decimal coutOrganisation, decimal prixVente, int idCategorie)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "UPDATE Activite SET nom = @nom, image_url = @imageUrl, cout_organisation = @coutOrganisation, prix_vente = @prixVente, id_categorie = @idCategorie WHERE id_activite = @id";
+
+            commande.Parameters.AddWithValue("@id", idActivite);
+            commande.Parameters.AddWithValue("@nom", nom);
+
+            if (string.IsNullOrWhiteSpace(imageUrl))
+                commande.Parameters.AddWithValue("@imageUrl", DBNull.Value);
+            else
+                commande.Parameters.AddWithValue("@imageUrl", imageUrl);
+
+            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", prixVente);
+            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
+
+            await con.OpenAsync();
+
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerActivites();
+        }
+
+        // Supprimer une activite
+        public async Task supprimerActivite(int id)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM Activite WHERE id_activite = @id";
+
+            commande.Parameters.AddWithValue("@id", id);
+
+            await con.OpenAsync();
+
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Activite activite = ListeActivites.FirstOrDefault(a => a.IdActivite == id);
+
+                if (activite != null)
+                    ListeActivites.Remove(activite);
+            }
+        }
+
+
+        // Charger toutes les categories
         public ObservableCollection<Categorie> ListeCategories { get; set; } = new ObservableCollection<Categorie>();
 
         public async Task chargerCategories()

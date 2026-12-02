@@ -124,4 +124,5 @@ CREATE TABLE Inscription
         CHECK (note IS NULL OR (note >= 0 AND note <= 5))
 );
 
-SELECT * FROM Categorie;
+SELECT nom, image_url
+FROM Activite;

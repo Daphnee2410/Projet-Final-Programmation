@@ -12,5 +12,31 @@ namespace CentreLoisirs.Models
         public decimal CoutOrganisation { get; set; }
         public decimal PrixVente { get; set; }
         public int IdCategorie { get; set; }
+        public string NomCategorie { get; set; } = "";
+        public decimal NoteMoyenne { get; set; }
+
+        public string NoteMoyenneFormatee
+        {
+            get
+            {
+                return NoteMoyenne.ToString("F1");
+            }
+        }
+
+        public string CoutOrganisationFormate
+        {
+            get
+            {
+                return CoutOrganisation.ToString("F2");
+            }
+        }
+
+        public string PrixVenteFormate
+        {
+            get
+            {
+                return PrixVente.ToString("F2");
+            }
+        }
     }
 }
