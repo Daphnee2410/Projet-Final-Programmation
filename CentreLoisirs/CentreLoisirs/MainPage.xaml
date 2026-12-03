@@ -14,5 +14,77 @@
         Use 'dotnet new winui-page' to create additional pages and navigate to them via
         the Frame in MainWindow (RootFrame).
     -->
+    <Grid>
+
+        <NavigationView
+            x:Name="NavView"
+            IsBackButtonVisible="Collapsed"
+            PaneDisplayMode="Left"
+            IsSettingsVisible="False">
+
+            <NavigationView.Header>
+                <StackPanel>
+                    <TextBlock
+                        Text="Centre de Loisirs"
+                        FontSize="28"
+                        FontWeight="Bold"/>
+
+                    <TextBlock
+                        Text="Gestion des activités et des adhérents"
+                        Opacity="0.7"/>
+                </StackPanel>
+            </NavigationView.Header>
+
+            <NavigationView.MenuItems>
+
+                <NavigationViewItem
+                    Content="Accueil"
+                    Icon="Home"
+                    Tag="Accueil"/>
+
+                <NavigationViewItem
+                    Content="Adhérents"
+                    Icon="Contact"
+                    Tag="Adherents"/>
+
+                <NavigationViewItem
+                    Content="Activités"
+                    Icon="Favorite"
+                    Tag="Activites"/>
+
+                <NavigationViewItem
+                    Content="Séances"
+                    Icon="Calendar"
+                    Tag="Seances"/>
+
+                <NavigationViewItem
+                    Content="Statistiques"
+                    Icon="AllApps"
+                    Tag="Statistiques"/>
+
+                <NavigationViewItem
+                    Content="Exportation CSV"
+                    Icon="Save"
+                    Tag="Exportation"/>
+
+            </NavigationView.MenuItems>
+
+            <NavigationView.FooterMenuItems>
+
+                <NavigationViewItem
+                    Content="Connexion administrateur"
+                    Icon="Admin"
+                    Tag="ConnexionAdmin"/>
+
+                <NavigationViewItem
+                    Content="Déconnexion"
+                    Icon="SignOut"
+                    Tag="Deconnexion"/>
+
+            </NavigationView.FooterMenuItems>
+
+            <Frame x:Name="ContentFrame"/>
+
+        </NavigationView>
     <Grid />
 </Page>
