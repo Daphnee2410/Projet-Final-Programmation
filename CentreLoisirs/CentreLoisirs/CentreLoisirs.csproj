@@ -20,6 +20,8 @@
     <None Remove="Views\AdherentsPage.xaml" />
     <None Remove="Views\CategoriesPage.xaml" />
     <None Remove="Views\DetailsAdherent.xaml" />
+    <None Remove="Views\PageAccueil.xaml" />
+    <None Remove="Views\PageExportation.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -64,6 +66,16 @@
   <ItemGroup>
     <Folder Include="Helpers\" />
     <Folder Include="Singletons\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\PageAccueil.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\PageExportation.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\CategoriesPage.xaml">
