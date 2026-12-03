@@ -8,7 +8,265 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Padding="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+
+        <StackPanel Margin="0,0,0,30">
+
+            <TextBlock
+                    Text="Modifier un adhérent"
+                    FontSize="30"
+                    FontWeight="Bold"/>
+
+            <TextBlock
+                    Text="Mettre à jour les informations d'un adhérent existant."
+                    Opacity="0.7"/>
+
+        </StackPanel>
+
+        <!-- Fiche adhérent -->
+
+        <Border
+                Grid.Row="1"
+                Padding="25"
+                BorderThickness="1"
+                CornerRadius="16">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Numéro d'adhérent -->
+
+                <StackPanel
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,20">
+
+                    <TextBlock Text="Numéro d'adhérent"/>
+
+                    <TextBox
+                            IsReadOnly="True"
+                            Text="ADH-0001"/>
+
+                </StackPanel>
+
+                <!-- Prénom -->
+
+                <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Prénom"/>
+                    <TextBox Text="Jean"/>
+
+                </StackPanel>
+
+                <!-- Nom -->
+
+                <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Nom"/>
+                    <TextBox Text="Tremblay"/>
+
+                </StackPanel>
+
+                <!-- Date de naissance -->
+
+                <StackPanel
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Date de naissance"/>
+                    <DatePicker/>
+
+                </StackPanel>
+
+                <!-- Sexe -->
+
+                <StackPanel
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Sexe"/>
+
+                    <ComboBox SelectedIndex="0">
+
+                        <ComboBoxItem Content="Homme"/>
+                        <ComboBoxItem Content="Femme"/>
+                        <ComboBoxItem Content="Autre"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Téléphone -->
+
+                <StackPanel
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Téléphone"/>
+                    <TextBox Text="(819) 555-1234"/>
+
+                </StackPanel>
+
+                <!-- Courriel -->
+
+                <StackPanel
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Courriel"/>
+                    <TextBox Text="jean.tremblay@email.com"/>
+
+                </StackPanel>
+
+                <!-- Adresse -->
+
+                <StackPanel
+                        Grid.Row="4"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Adresse"/>
+                    <TextBox Text="123 rue Principale"/>
+
+                </StackPanel>
+
+                <!-- Ville -->
+
+                <StackPanel
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Ville"/>
+                    <TextBox Text="Trois-Rivières"/>
+
+                </StackPanel>
+
+                <!-- Code postal -->
+
+                <StackPanel
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Code postal"/>
+                    <TextBox Text="G8Z 1A1"/>
+
+                </StackPanel>
+
+                <!-- Contact d'urgence -->
+
+                <StackPanel
+                        Grid.Row="6"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Contact d'urgence"/>
+                    <TextBox Text="Marie Tremblay"/>
+
+                </StackPanel>
+
+                <!-- Téléphone urgence -->
+
+                <StackPanel
+                        Grid.Row="6"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Téléphone d'urgence"/>
+                    <TextBox Text="(819) 555-5678"/>
+
+                </StackPanel>
+
+                <!-- Statut -->
+
+                <StackPanel
+                        Grid.Row="7"
+                        Grid.ColumnSpan="2">
+
+                    <TextBlock Text="Statut"/>
+
+                    <ToggleSwitch
+                            Header="Adhérent actif"
+                            IsOn="True"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Actions -->
+
+        <Grid
+                Grid.Row="2"
+                Margin="0,25,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+                    Grid.Column="0"
+                    Content="Supprimer l'adhérent"
+                    HorizontalAlignment="Left"/>
+
+            <Button
+                    Grid.Column="1"
+                    Content="Annuler"
+                    Margin="0,0,10,0"
+                    MinWidth="120"/>
+
+            <Button
+                    Grid.Column="2"
+                    Content="Réinitialiser"
+                    Margin="0,0,10,0"
+                    MinWidth="120"/>
+
+            <Button
+                    Grid.Column="3"
+                    Content="Enregistrer les modifications"
+                    MinWidth="220"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+        </Grid>
 
     </Grid>
+
 </Page>

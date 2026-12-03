@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
@@ -21,7 +21,9 @@
     <None Remove="Views\CategoriesPage.xaml" />
     <None Remove="Views\DetailsAdherent.xaml" />
     <None Remove="Views\PageAccueil.xaml" />
+    <None Remove="Views\PageAjoutAdherent.xaml" />
     <None Remove="Views\PageExportation.xaml" />
+    <None Remove="Views\PageModifierAdherent.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -66,6 +68,16 @@
   <ItemGroup>
     <Folder Include="Helpers\" />
     <Folder Include="Singletons\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\PageModifierAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\PageAjoutAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\PageAccueil.xaml">
