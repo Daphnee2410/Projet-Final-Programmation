@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using CentreLoisirs.Views;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -22,7 +23,22 @@ namespace CentreLoisirs
             AppWindow.SetIcon("Assets/AppIcon.ico");
 
             // Navigate the root frame to the main page on startup.
-            RootFrame.Navigate(typeof(MainPage));
+            RootFrame.Navigate(typeof(AdherentsPage));
+        }
+
+        private void btnAdherents_Click(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Navigate(typeof(AdherentsPage));
+        }
+
+        private void btnActivites_Click(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Navigate(typeof(ActivitesPage));
+        }
+
+        private void btnCategories_Click(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Navigate(typeof(CategoriesPage));
         }
     }
 }

@@ -16,7 +16,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="PageAccueil.xaml" />
+    <None Remove="Views\ActivitesPage.xaml" />
+    <None Remove="Views\AdherentsPage.xaml" />
+    <None Remove="Views\CategoriesPage.xaml" />
+    <None Remove="Views\DetailsAdherent.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -56,14 +59,29 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Helpers\" />
-    <Folder Include="Views\" />
     <Folder Include="Singletons\" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageAccueil.xaml">
+    <Page Update="Views\CategoriesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ActivitesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\DetailsAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\AdherentsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

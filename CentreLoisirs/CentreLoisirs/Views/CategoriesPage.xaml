@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="CentreLoisirs.Views.CategoriesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CentreLoisirs.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Loaded="Page_Loaded"
+    mc:Ignorable="d">
+
+
+    <Grid Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Margin="0,0,0,15"
+            FontSize="28"
+            FontWeight="Bold"
+            Text="Gestion des catégories" />
+
+
+        <StackPanel
+            Grid.Row="1"
+            Margin="0,0,0,15"
+            Spacing="5">
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+
+                <TextBox
+                    x:Name="txtNomCategorie"
+                    Width="250"
+                    PlaceholderText="Nom de la catégorie" />
+
+                <Button
+                    x:Name="btnAjouter"
+                    Click="btnAjouter_Click"
+                    Content="Ajouter" />
+
+            </StackPanel>
+
+            <TextBlock x:Name="txtErreur" Foreground="Red" />
+
+        </StackPanel>
+
+
+        <ListView x:Name="listeCategories" Grid.Row="2">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+
+                    <StackPanel
+                        Padding="10"
+                        Orientation="Horizontal"
+                        Spacing="15">
+
+                        <TextBlock
+                            Width="250"
+                            VerticalAlignment="Center"
+                            FontSize="20"
+                            FontWeight="Bold"
+                            Text="{Binding Nom}" />
+
+                        <Button Click="btnModifier_Click" Content="Modifier" />
+
+                        <Button Click="btnSupprimer_Click" Content="Supprimer" />
+
+                    </StackPanel>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+    </Grid>
+
+</Page>

@@ -123,3 +123,6 @@ CREATE TABLE Inscription
     CONSTRAINT chk_inscription_note
         CHECK (note IS NULL OR (note >= 0 AND note <= 5))
 );
+
+SELECT nom, image_url
+FROM Activite;
