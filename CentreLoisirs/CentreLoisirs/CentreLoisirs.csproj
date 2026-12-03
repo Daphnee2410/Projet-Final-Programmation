@@ -18,12 +18,24 @@
   <ItemGroup>
     <None Remove="Views\ActivitesPage.xaml" />
     <None Remove="Views\AdherentsPage.xaml" />
+    <None Remove="Views\AjoutActivitePage.xaml" />
+    <None Remove="Views\AjoutAdminPage.xaml" />
+    <None Remove="Views\AjoutSeancePage.xaml" />
     <None Remove="Views\CategoriesPage.xaml" />
+    <None Remove="Views\ConnexionAdminPage.xaml" />
+    <None Remove="Views\DetailsActivitePage.xaml" />
     <None Remove="Views\DetailsAdherent.xaml" />
+    <None Remove="Views\DetailsSeancePage.xaml" />
+    <None Remove="Views\ExportCSVPage.xaml" />
+    <None Remove="Views\GestionSeancesPage.xaml" />
+    <None Remove="Views\ModifierActivitePage.xaml" />
+    <None Remove="Views\ModifierSeancePage.xaml" />
     <None Remove="Views\PageAccueil.xaml" />
     <None Remove="Views\PageAjoutAdherent.xaml" />
     <None Remove="Views\PageExportation.xaml" />
     <None Remove="Views\PageModifierAdherent.xaml" />
+    <None Remove="Views\ParticipantsSeancePage.xaml" />
+    <None Remove="Views\StatistiquesPage.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -68,6 +80,66 @@
   <ItemGroup>
     <Folder Include="Helpers\" />
     <Folder Include="Singletons\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ExportCSVPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\AjoutAdminPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ConnexionAdminPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\StatistiquesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ParticipantsSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\DetailsSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ModifierSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\AjoutSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\GestionSeancesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\AjoutActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\DetailsActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ModifierActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\PageModifierAdherent.xaml">

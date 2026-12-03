@@ -8,7 +8,245 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Padding="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+
+        <StackPanel>
+
+            <TextBlock
+                    Text="Exportation des données"
+                    FontSize="30"
+                    FontWeight="Bold"/>
+
+            <TextBlock
+                    Text="Exporter les données du système au format CSV."
+                    Opacity="0.7"/>
+
+        </StackPanel>
+
+        <!-- Options d'exportation -->
+
+        <Grid
+                Grid.Row="1"
+                Margin="0,30,0,30">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Données disponibles -->
+
+            <Border
+                    Grid.Column="0"
+                    Margin="0,0,15,0"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel>
+
+                    <TextBlock
+                            Text="Données à exporter"
+                            FontSize="24"
+                            FontWeight="SemiBold"
+                            Margin="0,0,0,20"/>
+
+                    <CheckBox
+                            Content="Adhérents"
+                            IsChecked="True"
+                            Margin="0,5"/>
+
+                    <CheckBox
+                            Content="Activités"
+                            IsChecked="True"
+                            Margin="0,5"/>
+
+                    <CheckBox
+                            Content="Séances"
+                            IsChecked="True"
+                            Margin="0,5"/>
+
+                    <CheckBox
+                            Content="Participants aux séances"
+                            IsChecked="True"
+                            Margin="0,5"/>
+
+                    <CheckBox
+                            Content="Administrateurs"
+                            Margin="0,5"/>
+
+                    <CheckBox
+                            Content="Statistiques"
+                            Margin="0,5"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Paramètres -->
+
+            <Border
+                    Grid.Column="1"
+                    Margin="15,0,0,0"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel>
+
+                    <TextBlock
+                            Text="Paramètres d'exportation"
+                            FontSize="24"
+                            FontWeight="SemiBold"
+                            Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Nom du fichier"/>
+
+                    <TextBox
+                            PlaceholderText="ExportCentreLoisirs.csv"
+                            Margin="0,5,0,15"/>
+
+                    <TextBlock Text="Séparateur"/>
+
+                    <ComboBox
+                            Margin="0,5,0,15"
+                            SelectedIndex="0">
+
+                        <ComboBoxItem Content="Virgule (,)" />
+                        <ComboBoxItem Content="Point-virgule (;)" />
+                        <ComboBoxItem Content="Tabulation" />
+
+                    </ComboBox>
+
+                    <CheckBox
+                            Content="Inclure les en-têtes de colonnes"
+                            IsChecked="True"
+                            Margin="0,5"/>
+
+                    <CheckBox
+                            Content="Inclure uniquement les données actives"
+                            Margin="0,5"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+        <!-- Résumé et actions -->
+
+        <Grid Grid.Row="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Historique -->
+
+            <Border
+                    Grid.Column="0"
+                    Margin="0,0,15,0"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel>
+
+                    <TextBlock
+                            Text="Historique des exportations"
+                            FontSize="24"
+                            FontWeight="SemiBold"
+                            Margin="0,0,0,15"/>
+
+                    <ListView>
+
+                        <ListViewItem>
+                            <TextBlock Text="Export_Adherents_2026-12-03.csv"/>
+                        </ListViewItem>
+
+                        <ListViewItem>
+                            <TextBlock Text="Export_Activites_2026-12-01.csv"/>
+                        </ListViewItem>
+
+                        <ListViewItem>
+                            <TextBlock Text="Export_Complet_2026-11-28.csv"/>
+                        </ListViewItem>
+
+                        <ListViewItem>
+                            <TextBlock Text="Export_Seances_2026-11-20.csv"/>
+                        </ListViewItem>
+
+                    </ListView>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Résumé -->
+
+            <Border
+                    Grid.Column="1"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel>
+
+                    <TextBlock
+                            Text="Actions"
+                            FontSize="24"
+                            FontWeight="SemiBold"
+                            Margin="0,0,0,20"/>
+
+                    <Button
+                            Content="Exporter les données"
+                            Height="50"
+                            Margin="0,0,0,10"
+                            Style="{StaticResource AccentButtonStyle}"/>
+
+                    <Button
+                            Content="Prévisualiser les données"
+                            Height="50"
+                            Margin="0,0,0,10"/>
+
+                    <Button
+                            Content="Réinitialiser les options"
+                            Height="50"/>
+
+                    <Border
+                            Margin="0,20,0,0"
+                            Padding="15"
+                            CornerRadius="10">
+
+                        <StackPanel>
+
+                            <TextBlock
+                                    FontWeight="SemiBold"
+                                    Text="Résumé"/>
+
+                            <TextBlock
+                                    Margin="0,5,0,0"
+                                    Text="Les fichiers CSV peuvent être ouverts dans Excel, LibreOffice Calc ou importés dans une autre application."/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
 
     </Grid>
+
 </Page>

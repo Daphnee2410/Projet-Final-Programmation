@@ -8,7 +8,161 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Padding="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock
+                    Text="Gestion des séances"
+                    FontSize="30"
+                    FontWeight="Bold"/>
+
+                <TextBlock
+                    Text="Planification et gestion des séances d'activités."
+                    Opacity="0.7"/>
+
+            </StackPanel>
+
+            <Button
+                Grid.Column="1"
+                Content="Nouvelle séance"
+                MinWidth="160"/>
+
+        </Grid>
+
+        <!-- Informations de l'activité -->
+
+        <Border
+            Grid.Row="1"
+            Margin="0,20,0,20"
+            Padding="20"
+            BorderThickness="1"
+            CornerRadius="16">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Text="Yoga détente"/>
+
+                    <TextBlock
+                        Text="Bien-être"/>
+
+                    <TextBlock
+                        Margin="0,5,0,0"
+                        Text="25 participants maximum"/>
+
+                </StackPanel>
+
+                <RatingControl
+                    Grid.Column="1"
+                    Value="4.8"
+                    IsReadOnly="True"
+                    VerticalAlignment="Center"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Liste des séances -->
+
+        <ListView Grid.Row="2">
+
+            <ListView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border
+                        Margin="0,0,0,12"
+                        Padding="15"
+                        BorderThickness="1"
+                        CornerRadius="12">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Informations -->
+
+                            <StackPanel>
+
+                                <TextBlock
+                                    FontSize="20"
+                                    FontWeight="Bold"
+                                    Text="Séance #01"/>
+
+                                <TextBlock
+                                    Margin="0,5,0,0"
+                                    Text="Lundi 18h00 à 20h00"/>
+
+                                <TextBlock
+                                    Text="Salle A"/>
+
+                                <TextBlock
+                                    Text="15 janvier 2027"/>
+
+                                <TextBlock
+                                    Margin="0,5,0,0"
+                                    Text="18 participants inscrits"/>
+
+                            </StackPanel>
+
+                            <!-- Actions -->
+
+                            <StackPanel
+                                Grid.Column="1"
+                                Spacing="8">
+
+                                <Button
+                                    Content="Participants"
+                                    MinWidth="120"/>
+
+                                <Button
+                                    Content="Modifier"
+                                    MinWidth="120"/>
+
+                                <Button
+                                    Content="Supprimer"
+                                    MinWidth="120"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </ListView.ItemTemplate>
+
+        </ListView>
 
     </Grid>
+
 </Page>

@@ -8,7 +8,207 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Padding="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titre -->
+
+        <StackPanel Margin="0,0,0,30">
+
+            <TextBlock
+                    Text="Nouvel administrateur"
+                    FontSize="30"
+                    FontWeight="Bold"/>
+
+            <TextBlock
+                    Text="Créer un nouveau compte administrateur."
+                    Opacity="0.7"/>
+
+        </StackPanel>
+
+        <!-- Formulaire -->
+
+        <Border
+                Grid.Row="1"
+                Padding="25"
+                BorderThickness="1"
+                CornerRadius="16">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Prénom -->
+
+                <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Prénom"/>
+
+                    <TextBox
+                            PlaceholderText="Entrer le prénom"/>
+
+                </StackPanel>
+
+                <!-- Nom -->
+
+                <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Nom"/>
+
+                    <TextBox
+                            PlaceholderText="Entrer le nom"/>
+
+                </StackPanel>
+
+                <!-- Nom utilisateur -->
+
+                <StackPanel
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Nom d'utilisateur"/>
+
+                    <TextBox
+                            PlaceholderText="admin01"/>
+
+                </StackPanel>
+
+                <!-- Courriel -->
+
+                <StackPanel
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Courriel"/>
+
+                    <TextBox
+                            PlaceholderText="admin@centreloisirs.ca"/>
+
+                </StackPanel>
+
+                <!-- Mot de passe -->
+
+                <StackPanel
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Mot de passe"/>
+
+                    <PasswordBox />
+
+                </StackPanel>
+
+                <!-- Confirmation -->
+
+                <StackPanel
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Confirmer le mot de passe"/>
+
+                    <PasswordBox />
+
+                </StackPanel>
+
+                <!-- Rôle -->
+
+                <StackPanel
+                        Grid.Row="4"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Rôle"/>
+
+                    <ComboBox>
+
+                        <ComboBoxItem Content="Administrateur"/>
+                        <ComboBoxItem Content="Super administrateur"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Téléphone -->
+
+                <StackPanel
+                        Grid.Row="5"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Téléphone"/>
+
+                    <TextBox
+                            PlaceholderText="(819) 555-1234"/>
+
+                </StackPanel>
+
+                <!-- Actif -->
+
+                <StackPanel
+                        Grid.Row="6"
+                        Grid.ColumnSpan="2">
+
+                    <ToggleSwitch
+                            Header="Compte actif"
+                            IsOn="True"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Boutons -->
+
+        <StackPanel
+                Grid.Row="2"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Spacing="12"
+                Margin="0,25,0,0">
+
+            <Button
+                    Content="Annuler"
+                    MinWidth="120"/>
+
+            <Button
+                    Content="Réinitialiser"
+                    MinWidth="120"/>
+
+            <Button
+                    Content="Créer l'administrateur"
+                    MinWidth="200"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+        </StackPanel>
 
     </Grid>
 </Page>

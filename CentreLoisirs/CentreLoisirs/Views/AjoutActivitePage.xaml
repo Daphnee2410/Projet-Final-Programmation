@@ -8,7 +8,239 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Padding="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titre -->
+
+        <StackPanel Margin="0,0,0,30">
+
+            <TextBlock
+                    Text="Nouvelle activité"
+                    FontSize="30"
+                    FontWeight="Bold"/>
+
+            <TextBlock
+                    Text="Créer une nouvelle activité pour le centre de loisirs."
+                    Opacity="0.7"/>
+
+        </StackPanel>
+
+        <!-- Formulaire -->
+
+        <Border
+                Grid.Row="1"
+                Padding="25"
+                BorderThickness="1"
+                CornerRadius="16">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Nom -->
+
+                <StackPanel
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Nom de l'activité"/>
+
+                    <TextBox
+                            PlaceholderText="Ex. Yoga détente"/>
+
+                </StackPanel>
+
+                <!-- Catégorie -->
+
+                <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Catégorie"/>
+
+                    <ComboBox>
+
+                        <ComboBoxItem Content="Sport"/>
+                        <ComboBoxItem Content="Arts"/>
+                        <ComboBoxItem Content="Bien-être"/>
+                        <ComboBoxItem Content="Loisirs"/>
+                        <ComboBoxItem Content="Formation"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Capacité -->
+
+                <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Capacité maximale"/>
+
+                    <NumberBox
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"/>
+
+                </StackPanel>
+
+                <!-- Description -->
+
+                <StackPanel
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Description"/>
+
+                    <TextBox
+                            Height="120"
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            PlaceholderText="Description détaillée de l'activité"/>
+
+                </StackPanel>
+
+                <!-- Niveau -->
+
+                <StackPanel
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Niveau"/>
+
+                    <ComboBox>
+
+                        <ComboBoxItem Content="Débutant"/>
+                        <ComboBoxItem Content="Intermédiaire"/>
+                        <ComboBoxItem Content="Avancé"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Âge minimum -->
+
+                <StackPanel
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Âge minimum"/>
+
+                    <NumberBox
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"/>
+
+                </StackPanel>
+
+                <!-- Coût -->
+
+                <StackPanel
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        Margin="0,0,15,15">
+
+                    <TextBlock Text="Coût d'inscription ($)"/>
+
+                    <NumberBox
+                            SmallChange="5"
+                            SpinButtonPlacementMode="Inline"/>
+
+                </StackPanel>
+
+                <!-- Durée -->
+
+                <StackPanel
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Margin="15,0,0,15">
+
+                    <TextBlock Text="Durée (semaines)"/>
+
+                    <NumberBox
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"/>
+
+                </StackPanel>
+
+                <!-- Image -->
+
+                <StackPanel
+                        Grid.Row="5"
+                        Grid.ColumnSpan="2"
+                        Margin="0,0,0,15">
+
+                    <TextBlock Text="Image de l'activité"/>
+
+                    <Button
+                            HorizontalAlignment="Left"
+                            Content="Choisir une image"/>
+
+                </StackPanel>
+
+                <!-- Statut -->
+
+                <StackPanel
+                        Grid.Row="6"
+                        Grid.ColumnSpan="2">
+
+                    <ToggleSwitch
+                            Header="Activité active"
+                            IsOn="True"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Boutons -->
+
+        <StackPanel
+                Grid.Row="2"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Spacing="12"
+                Margin="0,25,0,0">
+
+            <Button
+                    Content="Annuler"
+                    MinWidth="120"/>
+
+            <Button
+                    Content="Réinitialiser"
+                    MinWidth="120"/>
+
+            <Button
+                    Content="Enregistrer"
+                    MinWidth="150"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+        </StackPanel>
 
     </Grid>
 </Page>

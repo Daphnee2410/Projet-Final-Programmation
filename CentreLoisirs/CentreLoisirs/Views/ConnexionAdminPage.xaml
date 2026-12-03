@@ -9,6 +9,116 @@
     mc:Ignorable="d">
 
     <Grid>
+        <Border
+            Width="500"
+            Padding="35"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            BorderThickness="1"
+            CornerRadius="20">
+
+            <StackPanel Spacing="18">
+
+                <!-- Icône -->
+
+                <Viewbox
+                    Width="80"
+                    Height="80"
+                    HorizontalAlignment="Center">
+
+                    <FontIcon Glyph="&#xE72E;"/>
+
+                </Viewbox>
+
+                <!-- Titre -->
+
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontSize="32"
+                    FontWeight="Bold"
+                    Text="Connexion Administrateur"/>
+
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    TextAlignment="Center"
+                    Opacity="0.7"
+                    Text="Accédez à l'espace d'administration du Centre de Loisirs."/>
+
+                <!-- Séparateur -->
+
+                <Separator Margin="0,5"/>
+
+                <!-- Nom utilisateur -->
+
+                <TextBox
+                    x:Name="txtNomUtilisateur"
+                    Header="Nom d'utilisateur"
+                    PlaceholderText="Entrez votre nom d'utilisateur"/>
+
+                <!-- Courriel -->
+
+                <TextBox
+                    x:Name="txtCourriel"
+                    Header="Courriel"
+                    PlaceholderText="admin@centreloisirs.ca"/>
+
+                <!-- Mot de passe -->
+
+                <PasswordBox
+                    x:Name="txtMotPasse"
+                    Header="Mot de passe"/>
+
+                <!-- Se souvenir -->
+
+                <CheckBox
+                    Content="Se souvenir de moi"/>
+
+                <!-- Message d'erreur -->
+
+                <TextBlock
+                    x:Name="txtErreur"
+                    Foreground="Red"
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed"/>
+
+                <!-- Boutons -->
+
+                <Button
+                    Height="45"
+                    Content="Connexion"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+                <Button
+                    Content="Mot de passe oublié ?"
+                    HorizontalAlignment="Center"/>
+
+                <!-- Informations -->
+
+                <Border
+                    Margin="0,10,0,0"
+                    Padding="15"
+                    CornerRadius="10">
+
+                    <StackPanel>
+
+                        <TextBlock
+                            FontWeight="SemiBold"
+                            Text="Accès administrateur"/>
+
+                        <TextBlock
+                            Margin="0,5,0,0"
+                            TextWrapping="Wrap"
+                            Opacity="0.7"
+                            Text="Cette section permet la gestion des adhérents, des activités, des séances, des inscriptions, des statistiques et des exportations CSV."/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </Border>
+
 
     </Grid>
 </Page>

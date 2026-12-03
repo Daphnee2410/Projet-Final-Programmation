@@ -8,7 +8,331 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Padding="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock
+                        Text="Détails de l'activité"
+                        FontSize="30"
+                        FontWeight="Bold"/>
+
+                <TextBlock
+                        Text="Consultation des informations de l'activité."
+                        Opacity="0.7"/>
+
+            </StackPanel>
+
+            <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="10">
+
+                <Button Content="Modifier"/>
+
+                <Button Content="Retour"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Bannière activité -->
+
+        <Border
+                Grid.Row="1"
+                Margin="0,25,0,25"
+                Padding="25"
+                BorderThickness="1"
+                CornerRadius="16">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border
+                        Width="150"
+                        Height="150"
+                        CornerRadius="16">
+
+                    <Viewbox>
+
+                        <FontIcon Glyph="&#xE7C3;"/>
+
+                    </Viewbox>
+
+                </Border>
+
+                <StackPanel
+                        Grid.Column="1"
+                        Margin="25,0,0,0"
+                        VerticalAlignment="Center">
+
+                    <TextBlock
+                            Text="Yoga détente"
+                            FontSize="30"
+                            FontWeight="Bold"/>
+
+                    <TextBlock
+                            Text="ACT-0001"
+                            Opacity="0.7"/>
+
+                    <TextBlock
+                            Margin="0,8,0,0"
+                            Text="Bien-être"/>
+
+                    <RatingControl
+                            Margin="0,10,0,0"
+                            Value="4.8"
+                            IsReadOnly="True"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Description -->
+
+        <Border
+                Grid.Row="2"
+                Margin="0,0,0,25"
+                Padding="20"
+                BorderThickness="1"
+                CornerRadius="16">
+
+            <StackPanel>
+
+                <TextBlock
+                        Text="Description"
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Margin="0,0,0,10"/>
+
+                <TextBlock
+                        TextWrapping="Wrap"
+                        Text="Cette activité vise à améliorer la souplesse, la posture et le bien-être général grâce à des séances adaptées aux participants de tous niveaux." />
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- Informations -->
+
+        <Grid Grid.Row="3">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Informations générales -->
+
+            <Border
+                    Grid.Column="0"
+                    Margin="0,0,10,0"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock
+                            Text="Informations générales"
+                            FontSize="22"
+                            FontWeight="SemiBold"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Nom :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="Yoga détente"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Catégorie :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="Bien-être"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Niveau :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="Débutant"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Âge minimum :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="18 ans"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Capacité :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="25 participants"/>
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Tarification -->
+
+            <Border
+                    Grid.Column="1"
+                    Margin="10,0,0,0"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock
+                            Text="Tarification et durée"
+                            FontSize="22"
+                            FontWeight="SemiBold"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Coût :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="75 $" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Durée :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="12 semaines"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Note moyenne :" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="4.8 / 5"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Statut :" FontWeight="SemiBold"/>
+                        <TextBlock
+                                Grid.Column="1"
+                                Text="Active"
+                                Foreground="Green"/>
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Séances associées -->
+
+            <Border
+                    Grid.ColumnSpan="2"
+                    Margin="0,320,0,0"
+                    Padding="20"
+                    BorderThickness="1"
+                    CornerRadius="16">
+
+                <StackPanel>
+
+                    <TextBlock
+                            Text="Séances associées"
+                            FontSize="22"
+                            FontWeight="SemiBold"
+                            Margin="0,0,0,15"/>
+
+                    <ListView>
+
+                        <ListViewItem>
+                            <StackPanel Orientation="Horizontal" Spacing="20">
+
+                                <TextBlock Text="Lundi 18h00"/>
+                                <TextBlock Text="Salle A"/>
+                                <TextBlock Text="20 participants"/>
+
+                            </StackPanel>
+                        </ListViewItem>
+
+                        <ListViewItem>
+                            <StackPanel Orientation="Horizontal" Spacing="20">
+
+                                <TextBlock Text="Mercredi 18h00"/>
+                                <TextBlock Text="Salle A"/>
+                                <TextBlock Text="17 participants"/>
+
+                            </StackPanel>
+                        </ListViewItem>
+
+                        <ListViewItem>
+                            <StackPanel Orientation="Horizontal" Spacing="20">
+
+                                <TextBlock Text="Samedi 09h00"/>
+                                <TextBlock Text="Salle B"/>
+                                <TextBlock Text="22 participants"/>
+
+                            </StackPanel>
+                        </ListViewItem>
+
+                    </ListView>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
 
     </Grid>
 </Page>
