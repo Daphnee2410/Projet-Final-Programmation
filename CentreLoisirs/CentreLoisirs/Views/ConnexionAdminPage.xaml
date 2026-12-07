@@ -44,10 +44,6 @@
                     Opacity="0.7"
                     Text="Accédez à l'espace d'administration du Centre de Loisirs."/>
 
-                <!-- Séparateur -->
-
-                <Separator Margin="0,5"/>
-
                 <!-- Nom utilisateur -->
 
                 <TextBox
@@ -86,6 +82,7 @@
                 <Button
                     Height="45"
                     Content="Connexion"
+                    Click="BtnConnexion_Click"
                     Style="{StaticResource AccentButtonStyle}"/>
 
                 <Button
