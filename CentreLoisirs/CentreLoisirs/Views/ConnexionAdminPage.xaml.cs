@@ -28,7 +28,7 @@ namespace CentreLoisirs.Views
             InitializeComponent();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void BtnConnexion_Click(object sender, RoutedEventArgs e)
         {
 
         }

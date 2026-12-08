@@ -493,5 +493,33 @@ namespace CentreLoisirs.Singletons
             }
         }
 
+        public async Task authentifierAdmin (string motDePasse, string nomUtilisateur)
+        {
+            List<Administrateur> tempAdmin = new List<Administrateur>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Administrateur WHERE nom_utilisateur = @nomUtilisateur";
+
+            commande.Parameters.AddWithValue("@nomUtilisateur", nomUtilisateur);
+            commande.Parameters.AddWithValue("@motDePasse", motDePasse);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                Administrateur administrateur = new Administrateur();
+                administrateur.IdAdministrateur = r.GetInt32("id_adminidtrateur");
+                administrateur.NomUtilisateur = r.GetString("nom_utilisateur");
+                administrateur.MotDePasse = r.GetString("mot_de_passe");
+
+            }
+
+        }
+
     }
 }

@@ -51,13 +51,6 @@
                     Header="Nom d'utilisateur"
                     PlaceholderText="Entrez votre nom d'utilisateur"/>
 
-                <!-- Courriel -->
-
-                <TextBox
-                    x:Name="txtCourriel"
-                    Header="Courriel"
-                    PlaceholderText="admin@centreloisirs.ca"/>
-
                 <!-- Mot de passe -->
 
                 <PasswordBox
