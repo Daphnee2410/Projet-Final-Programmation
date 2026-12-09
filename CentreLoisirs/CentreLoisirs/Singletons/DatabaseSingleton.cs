@@ -58,7 +58,7 @@ namespace CentreLoisirs.Singletons
 
             while (await r.ReadAsync())
             {
-                string numeroIdentification = r.GetString("numero_identification");
+                string numeroIdentification = r.GetString("numero_id");
                 string nom = r.GetString("nom");
                 string prenom = r.GetString("prenom");
                 string adresse = r.GetString("adresse");
