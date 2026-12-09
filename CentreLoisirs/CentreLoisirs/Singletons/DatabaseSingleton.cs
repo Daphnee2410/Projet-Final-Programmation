@@ -806,5 +806,33 @@ namespace CentreLoisirs.Singletons
 
             return liste;
         }
+
+        // Méthode qui retourne l'activité ayant le plus de séances
+        public async Task<string> activiteAvecPlusDeSeances()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT CONCAT(Activite.nom, ' (', COUNT(Seance.id), ' séances)')
+        FROM Activite
+        LEFT JOIN Seance
+            ON Activite.nom = Seance.nom_activite
+        GROUP BY Activite.nom
+        ORDER BY COUNT(Seance.id) DESC, Activite.nom
+        LIMIT 1";
+
+            await con.OpenAsync();
+
+            object resultat = await commande.ExecuteScalarAsync();
+
+            if (resultat != null && resultat != DBNull.Value)
+                return resultat.ToString();
+
+            return "Aucune activité";
+        }
+
     }
 }

@@ -171,6 +171,28 @@
                             Text="Nombre de participants et appréciation moyenne de chaque activité" />
                     </StackPanel>
 
+                    <!--  Activité avec le plus de séances  -->
+                    <Border
+                        Padding="18"
+                        Background="#303642"
+                        CornerRadius="12">
+
+                        <StackPanel Spacing="8">
+
+                            <TextBlock
+                                FontSize="15"
+                                Opacity="0.7"
+                                Text="Activité avec le plus de séances" />
+
+                            <TextBlock
+                                x:Name="txtActivitePlusSeances"
+                                FontSize="21"
+                                FontWeight="Bold"
+                                Text="Chargement..." />
+
+                        </StackPanel>
+                    </Border>
+
                     <ItemsControl x:Name="ListeStatistiquesActivites">
 
                         <ItemsControl.ItemsPanel>
