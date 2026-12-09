@@ -127,6 +127,4 @@ CREATE TABLE Inscription
 SELECT nom, image_url
 FROM Activite;
 
-SELECT DATABASE();
-
-SHOW COLUMNS FROM Adherent;
+SHOW TRIGGERS LIKE 'adherent';

@@ -19,19 +19,18 @@
         <NavigationView
             x:Name="NavView"
             IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
             PaneDisplayMode="Left"
-            IsSettingsVisible="False">
+            SelectionChanged="NavView_SelectionChanged">
 
             <NavigationView.Header>
                 <StackPanel>
                     <TextBlock
-                        Text="Centre de Loisirs"
                         FontSize="28"
-                        FontWeight="Bold"/>
+                        FontWeight="Bold"
+                        Text="Centre de Loisirs" />
 
-                    <TextBlock
-                        Text="Gestion des activités et des adhérents"
-                        Opacity="0.7"/>
+                    <TextBlock Opacity="0.7" Text="Gestion des activités et des adhérents" />
                 </StackPanel>
             </NavigationView.Header>
 
@@ -40,32 +39,37 @@
                 <NavigationViewItem
                     Content="Accueil"
                     Icon="Home"
-                    Tag="Accueil"/>
+                    Tag="Accueil" />
 
                 <NavigationViewItem
                     Content="Adhérents"
                     Icon="Contact"
-                    Tag="Adherents"/>
+                    Tag="Adherents" />
 
                 <NavigationViewItem
                     Content="Activités"
                     Icon="Favorite"
-                    Tag="Activites"/>
+                    Tag="Activites" />
+
+                <NavigationViewItem
+                    Content="Catégories"
+                    Icon="Folder"
+                    Tag="Categories" />
 
                 <NavigationViewItem
                     Content="Séances"
                     Icon="Calendar"
-                    Tag="Seances"/>
+                    Tag="Seances" />
 
                 <NavigationViewItem
                     Content="Statistiques"
                     Icon="AllApps"
-                    Tag="Statistiques"/>
+                    Tag="Statistiques" />
 
                 <NavigationViewItem
                     Content="Exportation CSV"
                     Icon="Save"
-                    Tag="Exportation"/>
+                    Tag="Exportation" />
 
             </NavigationView.MenuItems>
 
@@ -74,17 +78,17 @@
                 <NavigationViewItem
                     Content="Connexion administrateur"
                     Icon="Admin"
-                    Tag="ConnexionAdmin"/>
+                    Tag="ConnexionAdmin" />
 
                 <NavigationViewItem
                     Content="Déconnexion"
                     Icon="SwitchApps"
-                    Tag="Deconnexion"/>
+                    Tag="Deconnexion" />
 
             </NavigationView.FooterMenuItems>
 
-            <Frame x:Name="ContentFrame"/>
+            <Frame x:Name="ContentFrame" />
 
         </NavigationView>
-    </Grid >
+    </Grid>
 </Page>

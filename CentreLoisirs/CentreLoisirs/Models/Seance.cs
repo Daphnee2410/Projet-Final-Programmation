@@ -8,9 +8,9 @@ namespace CentreLoisirs.Models
     {
         public int IdSeance { get; set; }
         public int IdActivite { get; set; }
-        public short Date_heure_debut { get; set; }
-        public short Date_heure_fin { get; set; }
-        public int PlaceMax { get; set; }
-        public int PlaceDispo { get; set; }
+        public DateTime DateHeureDebut { get; set; }
+        public DateTime DateHeureFin { get; set; }
+        public int PlacesMax { get; set; }
+        public int PlacesDisponibles { get; set; }
     }
 }
