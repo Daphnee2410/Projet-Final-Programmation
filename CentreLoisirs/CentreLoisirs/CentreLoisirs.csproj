@@ -32,7 +32,6 @@
     <None Remove="Views\ModifierSeancePage.xaml" />
     <None Remove="Views\PageAccueil.xaml" />
     <None Remove="Views\PageAjoutAdherent.xaml" />
-    <None Remove="Views\PageExportation.xaml" />
     <None Remove="Views\PageModifierAdherent.xaml" />
     <None Remove="Views\ParticipantsSeancePage.xaml" />
     <None Remove="Views\StatistiquesPage.xaml" />
@@ -153,11 +152,6 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\PageAccueil.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Views\PageExportation.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

@@ -1,13 +1,15 @@
 
 using System;
 using CentreLoisirs.Models;
+using CentreLoisirs.Models;
 using CentreLoisirs.Singletons;
+using CentreLoisirs.Views;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using MySql.Data.MySqlClient;
 using MySqlX.XDevAPI;
-using CentreLoisirs.Models;
-using CentreLoisirs.Views;
+using Windows.Storage;
+using CentreLoisirs;
 
 namespace CentreLoisirs.Views
 {
@@ -140,6 +142,33 @@ namespace CentreLoisirs.Views
             Adherent adherent = (Adherent)bouton.DataContext;
 
             Frame.Navigate(typeof(DetailsAdherent), adherent);
+        }
+
+        private async void btnExporterCSV_Click(object sender, RoutedEventArgs e)
+        {
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
+
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+
+            picker.SuggestedFileName = "Adherents";
+            picker.FileTypeChoices.Add("CSV", new List<string>() { ".csv" });
+
+            StorageFile fichier = await picker.PickSaveFileAsync();
+
+            if (fichier != null)
+            {
+                List<string> lignes = new List<string>();
+
+                lignes.Add("NumeroIdentification;Nom;Prenom;Adresse;DateNaissance;Age");
+
+                foreach (Adherent adherent in bd.ListeAdherents)
+                {
+                    lignes.Add(adherent.ToString());
+                }
+
+                await FileIO.WriteLinesAsync(fichier, lignes);
+            }
         }
 
     }

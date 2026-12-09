@@ -6,5 +6,6 @@ namespace CentreLoisirs
 {
     internal class GestionFenetre
     {
+        public static MainWindow FenetrePrincipale { get; set; }
     }
 }

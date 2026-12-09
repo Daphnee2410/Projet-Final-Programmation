@@ -11,6 +11,7 @@ namespace CentreLoisirs
         public MainWindow()
         {
             InitializeComponent();
+            GestionFenetre.FenetrePrincipale = this;
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);

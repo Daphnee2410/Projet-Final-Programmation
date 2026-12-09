@@ -25,12 +25,23 @@
                 FontWeight="Bold"
                 Text="Gestion des adhérents" />
 
-            <Button
+            <StackPanel
                 Grid.Row="1"
-                Margin="0,0,0,20"
-                HorizontalAlignment="Left"
-                Click="btnActualiser_Click"
-                Content="Actualiser" />
+                Orientation="Horizontal"
+                Spacing="10"
+                Margin="0,0,0,20">
+
+                <Button
+                    HorizontalAlignment="Left"
+                    Click="btnActualiser_Click"
+                    Content="Actualiser" />
+
+                <Button
+                    HorizontalAlignment="Left"
+                    Click="btnExporterCSV_Click"
+                    Content="Exporter CSV" />
+
+            </StackPanel>
 
             <StackPanel
                 Grid.Row="2"
