@@ -6,11 +6,6 @@ using CentreLoisirs.Views;
 
 namespace CentreLoisirs
 {
-    /// <summary>
-    /// The application window. This hosts a Frame that displays pages. Add your
-    /// UI and logic to MainPage.xaml / MainPage.xaml.cs instead of here so you
-    /// can use Page features such as navigation events and the Loaded lifecycle.
-    /// </summary>
     public sealed partial class MainWindow : Window
     {
         public MainWindow()
@@ -22,23 +17,8 @@ namespace CentreLoisirs
 
             AppWindow.SetIcon("Assets/AppIcon.ico");
 
-            // Navigate the root frame to the main page on startup.
-            RootFrame.Navigate(typeof(AdherentsPage));
-        }
-
-        private void btnAdherents_Click(object sender, RoutedEventArgs e)
-        {
-            RootFrame.Navigate(typeof(AdherentsPage));
-        }
-
-        private void btnActivites_Click(object sender, RoutedEventArgs e)
-        {
-            RootFrame.Navigate(typeof(ActivitesPage));
-        }
-
-        private void btnCategories_Click(object sender, RoutedEventArgs e)
-        {
-            RootFrame.Navigate(typeof(CategoriesPage));
+            // Méthode qui affiche le menu principal au démarrage
+            RootFrame.Navigate(typeof(MainPage));
         }
     }
 }
