@@ -29,7 +29,7 @@ namespace CentreLoisirs.Views
             InitializeComponent();
         }
 
-        private async Task BtnConnexion_Click(object sender, RoutedEventArgs e)
+        private async void BtnConnexion_Click(object sender, RoutedEventArgs e)
         {
             string nomUtilisateur = txtNomUtilisateur.Text.Trim();
             string motDePasse = txtMotPasse.Password;

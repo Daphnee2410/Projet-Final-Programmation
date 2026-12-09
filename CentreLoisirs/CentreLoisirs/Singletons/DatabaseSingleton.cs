@@ -493,15 +493,13 @@ namespace CentreLoisirs.Singletons
             }
         }
 
-        public async Task authentifierAdmin (string motDePasse, string nomUtilisateur)
+        public async Task<Administrateur?> authentifierAdmin(string nomUtilisateur, string motDePasse)
         {
-            List<Administrateur> tempAdmin = new List<Administrateur>();
-
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "SELECT * FROM Administrateur WHERE nom_utilisateur = @nomUtilisateur";
+            commande.CommandText = "SELECT * FROM Administrateur WHERE nom_utilisateur = @nomUtilisateur AND mot_de_passe = @motDePasse";
 
             commande.Parameters.AddWithValue("@nomUtilisateur", nomUtilisateur);
             commande.Parameters.AddWithValue("@motDePasse", motDePasse);
@@ -510,15 +508,18 @@ namespace CentreLoisirs.Singletons
 
             using var r = await commande.ExecuteReaderAsync();
 
-            while (await r.ReadAsync())
+            if (await r.ReadAsync())
             {
                 Administrateur administrateur = new Administrateur();
+
                 administrateur.IdAdministrateur = r.GetInt32("id_adminidtrateur");
                 administrateur.NomUtilisateur = r.GetString("nom_utilisateur");
                 administrateur.MotDePasse = r.GetString("mot_de_passe");
 
+                return administrateur;
             }
 
+            return null;
         }
 
     }
