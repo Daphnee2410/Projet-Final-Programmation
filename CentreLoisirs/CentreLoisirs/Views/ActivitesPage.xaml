@@ -58,6 +58,11 @@
                     Click="AjouterActivite_Click"
                     Content="Ajouter" />
 
+                <Button
+                    x:Name="btnExporterCSV"
+                    Click="btnExporterCSV_Click"
+                    Content="Exporter CSV" />
+
             </StackPanel>
 
             <TextBlock x:Name="txtErreur" Foreground="Red" />

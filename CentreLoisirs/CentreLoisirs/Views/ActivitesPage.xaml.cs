@@ -14,6 +14,8 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Windows.Storage;
+using CentreLoisirs;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -130,6 +132,33 @@ namespace CentreLoisirs.Views
             Activite activite = (Activite)bouton.DataContext;
 
             await bd.supprimerActivite(activite.IdActivite);
+        }
+
+        private async void btnExporterCSV_Click(object sender, RoutedEventArgs e)
+        {
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
+
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+
+            picker.SuggestedFileName = "Activites";
+            picker.FileTypeChoices.Add("CSV", new List<string>() { ".csv" });
+
+            StorageFile fichier = await picker.PickSaveFileAsync();
+
+            if (fichier != null)
+            {
+                List<string> lignes = new List<string>();
+
+                lignes.Add("IdActivite;Nom;ImageUrl;CoutOrganisation;PrixVente;IdCategorie;NomCategorie;NoteMoyenne");
+
+                foreach (Activite activite in bd.ListeActivites)
+                {
+                    lignes.Add(activite.ToString());
+                }
+
+                await FileIO.WriteLinesAsync(fichier, lignes);
+            }
         }
 
     }
