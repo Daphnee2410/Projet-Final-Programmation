@@ -59,12 +59,12 @@ namespace CentreLoisirs.Singletons
             {
                 Adherent adherent = new Adherent
                 {
-                    NumeroIdentification = r.GetString("numero_identification"),
+                    NumeroIdentification = r.GetString("numero_id"),
                     Nom = r.GetString("nom"),
                     Prenom = r.GetString("prenom"),
                     Adresse = r.GetString("adresse"),
                     DateNaissance = r.GetDateTime("date_naissance"),
-                    Age = r.GetInt32("age")
+                    Age = r["age"] == DBNull.Value ? 0 : Convert.ToInt32(r["age"])
                 };
 
                 tempListe.Add(adherent);
@@ -185,12 +185,12 @@ namespace CentreLoisirs.Singletons
             {
                 Adherent adherent = new Adherent
                 {
-                    NumeroIdentification = r.GetString("numero_identification"),
+                    NumeroIdentification = r.GetString("numero_id"),
                     Nom = r.GetString("nom"),
                     Prenom = r.GetString("prenom"),
                     Adresse = r.GetString("adresse"),
                     DateNaissance = r.GetDateTime("date_naissance"),
-                    Age = r.GetInt32("age")
+                    Age = r["age"] == DBNull.Value ? 0 : Convert.ToInt32(r["age"])
                 };
 
                 tempListe.Add(adherent);
@@ -202,7 +202,7 @@ namespace CentreLoisirs.Singletons
                 listeAdherents.Add(adherent);
         }
 
-        // Methode qui charge les activites auxquelles un adherent a participe
+        // Méthode qui charge les activités auxquelles un adhérent a participé
         public async Task chargerActivitesAdherent(string numeroIdentification, List<string> listeActivites)
         {
             listeActivites.Clear();
@@ -211,11 +211,13 @@ namespace CentreLoisirs.Singletons
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "SELECT DISTINCT Activite.nom " +
-                                   "FROM Inscription " +
-                                   "INNER JOIN Seance ON Inscription.id_seance = Seance.id_seance " +
-                                   "INNER JOIN Activite ON Seance.id_activite = Activite.id_activite " +
-                                   "WHERE Inscription.numero_identification = @numero";
+
+            commande.CommandText = @"
+        SELECT DISTINCT Seance.nom_activite
+        FROM Inscription
+        INNER JOIN Seance
+            ON Inscription.seance_id = Seance.id
+        WHERE Inscription.numero_adherent = @numero";
 
             commande.Parameters.AddWithValue("@numero", numeroIdentification);
 
@@ -225,7 +227,7 @@ namespace CentreLoisirs.Singletons
 
             while (await r.ReadAsync())
             {
-                string nomActivite = r.GetString("nom");
+                string nomActivite = r.GetString("nom_activite");
                 listeActivites.Add(nomActivite);
             }
         }
@@ -243,24 +245,24 @@ namespace CentreLoisirs.Singletons
 
             commande.Connection = con;
             commande.CommandText = @"
-                SELECT Activite.*,
-                       Categorie.nom AS nom_categorie,
-                       AVG(Inscription.note) AS note_moyenne
-                FROM Activite
-                INNER JOIN Categorie
-                    ON Activite.id_categorie = Categorie.id_categorie
-                LEFT JOIN Seance
-                    ON Activite.id_activite = Seance.id_activite
-                LEFT JOIN Inscription
-                    ON Seance.id_seance = Inscription.id_seance
-                GROUP BY Activite.id_activite,
-                         Activite.nom,
-                         Activite.image_url,
-                         Activite.cout_organisation,
-                         Activite.prix_vente,
-                         Activite.id_categorie,
-                         Categorie.nom
-                ORDER BY Activite.nom";
+    SELECT Activite.*,
+           Categorie.nom AS nom_categorie,
+           AVG(Inscription.note_du_client) AS note_moyenne
+    FROM Activite
+    INNER JOIN Categorie
+        ON Activite.id_categorie = Categorie.id_categorie
+    LEFT JOIN Seance
+        ON Activite.nom = Seance.nom_activite
+    LEFT JOIN Inscription
+        ON Seance.id = Inscription.seance_id
+    GROUP BY Activite.id_activite,
+             Activite.nom,
+             Activite.image_url,
+             Activite.cout_organisation,
+             Activite.prix_vente,
+             Activite.id_categorie,
+             Categorie.nom
+    ORDER BY Activite.nom";
 
             await con.OpenAsync();
 
