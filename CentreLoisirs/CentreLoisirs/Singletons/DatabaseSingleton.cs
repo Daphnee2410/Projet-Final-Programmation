@@ -834,5 +834,43 @@ namespace CentreLoisirs.Singletons
             return "Aucune activité";
         }
 
+        // Méthode qui charge le prix moyen par activité pour chaque participant
+        public async Task<ObservableCollection<PrixMoyenActiviteParticipant>> chargerPrixMoyenActivites()
+        {
+            ObservableCollection<PrixMoyenActiviteParticipant> liste =
+                new ObservableCollection<PrixMoyenActiviteParticipant>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT *
+        FROM vue_prix_moyen_activite_participant
+        ORDER BY nom_activite, nom_adherent";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                PrixMoyenActiviteParticipant prix =
+                    new PrixMoyenActiviteParticipant
+                    {
+                        NomActivite = r.GetString("nom_activite"),
+                        NumeroAdherent = r.GetString("numero_adherent"),
+                        Prenom = r.GetString("prenom"),
+                        NomAdherent = r.GetString("nom_adherent"),
+                        PrixMoyen = Convert.ToDecimal(r["prix_moyen"])
+                    };
+
+                liste.Add(prix);
+            }
+
+            return liste;
+        }
+
     }
 }
