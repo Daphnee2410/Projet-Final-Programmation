@@ -1,95 +1,65 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="CentreLoisirs.Views.GestionSeancesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:CentreLoisirs.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
     <Grid Padding="24">
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- En-tête -->
+        <!--  En-tête  -->
 
-        <Grid>
+        <Grid Margin="0,0,0,20">
 
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel>
+            <StackPanel Spacing="5">
 
                 <TextBlock
-                    Text="Gestion des séances"
                     FontSize="30"
-                    FontWeight="Bold"/>
+                    FontWeight="Bold"
+                    Text="Gestion des séances" />
 
-                <TextBlock
-                    Text="Planification et gestion des séances d'activités."
-                    Opacity="0.7"/>
+                <TextBlock Opacity="0.7" Text="Planification et gestion des séances d'activités." />
 
             </StackPanel>
 
             <Button
                 Grid.Column="1"
-                Content="Nouvelle séance"
-                MinWidth="160"/>
+                Height="42"
+                MinWidth="160"
+                Content="Nouvelle séance" />
 
         </Grid>
 
-        <!-- Informations de l'activité -->
+        <!--  Liste dynamique des séances  -->
 
-        <Border
+        <ListView
+            x:Name="SeancesListView"
             Grid.Row="1"
-            Margin="0,20,0,20"
-            Padding="20"
-            BorderThickness="1"
-            CornerRadius="16">
+            HorizontalContentAlignment="Stretch"
+            Background="Transparent"
+            SelectionMode="None">
 
-            <Grid>
-
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <StackPanel>
-
-                    <TextBlock
-                        FontSize="22"
-                        FontWeight="SemiBold"
-                        Text="Yoga détente"/>
-
-                    <TextBlock
-                        Text="Bien-être"/>
-
-                    <TextBlock
-                        Margin="0,5,0,0"
-                        Text="25 participants maximum"/>
-
-                </StackPanel>
-
-                <RatingControl
-                    Grid.Column="1"
-                    Value="4.8"
-                    IsReadOnly="True"
-                    VerticalAlignment="Center"/>
-
-            </Grid>
-
-        </Border>
-
-        <!-- Liste des séances -->
-
-        <ListView Grid.Row="2">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Background" Value="Transparent" />
+                </Style>
+            </ListView.ItemContainerStyle>
 
             <ListView.ItemTemplate>
 
@@ -97,59 +67,58 @@
 
                     <Border
                         Margin="0,0,0,12"
-                        Padding="15"
+                        Padding="20"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                         BorderThickness="1"
                         CornerRadius="12">
 
                         <Grid>
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <!-- Informations -->
+                            <!--  Informations  -->
 
-                            <StackPanel>
+                            <StackPanel VerticalAlignment="Center" Spacing="7">
 
                                 <TextBlock
-                                    FontSize="20"
+                                    FontSize="22"
                                     FontWeight="Bold"
-                                    Text="Séance #01"/>
+                                    Text="{Binding NomActivite}" />
+
+                                <TextBlock
+                                    FontSize="13"
+                                    Opacity="0.7"
+                                    Text="{Binding IdSeance}" />
+
+                                <TextBlock Text="{Binding DateHeureDebut}" />
+
+                                <TextBlock Text="{Binding DateHeureFin}" />
 
                                 <TextBlock
                                     Margin="0,5,0,0"
-                                    Text="Lundi 18h00 à 20h00"/>
+                                    FontWeight="SemiBold"
+                                    Text="{Binding NombreParticipants}" />
 
-                                <TextBlock
-                                    Text="Salle A"/>
-
-                                <TextBlock
-                                    Text="15 janvier 2027"/>
-
-                                <TextBlock
-                                    Margin="0,5,0,0"
-                                    Text="18 participants inscrits"/>
+                                <TextBlock Opacity="0.7" Text="{Binding PlacesDisponibles}" />
 
                             </StackPanel>
 
-                            <!-- Actions -->
+                            <!--  Actions  -->
 
                             <StackPanel
                                 Grid.Column="1"
+                                VerticalAlignment="Center"
                                 Spacing="8">
 
-                                <Button
-                                    Content="Participants"
-                                    MinWidth="120"/>
+                                <Button MinWidth="120" Content="Participants" />
 
-                                <Button
-                                    Content="Modifier"
-                                    MinWidth="120"/>
+                                <Button MinWidth="120" Content="Modifier" />
 
-                                <Button
-                                    Content="Supprimer"
-                                    MinWidth="120"/>
+                                <Button MinWidth="120" Content="Supprimer" />
 
                             </StackPanel>
 

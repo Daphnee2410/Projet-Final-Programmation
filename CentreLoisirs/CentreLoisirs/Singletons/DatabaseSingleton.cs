@@ -467,7 +467,9 @@ namespace CentreLoisirs.Singletons
         // Liste qui contient toutes les seances
         public ObservableCollection<Seance> ListeSeances { get; set; } = new ObservableCollection<Seance>();
 
-        // Methode qui charge toutes les seances
+
+
+        // Méthode qui charge toutes les séances
         public async Task chargerSeances()
         {
             List<Seance> tempListe = new List<Seance>();
@@ -476,7 +478,8 @@ namespace CentreLoisirs.Singletons
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "SELECT * FROM Seance ORDER BY date_heure_debut";
+
+            commande.CommandText = "SELECT * FROM Seance ORDER BY date, heure";
 
             await con.OpenAsync();
 
@@ -484,14 +487,21 @@ namespace CentreLoisirs.Singletons
 
             while (await r.ReadAsync())
             {
+                DateTime date = r.GetDateTime("date");
+                TimeSpan heure = TimeSpan.Parse(r["heure"].ToString());
+                int duree = r.GetInt32("duree_minutes");
+                int placesMax = r.GetInt32("nb_place_max");
+                int participants = r.GetInt32("nb_place_occupe");
+
                 Seance seance = new Seance
                 {
-                    IdSeance = r.GetInt32("id_seance"),
-                    IdActivite = r.GetInt32("id_activite"),
-                    DateHeureDebut = r.GetDateTime("date_heure_debut"),
-                    DateHeureFin = r.GetDateTime("date_heure_fin"),
-                    PlacesMax = r.GetInt32("places_max"),
-                    PlacesDisponibles = r.GetInt32("places_disponibles")
+                    IdSeance = r.GetInt32("id"),
+                    NomActivite = r.GetString("nom_activite"),
+                    DateHeureDebut = date.Date.Add(heure),
+                    DateHeureFin = date.Date.Add(heure).AddMinutes(duree),
+                    PlacesMax = placesMax,
+                    PlacesDisponibles = placesMax - participants,
+                    NombreParticipants = participants
                 };
 
                 tempListe.Add(seance);
@@ -500,8 +510,11 @@ namespace CentreLoisirs.Singletons
             ListeSeances.Clear();
 
             foreach (Seance seance in tempListe)
+            {
                 ListeSeances.Add(seance);
+            }
         }
+
 
         // Methode qui ajoute une seance
         public async Task ajouterSeance(int idActivite, DateTime dateHeureDebut, DateTime dateHeureFin, int placesMax)
