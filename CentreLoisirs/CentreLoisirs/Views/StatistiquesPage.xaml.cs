@@ -37,6 +37,11 @@ namespace CentreLoisirs.Views
 
                 ListeStatistiquesActivites.ItemsSource =
     await db.chargerStatistiquesActivites();
+
+                // Charger les prix moyens par participant
+                ListePrixMoyenActivites.ItemsSource =
+                    await db.chargerPrixMoyenActivites();
+
             }
             catch (Exception ex)
             {

@@ -264,6 +264,70 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
+                    <!--  Prix moyen par participant  -->
+                    <StackPanel Margin="0,25,0,0" Spacing="15">
+
+                        <StackPanel Spacing="5">
+                            <TextBlock
+                                FontSize="23"
+                                FontWeight="Bold"
+                                Text="Prix moyen par participant" />
+
+                            <TextBlock
+                                FontSize="14"
+                                Opacity="0.65"
+                                Text="Prix moyen des activités pour chaque adhérent inscrit" />
+                        </StackPanel>
+
+                        <ItemsControl x:Name="ListePrixMoyenActivites">
+
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid
+                                        ItemHeight="145"
+                                        ItemWidth="350"
+                                        Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Border
+                                        Margin="5"
+                                        Padding="18"
+                                        Background="#383E4B"
+                                        CornerRadius="12">
+
+                                        <StackPanel Spacing="9">
+
+                                            <TextBlock
+                                                FontSize="17"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding NomActivite}" />
+
+                                            <TextBlock FontSize="14" Text="{Binding NomComplet}" />
+
+                                            <TextBlock
+                                                FontSize="12"
+                                                Opacity="0.65"
+                                                Text="{Binding NumeroAdherent}" />
+                                            <TextBlock
+                                                FontSize="15"
+                                                FontWeight="Bold"
+                                                Foreground="#70C7A0"
+                                                Text="{Binding PrixMoyenFormate}" />
+
+                                        </StackPanel>
+                                    </Border>
+
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
+
+
                 </StackPanel>
             </Border>
 
