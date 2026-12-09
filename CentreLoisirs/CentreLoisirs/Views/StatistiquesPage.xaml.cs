@@ -1,4 +1,3 @@
-
 using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -22,6 +21,15 @@ namespace CentreLoisirs.Views
             {
                 DatabaseSingleton db = DatabaseSingleton.getInstance();
 
+                await new ContentDialog
+                {
+                    Title = "Test",
+                    Content = "La page charge correctement les statistiques.",
+                    CloseButtonText = "OK",
+                    XamlRoot = this.XamlRoot
+                }.ShowAsync();
+
+
                 int adherents = await db.nombreAdherents();
                 int activites = await db.nombreActivites();
                 int seances = await db.nombreSeances();
@@ -31,6 +39,9 @@ namespace CentreLoisirs.Views
                 txtNombreActivites.Text = activites.ToString();
                 txtNombreSeances.Text = seances.ToString();
                 txtNombreInscriptions.Text = inscriptions.ToString();
+
+                ListeStatistiquesActivites.ItemsSource =
+    await db.chargerStatistiquesActivites();
             }
             catch (Exception ex)
             {
