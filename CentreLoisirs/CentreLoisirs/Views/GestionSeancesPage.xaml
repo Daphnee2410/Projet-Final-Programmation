@@ -111,9 +111,15 @@
                                 VerticalAlignment="Center"
                                 Spacing="8">
 
-                                <Button MinWidth="120" Content="Participants" />
+                                <Button
+                                    MinWidth="120"
+                                    Click="BtnParticipants_Click"
+                                    Content="Participants" />
 
-                                <Button MinWidth="120" Content="Modifier" />
+                                <Button
+                                    MinWidth="120"
+                                    Click="BtnModifier_Click"
+                                    Content="Modifier" />
 
                                 <Button
                                     MinWidth="120"

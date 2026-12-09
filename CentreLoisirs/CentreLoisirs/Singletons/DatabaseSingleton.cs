@@ -507,7 +507,7 @@ namespace CentreLoisirs.Singletons
         // Liste qui contient toutes les seances
         public ObservableCollection<Seance> ListeSeances { get; set; } = new ObservableCollection<Seance>();
 
-        // Méthode qui charge toutes les séances
+        // Méthode qui charge toutes les séances et leur nombre réel de participants
         public async Task chargerSeances()
         {
             List<Seance> tempListe = new List<Seance>();
@@ -517,7 +517,24 @@ namespace CentreLoisirs.Singletons
 
             commande.Connection = con;
 
-            commande.CommandText = "SELECT * FROM Seance ORDER BY date, heure";
+            commande.CommandText = @"
+        SELECT Seance.id,
+               Seance.date,
+               Seance.heure,
+               Seance.duree_minutes,
+               Seance.nb_place_max,
+               Seance.nom_activite,
+               COUNT(Inscription.id) AS participants
+        FROM Seance
+        LEFT JOIN Inscription
+            ON Seance.id = Inscription.seance_id
+        GROUP BY Seance.id,
+                 Seance.date,
+                 Seance.heure,
+                 Seance.duree_minutes,
+                 Seance.nb_place_max,
+                 Seance.nom_activite
+        ORDER BY Seance.date, Seance.heure";
 
             await con.OpenAsync();
 
@@ -527,9 +544,10 @@ namespace CentreLoisirs.Singletons
             {
                 DateTime date = r.GetDateTime("date");
                 TimeSpan heure = TimeSpan.Parse(r["heure"].ToString());
+
                 int duree = r.GetInt32("duree_minutes");
                 int placesMax = r.GetInt32("nb_place_max");
-                int participants = r.GetInt32("nb_place_occupe");
+                int participants = Convert.ToInt32(r["participants"]);
 
                 Seance seance = new Seance
                 {
@@ -552,7 +570,6 @@ namespace CentreLoisirs.Singletons
                 ListeSeances.Add(seance);
             }
         }
-
 
         // Méthode qui ajoute une séance
         public async Task ajouterSeance(string nomActivite, DateTime dateHeureDebut, DateTime dateHeureFin, int placesMax)
@@ -651,6 +668,57 @@ namespace CentreLoisirs.Singletons
             }
 
             return null;
+        }
+
+        // Méthode qui charge les participants d'une séance
+        public async Task<List<Adherent>> chargerParticipants(int idSeance)
+        {
+            List<Adherent> participants = new List<Adherent>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT Adherent.numero_id,
+               Adherent.nom,
+               Adherent.prenom,
+               Adherent.adresse,
+               Adherent.date_naissance,
+               Adherent.age,
+               Inscription.note_du_client
+        FROM Inscription
+        INNER JOIN Adherent
+            ON Inscription.numero_adherent = Adherent.numero_id
+        WHERE Inscription.seance_id = @idSeance
+        ORDER BY Adherent.nom, Adherent.prenom";
+
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                Adherent adherent = new Adherent
+                {
+                    NumeroIdentification = r.GetString("numero_id"),
+                    Nom = r.GetString("nom"),
+                    Prenom = r.GetString("prenom"),
+                    Adresse = r.GetString("adresse"),
+                    DateNaissance = r.GetDateTime("date_naissance"),
+                    Age = r["age"] == DBNull.Value ? 0 : Convert.ToInt32(r["age"]),
+                    Note = r["note_du_client"] == DBNull.Value
+                        ? null
+                        : Convert.ToInt32(r["note_du_client"])
+                };
+
+                participants.Add(adherent);
+            }
+
+            return participants;
         }
     }
 }

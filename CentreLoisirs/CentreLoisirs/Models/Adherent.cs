@@ -17,6 +17,8 @@ namespace CentreLoisirs.Models
         {
             return $"{NumeroIdentification};{Nom};{Prenom};{Adresse};{DateNaissance:yyyy-MM-dd};{Age}";
         }
+
+        public int? Note { get; set; }
     }
 
 }
