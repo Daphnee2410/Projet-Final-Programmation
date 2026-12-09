@@ -1,31 +1,49 @@
+
+using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CentreLoisirs.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class StatistiquesPage : Page
     {
         public StatistiquesPage()
         {
             InitializeComponent();
+
+            Loaded += StatistiquesPage_Loaded;
+        }
+
+        // Méthode qui charge les statistiques lorsque la page est ouverte
+        private async void StatistiquesPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                DatabaseSingleton db = DatabaseSingleton.getInstance();
+
+                int adherents = await db.nombreAdherents();
+                int activites = await db.nombreActivites();
+                int seances = await db.nombreSeances();
+                int inscriptions = await db.nombreInscriptions();
+
+                txtNombreAdherents.Text = adherents.ToString();
+                txtNombreActivites.Text = activites.ToString();
+                txtNombreSeances.Text = seances.ToString();
+                txtNombreInscriptions.Text = inscriptions.ToString();
+            }
+            catch (Exception ex)
+            {
+                ContentDialog erreur = new ContentDialog
+                {
+                    Title = "Erreur",
+                    Content = ex.Message,
+                    CloseButtonText = "OK",
+                    XamlRoot = this.XamlRoot
+                };
+
+                await erreur.ShowAsync();
+            }
         }
     }
 }

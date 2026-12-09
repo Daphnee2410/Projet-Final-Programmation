@@ -95,7 +95,48 @@ namespace CentreLoisirs.Singletons
                 return 0;
         }
 
-        // Methode qui ajoute un adherent
+        // Méthode qui retourne le nombre d'activités
+        public async Task<int> nombreActivites()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM activite";
+
+            await con.OpenAsync();
+
+            return Convert.ToInt32(await commande.ExecuteScalarAsync());
+        }
+
+        // Méthode qui retourne le nombre de séances
+        public async Task<int> nombreSeances()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM seance";
+
+            await con.OpenAsync();
+
+            return Convert.ToInt32(await commande.ExecuteScalarAsync());
+        }
+
+        // Méthode qui retourne le nombre d'inscriptions
+        public async Task<int> nombreInscriptions()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM inscription";
+
+            await con.OpenAsync();
+
+            return Convert.ToInt32(await commande.ExecuteScalarAsync());
+        }
+
         // Méthode qui ajoute un adhérent
         public async Task ajouterAdherent(string nom, string prenom, string adresse, DateTime dateNaissance)
         {
@@ -719,6 +760,51 @@ namespace CentreLoisirs.Singletons
             }
 
             return participants;
+        }
+
+        // Méthode qui charge le nombre de participants et la note moyenne par activité
+        public async Task<ObservableCollection<StatistiqueActivite>> chargerStatistiquesActivites()
+        {
+            ObservableCollection<StatistiqueActivite> liste =
+                new ObservableCollection<StatistiqueActivite>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT
+            Activite.nom,
+            COUNT(Inscription.id) AS nombre_participants,
+            AVG(Inscription.note_du_client) AS note_moyenne
+        FROM Activite
+        LEFT JOIN Seance
+            ON Activite.nom = Seance.nom_activite
+        LEFT JOIN Inscription
+            ON Seance.id = Inscription.seance_id
+        GROUP BY Activite.nom
+        ORDER BY Activite.nom";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                StatistiqueActivite statistique = new StatistiqueActivite
+                {
+                    NomActivite = r.GetString("nom"),
+                    NombreParticipants = Convert.ToInt32(r["nombre_participants"]),
+                    NoteMoyenne = r["note_moyenne"] == DBNull.Value
+                        ? 0
+                        : Convert.ToDecimal(r["note_moyenne"])
+                };
+
+                liste.Add(statistique);
+            }
+
+            return liste;
         }
     }
 }
