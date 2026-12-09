@@ -358,6 +358,69 @@
                     </Border>
 
 
+                    <!--  Moyenne des participants par mois  -->
+                    <StackPanel Margin="0,25,0,0" Spacing="15">
+
+                        <StackPanel Spacing="5">
+                            <TextBlock
+                                FontSize="23"
+                                FontWeight="Bold"
+                                Text="Moyenne des participants par mois" />
+
+                            <TextBlock
+                                FontSize="14"
+                                Opacity="0.65"
+                                Text="Nombre moyen de participants aux séances pour chaque mois" />
+                        </StackPanel>
+
+                        <ItemsControl x:Name="ListeMoyenneParticipantsMois">
+
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid
+                                        ItemHeight="110"
+                                        ItemWidth="250"
+                                        Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Border
+                                        Margin="5"
+                                        Padding="18"
+                                        Background="#383E4B"
+                                        CornerRadius="12">
+
+                                        <StackPanel Spacing="10">
+
+                                            <TextBlock
+                                                FontSize="17"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding NomMois}" />
+
+                                            <TextBlock
+                                                FontSize="25"
+                                                FontWeight="Bold"
+                                                Foreground="#70C7A0"
+                                                Text="{Binding MoyenneFormatee}" />
+
+                                            <TextBlock
+                                                FontSize="13"
+                                                Opacity="0.65"
+                                                Text="Participants en moyenne" />
+
+                                        </StackPanel>
+                                    </Border>
+
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
+
+
 
                 </StackPanel>
             </Border>

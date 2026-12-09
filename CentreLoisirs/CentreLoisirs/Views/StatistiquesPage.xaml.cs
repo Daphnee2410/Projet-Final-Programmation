@@ -44,6 +44,9 @@ namespace CentreLoisirs.Views
 
                 txtMoyenneGenerale.Text = moyenne.ToString("F1") + " / 5";
 
+                // Charger la moyenne des participants par mois
+                ListeMoyenneParticipantsMois.ItemsSource = await db.chargerMoyenneParticipantsParMois();
+
             }
             catch (Exception ex)
             {

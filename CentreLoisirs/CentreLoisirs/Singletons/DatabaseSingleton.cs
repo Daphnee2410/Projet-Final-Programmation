@@ -895,5 +895,43 @@ namespace CentreLoisirs.Singletons
             return 0;
         }
 
+
+        // Méthode qui charge la moyenne des participants par mois
+        public async Task<ObservableCollection<MoyenneParticipantsMois>> chargerMoyenneParticipantsParMois()
+        {
+            ObservableCollection<MoyenneParticipantsMois> liste =
+                new ObservableCollection<MoyenneParticipantsMois>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT annee, mois, moyenne_participants
+        FROM vue_moyenne_participants_par_mois
+        ORDER BY annee, mois";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                MoyenneParticipantsMois statistique =
+                    new MoyenneParticipantsMois
+                    {
+                        Annee = Convert.ToInt32(r["annee"]),
+                        Mois = Convert.ToInt32(r["mois"]),
+                        MoyenneParticipants =
+                            Convert.ToDecimal(r["moyenne_participants"])
+                    };
+
+                liste.Add(statistique);
+            }
+
+            return liste;
+        }
+
     }
 }
