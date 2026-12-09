@@ -16,7 +16,7 @@ namespace CentreLoisirs.Models
         public decimal NoteMoyenne { get; set; }
     
 
-    public string NoteMoyenneFormatee
+        public string NoteMoyenneFormatee
         {
             get { return NoteMoyenne.ToString("F1"); }
         }
@@ -30,6 +30,12 @@ namespace CentreLoisirs.Models
         {
             get { return PrixVente.ToString("F2"); }
         }
+
+        public string ToString()
+        {
+            return $"{IdActivite};{Nom};{ImageUrl};{CoutOrganisation};{PrixVente};{IdCategorie};{NomCategorie};{NoteMoyenne}";
+        }
+
     }
 }
 
