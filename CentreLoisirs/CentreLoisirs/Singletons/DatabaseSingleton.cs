@@ -96,25 +96,45 @@ namespace CentreLoisirs.Singletons
         }
 
         // Methode qui ajoute un adherent
+        // Méthode qui ajoute un adhérent
         public async Task ajouterAdherent(string nom, string prenom, string adresse, DateTime dateNaissance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "INSERT INTO adherent (numero_identification, nom, prenom, adresse, date_naissance) VALUES ('', @nom, @prenom, @adresse, @dateNaissance)";
 
+            await con.OpenAsync();
+
+            // Générer le numéro d'identification selon l'année de naissance
+            string prefixe = "AT-" + dateNaissance.Year + "-";
+
+            commande.CommandText = @"SELECT IFNULL(MAX(CAST(SUBSTRING(numero_id, 9) AS UNSIGNED)), 0) + 1
+                             FROM adherent
+                             WHERE numero_id LIKE @prefixe";
+
+            commande.Parameters.AddWithValue("@prefixe", prefixe + "%");
+
+            int prochainNumero = Convert.ToInt32(await commande.ExecuteScalarAsync());
+
+            string numeroId = prefixe + prochainNumero.ToString("D3");
+
+            // Ajouter le nouvel adhérent
+            commande.Parameters.Clear();
+
+            commande.CommandText = @"INSERT INTO adherent
+                             (numero_id, nom, prenom, adresse, date_naissance)
+                             VALUES (@numero, @nom, @prenom, @adresse, @dateNaissance)";
+
+            commande.Parameters.AddWithValue("@numero", numeroId);
             commande.Parameters.AddWithValue("@nom", nom);
             commande.Parameters.AddWithValue("@prenom", prenom);
             commande.Parameters.AddWithValue("@adresse", adresse);
             commande.Parameters.AddWithValue("@dateNaissance", dateNaissance);
 
-            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
 
-            int i = await commande.ExecuteNonQueryAsync();
-
-            if (i > 0)
-                await chargerAdherents();
+            await chargerAdherents();
         }
 
         // Methode qui modifie un adherent
@@ -124,7 +144,7 @@ namespace CentreLoisirs.Singletons
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "UPDATE adherent SET nom=@nom, prenom=@prenom, adresse=@adresse, date_naissance=@dateNaissance WHERE numero_identification=@numero";
+            commande.CommandText = "UPDATE adherent SET nom=@nom, prenom=@prenom, adresse=@adresse, date_naissance=@dateNaissance WHERE numero_id=@numero";
 
             commande.Parameters.AddWithValue("@numero", numeroIdentification);
             commande.Parameters.AddWithValue("@nom", nom);
@@ -147,7 +167,7 @@ namespace CentreLoisirs.Singletons
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "DELETE FROM adherent WHERE numero_identification = @numero";
+            commande.CommandText = "DELETE FROM adherent WHERE numero_id = @numero";
 
             commande.Parameters.AddWithValue("@numero", numeroIdentification);
 
