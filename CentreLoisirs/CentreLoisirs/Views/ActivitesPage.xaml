@@ -33,11 +33,6 @@
                     PlaceholderText="Nom de l'activité" />
 
                 <TextBox
-                    x:Name="txtImageUrl"
-                    Width="200"
-                    PlaceholderText="URL de l'image (facultatif)" />
-
-                <TextBox
                     x:Name="txtCoutOrganisation"
                     Width="150"
                     PlaceholderText="Coût d'organisation" />
@@ -48,10 +43,9 @@
                     PlaceholderText="Prix de vente" />
 
                 <ComboBox
-                    x:Name="cmbCategorie"
+                    x:Name="cmbType"
                     Width="180"
-                    DisplayMemberPath="Nom"
-                    PlaceholderText="Catégorie" />
+                    PlaceholderText="Type d'activité" />
 
                 <Button
                     x:Name="btnAjouter"
@@ -73,6 +67,7 @@
 
             <ListView.ItemTemplate>
                 <DataTemplate>
+
                     <Border
                         Margin="0,0,0,10"
                         Padding="15"
@@ -86,7 +81,7 @@
                                 FontWeight="Bold"
                                 Text="{Binding Nom}" />
 
-                            <TextBlock FontSize="14" Text="{Binding NomCategorie}" />
+                            <TextBlock FontSize="14" Text="{Binding NomType}" />
 
                             <TextBlock FontSize="14" Text="Note moyenne :" />
 
@@ -98,13 +93,11 @@
 
                             <TextBlock FontSize="14" Text="Prix de vente :" />
 
-
                             <TextBlock FontSize="14" Text="{Binding PrixVenteFormate}" />
 
                             <Button Click="btnModifier_Click" Content="Modifier" />
 
                             <Button Click="btnSupprimer_Click" Content="Supprimer" />
-
 
                         </StackPanel>
                     </Border>

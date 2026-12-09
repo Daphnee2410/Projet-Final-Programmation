@@ -16,7 +16,6 @@
         </Grid.RowDefinitions>
 
         <!--  En-tête  -->
-
         <Grid Margin="0,0,0,20">
 
             <Grid.ColumnDefinitions>
@@ -39,12 +38,12 @@
                 Grid.Column="1"
                 Height="42"
                 MinWidth="160"
+                Click="BtnNouvelleSeance_Click"
                 Content="Nouvelle séance" />
 
         </Grid>
 
         <!--  Liste dynamique des séances  -->
-
         <ListView
             x:Name="SeancesListView"
             Grid.Row="1"
@@ -81,7 +80,6 @@
                             </Grid.ColumnDefinitions>
 
                             <!--  Informations  -->
-
                             <StackPanel VerticalAlignment="Center" Spacing="7">
 
                                 <TextBlock
@@ -108,7 +106,6 @@
                             </StackPanel>
 
                             <!--  Actions  -->
-
                             <StackPanel
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
@@ -118,7 +115,10 @@
 
                                 <Button MinWidth="120" Content="Modifier" />
 
-                                <Button MinWidth="120" Content="Supprimer" />
+                                <Button
+                                    MinWidth="120"
+                                    Click="BtnSupprimer_Click"
+                                    Content="Supprimer" />
 
                             </StackPanel>
 

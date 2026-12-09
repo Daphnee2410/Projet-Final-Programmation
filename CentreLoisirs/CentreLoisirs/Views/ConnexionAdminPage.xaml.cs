@@ -37,6 +37,7 @@ namespace CentreLoisirs.Views
             if (string.IsNullOrWhiteSpace(nomUtilisateur) || string.IsNullOrWhiteSpace(motDePasse))
             {
                 txtErreur.Text = "Veuillez remplir tous les champs";
+                txtErreur.Visibility = Visibility.Visible;
                 return;
             }
 
@@ -46,18 +47,19 @@ namespace CentreLoisirs.Views
 
                 if (administrateur != null)
                 {
-                    Frame.Navigate(typeof(MainPage));
+                    MainPage.AdministrateurConnecte = administrateur;
+                    Frame.Navigate(typeof(PageAccueil));
                 }
                 else
                 {
                     txtErreur.Text = "Nom d'utilisateur ou mot de passe invalide";
-                    return;
+                    txtErreur.Visibility = Visibility.Visible;
                 }
             }
-            catch (Exception )
+            catch (Exception ex)
             {
-                txtErreur.Text = "Une erreur est survenue";
-                return;
+                txtErreur.Text = ex.Message;
+                txtErreur.Visibility = Visibility.Visible;
             }
         }
     }

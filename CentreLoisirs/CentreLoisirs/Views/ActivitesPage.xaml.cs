@@ -1,59 +1,45 @@
+
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using CentreLoisirs.Models;
 using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 using Windows.Storage;
-using CentreLoisirs;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CentreLoisirs.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class ActivitesPage : Page
     {
         DatabaseSingleton bd;
-        int idActiviteAModifier = 0;
+        string nomActiviteAModifier = "";
+
         public ActivitesPage()
         {
-            this.InitializeComponent();
+            InitializeComponent();
 
             bd = DatabaseSingleton.getInstance();
 
             listeActivites.ItemsSource = bd.ListeActivites;
-
-            cmbCategorie.ItemsSource = bd.ListeCategories;
+            cmbType.ItemsSource = bd.ListeTypesActivites;
         }
 
+        // Méthode qui charge les types et les activités
         private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            await bd.chargerCategories();
+            await bd.chargerTypesActivites();
             await bd.chargerActivites();
         }
 
-
+        // Méthode qui ajoute ou modifie une activité
         private async void AjouterActivite_Click(object sender, RoutedEventArgs e)
         {
             string nom = txtNomActivite.Text.Trim();
-            string imageUrl = txtImageUrl.Text.Trim();
 
             decimal coutOrganisation;
             decimal prixVente;
+
+            txtErreur.Text = "";
 
             if (string.IsNullOrWhiteSpace(nom))
             {
@@ -63,82 +49,101 @@ namespace CentreLoisirs.Views
 
             if (!decimal.TryParse(txtCoutOrganisation.Text, out coutOrganisation))
             {
-                txtErreur.Text = "Veuillez entrer un coût d'organisation valide.";
+                txtErreur.Text = "Veuillez entrer un coût valide.";
                 return;
             }
 
             if (!decimal.TryParse(txtPrixVente.Text, out prixVente))
             {
-                txtErreur.Text = "Veuillez entrer un prix de vente valide.";
+                txtErreur.Text = "Veuillez entrer un prix valide.";
                 return;
             }
 
-            if (cmbCategorie.SelectedItem == null)
+            if (cmbType.SelectedItem == null)
             {
-                txtErreur.Text = "Veuillez sélectionner une catégorie.";
+                txtErreur.Text = "Veuillez sélectionner un type.";
                 return;
             }
 
-            Categorie categorie = (Categorie)cmbCategorie.SelectedItem;
+            string nomType = cmbType.SelectedItem.ToString();
 
-            if (idActiviteAModifier == 0)
+            if (prixVente < coutOrganisation)
             {
-                await bd.ajouterActivite(nom, imageUrl, coutOrganisation, prixVente, categorie.IdCategorie);
-            }
-            else
-            {
-                await bd.modifierActivite(idActiviteAModifier, nom, imageUrl, coutOrganisation, prixVente, categorie.IdCategorie);
-
-                idActiviteAModifier = 0;
-                btnAjouter.Content = "Ajouter";
+                txtErreur.Text = "Le prix de vente doit être supérieur ou égal au coût.";
+                return;
             }
 
-            txtNomActivite.Text = "";
-            txtImageUrl.Text = "";
-            txtCoutOrganisation.Text = "";
-            txtPrixVente.Text = "";
-            cmbCategorie.SelectedItem = null;
-            txtErreur.Text = "";
+            try
+            {
+                if (nomActiviteAModifier == "")
+                {
+                    await bd.ajouterActivite(
+                        nom, coutOrganisation, prixVente, nomType);
+                }
+                else
+                {
+                    await bd.modifierActivite(
+                        nomActiviteAModifier, nom,
+                        coutOrganisation, prixVente, nomType);
+
+                    nomActiviteAModifier = "";
+                    btnAjouter.Content = "Ajouter";
+                }
+
+                txtNomActivite.Text = "";
+                txtCoutOrganisation.Text = "";
+                txtPrixVente.Text = "";
+                cmbType.SelectedItem = null;
+                txtErreur.Text = "";
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Text = "Erreur : " + ex.Message;
+            }
         }
 
+        // Méthode qui prépare une activité pour sa modification
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
             Button bouton = (Button)sender;
             Activite activite = (Activite)bouton.DataContext;
 
+            nomActiviteAModifier = activite.Nom;
+
             txtNomActivite.Text = activite.Nom;
-            txtImageUrl.Text = activite.ImageUrl;
             txtCoutOrganisation.Text = activite.CoutOrganisation.ToString();
             txtPrixVente.Text = activite.PrixVente.ToString();
 
-            foreach (Categorie categorie in bd.ListeCategories)
-            {
-                if (categorie.IdCategorie == activite.IdCategorie)
-                {
-                    cmbCategorie.SelectedItem = categorie;
-                }
-            }
-
-            idActiviteAModifier = activite.IdActivite;
+            cmbType.SelectedItem = activite.NomType;
 
             btnAjouter.Content = "Enregistrer";
             txtErreur.Text = "";
         }
 
-
+        // Méthode qui supprime une activité
         private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {
             Button bouton = (Button)sender;
             Activite activite = (Activite)bouton.DataContext;
 
-            await bd.supprimerActivite(activite.IdActivite);
+            try
+            {
+                await bd.supprimerActivite(activite.Nom);
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Text = "Impossible de supprimer : " + ex.Message;
+            }
         }
 
+        // Méthode qui exporte les activités en CSV
         private async void btnExporterCSV_Click(object sender, RoutedEventArgs e)
         {
             var picker = new Windows.Storage.Pickers.FileSavePicker();
 
-            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(
+                GestionFenetre.FenetrePrincipale);
+
             WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
 
             picker.SuggestedFileName = "Activites";
@@ -150,7 +155,7 @@ namespace CentreLoisirs.Views
             {
                 List<string> lignes = new List<string>();
 
-                lignes.Add("IdActivite;Nom;ImageUrl;CoutOrganisation;PrixVente;IdCategorie;NomCategorie;NoteMoyenne");
+                lignes.Add("Nom;CoutOrganisation;PrixVente;NomType;NoteMoyenne");
 
                 foreach (Activite activite in bd.ListeActivites)
                 {
@@ -160,6 +165,5 @@ namespace CentreLoisirs.Views
                 await FileIO.WriteLinesAsync(fichier, lignes);
             }
         }
-
     }
 }

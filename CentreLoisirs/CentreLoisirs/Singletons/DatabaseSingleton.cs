@@ -252,10 +252,44 @@ namespace CentreLoisirs.Singletons
             }
         }
 
-        // Liste qui contient toutes les activites
-        public ObservableCollection<Activite> ListeActivites { get; set; } = new ObservableCollection<Activite>();
 
-        // Methode qui charge toutes les activites avec leur categorie et leur note moyenne
+        // Liste qui contient toutes les activités
+        public ObservableCollection<Activite> ListeActivites { get; set; }
+            = new ObservableCollection<Activite>();
+
+        // Liste qui contient tous les types d'activités
+        public ObservableCollection<string> ListeTypesActivites { get; set; }
+            = new ObservableCollection<string>();
+
+        // Méthode qui charge tous les types d'activités
+        public async Task chargerTypesActivites()
+        {
+            List<string> tempListe = new List<string>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "SELECT nom_type FROM TypeActivite ORDER BY nom_type";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                tempListe.Add(r.GetString("nom_type"));
+            }
+
+            ListeTypesActivites.Clear();
+
+            foreach (string type in tempListe)
+            {
+                ListeTypesActivites.Add(type);
+            }
+        }
+
+        // Méthode qui charge toutes les activités avec leur type et leur note moyenne
         public async Task chargerActivites()
         {
             List<Activite> tempListe = new List<Activite>();
@@ -265,24 +299,23 @@ namespace CentreLoisirs.Singletons
 
             commande.Connection = con;
             commande.CommandText = @"
-    SELECT Activite.*,
-           Categorie.nom AS nom_categorie,
-           AVG(Inscription.note_du_client) AS note_moyenne
-    FROM Activite
-    INNER JOIN Categorie
-        ON Activite.id_categorie = Categorie.id_categorie
-    LEFT JOIN Seance
-        ON Activite.nom = Seance.nom_activite
-    LEFT JOIN Inscription
-        ON Seance.id = Inscription.seance_id
-    GROUP BY Activite.id_activite,
-             Activite.nom,
-             Activite.image_url,
-             Activite.cout_organisation,
-             Activite.prix_vente,
-             Activite.id_categorie,
-             Categorie.nom
-    ORDER BY Activite.nom";
+        SELECT
+            Activite.nom,
+            Activite.cout_org,
+            Activite.prix_vente,
+            Activite.nom_type,
+            AVG(Inscription.note_du_client) AS note_moyenne
+        FROM Activite
+        LEFT JOIN Seance
+            ON Activite.nom = Seance.nom_activite
+        LEFT JOIN Inscription
+            ON Seance.id = Inscription.seance_id
+        GROUP BY
+            Activite.nom,
+            Activite.cout_org,
+            Activite.prix_vente,
+            Activite.nom_type
+        ORDER BY Activite.nom";
 
             await con.OpenAsync();
 
@@ -292,18 +325,10 @@ namespace CentreLoisirs.Singletons
             {
                 Activite activite = new Activite();
 
-                activite.IdActivite = r.GetInt32("id_activite");
                 activite.Nom = r.GetString("nom");
-
-                if (r["image_url"] == DBNull.Value)
-                    activite.ImageUrl = "";
-                else
-                    activite.ImageUrl = r.GetString("image_url");
-
-                activite.CoutOrganisation = r.GetDecimal("cout_organisation");
+                activite.CoutOrganisation = r.GetDecimal("cout_org");
                 activite.PrixVente = r.GetDecimal("prix_vente");
-                activite.IdCategorie = r.GetInt32("id_categorie");
-                activite.NomCategorie = r.GetString("nom_categorie");
+                activite.NomType = r.GetString("nom_type");
 
                 if (r["note_moyenne"] == DBNull.Value)
                     activite.NoteMoyenne = 0;
@@ -316,84 +341,77 @@ namespace CentreLoisirs.Singletons
             ListeActivites.Clear();
 
             foreach (Activite activite in tempListe)
-                ListeActivites.Add(activite);
-        }
-
-        // Methode qui ajoute une activite
-        public async Task ajouterActivite(string nom, string imageUrl, decimal coutOrganisation, decimal prixVente, int idCategorie)
-        {
-            using MySqlConnection con = new MySqlConnection(connectionString);
-            using MySqlCommand commande = new MySqlCommand();
-
-            commande.Connection = con;
-            commande.CommandText = "INSERT INTO Activite (nom, image_url, cout_organisation, prix_vente, id_categorie) VALUES (@nom, @imageUrl, @coutOrganisation, @prixVente, @idCategorie)";
-
-            commande.Parameters.AddWithValue("@nom", nom);
-
-            if (string.IsNullOrWhiteSpace(imageUrl))
-                commande.Parameters.AddWithValue("@imageUrl", DBNull.Value);
-            else
-                commande.Parameters.AddWithValue("@imageUrl", imageUrl);
-
-            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
-            commande.Parameters.AddWithValue("@prixVente", prixVente);
-            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
-
-            await con.OpenAsync();
-            await commande.ExecuteNonQueryAsync();
-
-            await chargerActivites();
-        }
-
-        // Methode qui modifie une activite
-        public async Task modifierActivite(int idActivite, string nom, string imageUrl, decimal coutOrganisation, decimal prixVente, int idCategorie)
-        {
-            using MySqlConnection con = new MySqlConnection(connectionString);
-            using MySqlCommand commande = new MySqlCommand();
-
-            commande.Connection = con;
-            commande.CommandText = "UPDATE Activite SET nom = @nom, image_url = @imageUrl, cout_organisation = @coutOrganisation, prix_vente = @prixVente, id_categorie = @idCategorie WHERE id_activite = @id";
-
-            commande.Parameters.AddWithValue("@id", idActivite);
-            commande.Parameters.AddWithValue("@nom", nom);
-
-            if (string.IsNullOrWhiteSpace(imageUrl))
-                commande.Parameters.AddWithValue("@imageUrl", DBNull.Value);
-            else
-                commande.Parameters.AddWithValue("@imageUrl", imageUrl);
-
-            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
-            commande.Parameters.AddWithValue("@prixVente", prixVente);
-            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
-
-            await con.OpenAsync();
-            await commande.ExecuteNonQueryAsync();
-
-            await chargerActivites();
-        }
-
-        // Methode qui supprime une activite
-        public async Task supprimerActivite(int id)
-        {
-            using MySqlConnection con = new MySqlConnection(connectionString);
-            using MySqlCommand commande = new MySqlCommand();
-
-            commande.Connection = con;
-            commande.CommandText = "DELETE FROM Activite WHERE id_activite = @id";
-            commande.Parameters.AddWithValue("@id", id);
-
-            await con.OpenAsync();
-
-            int i = await commande.ExecuteNonQueryAsync();
-
-            if (i > 0)
             {
-                Activite activite = ListeActivites.FirstOrDefault(a => a.IdActivite == id);
-
-                if (activite != null)
-                    ListeActivites.Remove(activite);
+                ListeActivites.Add(activite);
             }
         }
+
+        // Méthode qui ajoute une activité
+        public async Task ajouterActivite(string nom, decimal coutOrganisation, decimal prixVente, string nomType)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = @"
+        INSERT INTO Activite (nom, cout_org, prix_vente, nom_type)
+        VALUES (@nom, @coutOrganisation, @prixVente, @nomType)";
+
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", prixVente);
+            commande.Parameters.AddWithValue("@nomType", nomType);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerActivites();
+        }
+
+        // Méthode qui modifie une activité
+        public async Task modifierActivite(string ancienNom, string nom, decimal coutOrganisation, decimal prixVente, string nomType)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = @"
+        UPDATE Activite
+        SET nom = @nom,
+            cout_org = @coutOrganisation,
+            prix_vente = @prixVente,
+            nom_type = @nomType
+        WHERE nom = @ancienNom";
+
+            commande.Parameters.AddWithValue("@ancienNom", ancienNom);
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", prixVente);
+            commande.Parameters.AddWithValue("@nomType", nomType);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerActivites();
+        }
+
+        // Méthode qui supprime une activité
+        public async Task supprimerActivite(string nom)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM Activite WHERE nom = @nom";
+
+            commande.Parameters.AddWithValue("@nom", nom);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+
+            await chargerActivites();
+        }
+
 
         // Liste qui contient toutes les categories
         public ObservableCollection<Categorie> ListeCategories { get; set; } = new ObservableCollection<Categorie>();
@@ -489,8 +507,6 @@ namespace CentreLoisirs.Singletons
         // Liste qui contient toutes les seances
         public ObservableCollection<Seance> ListeSeances { get; set; } = new ObservableCollection<Seance>();
 
-
-
         // Méthode qui charge toutes les séances
         public async Task chargerSeances()
         {
@@ -538,19 +554,22 @@ namespace CentreLoisirs.Singletons
         }
 
 
-        // Methode qui ajoute une seance
-        public async Task ajouterSeance(int idActivite, DateTime dateHeureDebut, DateTime dateHeureFin, int placesMax)
+        // Méthode qui ajoute une séance
+        public async Task ajouterSeance(string nomActivite, DateTime dateHeureDebut, DateTime dateHeureFin, int placesMax)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "INSERT INTO Seance (id_activite, date_heure_debut, date_heure_fin, places_max, places_disponibles) VALUES (@idActivite, @debut, @fin, @placesMax, @placesMax)";
+            commande.CommandText = @"INSERT INTO Seance
+                            (date, heure, duree_minutes, nb_place_max, nb_place_occupe, nom_activite)
+                            VALUES (@date, @heure, @duree, @placesMax, 0, @nomActivite)";
 
-            commande.Parameters.AddWithValue("@idActivite", idActivite);
-            commande.Parameters.AddWithValue("@debut", dateHeureDebut);
-            commande.Parameters.AddWithValue("@fin", dateHeureFin);
+            commande.Parameters.AddWithValue("@date", dateHeureDebut.Date);
+            commande.Parameters.AddWithValue("@heure", dateHeureDebut.TimeOfDay);
+            commande.Parameters.AddWithValue("@duree", (int)(dateHeureFin - dateHeureDebut).TotalMinutes);
             commande.Parameters.AddWithValue("@placesMax", placesMax);
+            commande.Parameters.AddWithValue("@nomActivite", nomActivite);
 
             await con.OpenAsync();
             await commande.ExecuteNonQueryAsync();
@@ -558,26 +577,27 @@ namespace CentreLoisirs.Singletons
             await chargerSeances();
         }
 
-        // Methode qui modifie une seance
-        public async Task modifierSeance(int idSeance, int idActivite, DateTime dateHeureDebut, DateTime dateHeureFin, int placesMax)
+        // Méthode qui modifie une séance
+        public async Task modifierSeance(int idSeance, string nomActivite, DateTime dateHeureDebut, DateTime dateHeureFin, int placesMax)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
             commande.CommandText = @"UPDATE Seance
-                                     SET id_activite = @idActivite,
-                                         date_heure_debut = @debut,
-                                         date_heure_fin = @fin,
-                                         places_disponibles = @placesMax - (places_max - places_disponibles),
-                                         places_max = @placesMax
-                                     WHERE id_seance = @id";
+                            SET date = @date,
+                                heure = @heure,
+                                duree_minutes = @duree,
+                                nb_place_max = @placesMax,
+                                nom_activite = @nomActivite
+                            WHERE id = @id";
 
             commande.Parameters.AddWithValue("@id", idSeance);
-            commande.Parameters.AddWithValue("@idActivite", idActivite);
-            commande.Parameters.AddWithValue("@debut", dateHeureDebut);
-            commande.Parameters.AddWithValue("@fin", dateHeureFin);
+            commande.Parameters.AddWithValue("@date", dateHeureDebut.Date);
+            commande.Parameters.AddWithValue("@heure", dateHeureDebut.TimeOfDay);
+            commande.Parameters.AddWithValue("@duree", (int)(dateHeureFin - dateHeureDebut).TotalMinutes);
             commande.Parameters.AddWithValue("@placesMax", placesMax);
+            commande.Parameters.AddWithValue("@nomActivite", nomActivite);
 
             await con.OpenAsync();
             await commande.ExecuteNonQueryAsync();
@@ -585,14 +605,14 @@ namespace CentreLoisirs.Singletons
             await chargerSeances();
         }
 
-        // Methode qui supprime une seance
+        // Méthode qui supprime une séance
         public async Task supprimerSeance(int idSeance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
-            commande.CommandText = "DELETE FROM Seance WHERE id_seance = @id";
+            commande.CommandText = "DELETE FROM Seance WHERE id = @id";
             commande.Parameters.AddWithValue("@id", idSeance);
 
             await con.OpenAsync();
@@ -600,6 +620,7 @@ namespace CentreLoisirs.Singletons
 
             await chargerSeances();
         }
+
 
         // Methode qui authentifie un administrateur
         public async Task<Administrateur?> authentifierAdmin(string nomUtilisateur, string motDePasse)

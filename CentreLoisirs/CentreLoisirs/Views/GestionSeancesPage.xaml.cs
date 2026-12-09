@@ -1,27 +1,12 @@
+
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
+using CentreLoisirs.Models;
 using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CentreLoisirs.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class GestionSeancesPage : Page
     {
         public GestionSeancesPage()
@@ -40,5 +25,52 @@ namespace CentreLoisirs.Views
 
             SeancesListView.ItemsSource = db.ListeSeances;
         }
+
+        // Méthode qui supprime une séance après confirmation
+        private async void BtnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = sender as Button;
+            Seance seance = bouton.DataContext as Seance;
+
+            ContentDialog confirmation = new ContentDialog
+            {
+                Title = "Supprimer la séance",
+                Content = "Veux-tu vraiment supprimer cette séance ?",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                XamlRoot = this.XamlRoot
+            };
+
+            ContentDialogResult resultat = await confirmation.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                try
+                {
+                    DatabaseSingleton db = DatabaseSingleton.getInstance();
+
+                    await db.supprimerSeance(seance.IdSeance);
+                }
+                catch (Exception ex)
+                {
+                    ContentDialog erreur = new ContentDialog
+                    {
+                        Title = "Erreur",
+                        Content = ex.Message,
+                        CloseButtonText = "OK",
+                        XamlRoot = this.XamlRoot
+                    };
+
+                    await erreur.ShowAsync();
+                }
+            }
+        }
+
+        // Méthode qui ouvre la page d'ajout d'une séance
+        private void BtnNouvelleSeance_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(AjoutSeancePage));
+        }
     }
 }
+

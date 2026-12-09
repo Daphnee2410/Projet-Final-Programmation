@@ -1,17 +1,15 @@
-using CentreLoisirs.Views;
-using Microsoft.UI.Xaml.Controls;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using CentreLoisirs.Views;
+using CentreLoisirs.Models;
+using Microsoft.UI.Xaml.Controls;
 
 namespace CentreLoisirs
 {
-    /// <summary>
-    /// The main content page displayed inside the application window.
-    /// Add your UI logic, event handlers, and data binding here.
-    /// </summary>
     public sealed partial class MainPage : Page
     {
+        // Administrateur actuellement connecté
+        internal static Administrateur? AdministrateurConnecte { get; set; }
+
         public MainPage()
         {
             InitializeComponent();
@@ -27,7 +25,18 @@ namespace CentreLoisirs
         {
             if (args.SelectedItem is NavigationViewItem item)
             {
-                switch (item.Tag.ToString())
+                string choix = item.Tag.ToString();
+
+                // Vérifie si l'utilisateur est connecté
+                if (AdministrateurConnecte == null &&
+                    choix != "Accueil" &&
+                    choix != "ConnexionAdmin")
+                {
+                    ContentFrame.Navigate(typeof(ConnexionAdminPage));
+                    return;
+                }
+
+                switch (choix)
                 {
                     case "Accueil":
                         ContentFrame.Navigate(typeof(PageAccueil));
@@ -58,6 +67,12 @@ namespace CentreLoisirs
                         break;
 
                     case "ConnexionAdmin":
+                        ContentFrame.Navigate(typeof(ConnexionAdminPage));
+                        break;
+
+                    case "Deconnexion":
+                        // Méthode qui ferme la session administrateur
+                        AdministrateurConnecte = null;
                         ContentFrame.Navigate(typeof(ConnexionAdminPage));
                         break;
                 }

@@ -2,11 +2,7 @@
 <Page
     x:Class="CentreLoisirs.Views.AjoutSeancePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:CentreLoisirs.Views"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid Padding="30">
 
@@ -17,236 +13,104 @@
         </Grid.RowDefinitions>
 
         <!-- En-tête -->
-
-        <StackPanel Margin="0,0,0,30">
+        <StackPanel Margin="0,0,0,25">
+            <TextBlock
+                Text="Nouvelle séance"
+                FontSize="30"
+                FontWeight="Bold"/>
 
             <TextBlock
-                    Text="Nouvelle séance"
-                    FontSize="30"
-                    FontWeight="Bold"/>
-
-            <TextBlock
-                    Text="Ajouter une nouvelle séance à une activité."
-                    Opacity="0.7"/>
-
+                Text="Ajouter une séance à une activité."
+                Opacity="0.7"/>
         </StackPanel>
 
         <!-- Formulaire -->
-
         <Border
-                Grid.Row="1"
-                Padding="25"
-                BorderThickness="1"
-                CornerRadius="16">
+            Grid.Row="1"
+            Padding="25"
+            BorderThickness="1"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            CornerRadius="16">
 
-            <Grid>
+            <StackPanel Spacing="18">
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <!-- Activité -->
-
-                <StackPanel
-                        Grid.Row="0"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
-
-                    <TextBlock Text="Activité"/>
-
+                <StackPanel>
+                    <TextBlock Text="Activité" Margin="0,0,0,6"/>
                     <ComboBox
-                            PlaceholderText="Sélectionnez une activité">
-
-                        <ComboBoxItem Content="Yoga détente"/>
-                        <ComboBoxItem Content="Cours de natation"/>
-                        <ComboBoxItem Content="Atelier de peinture"/>
-
-                    </ComboBox>
-
+                        x:Name="cmbActivite"
+                        PlaceholderText="Sélectionnez une activité"
+                        DisplayMemberPath="Nom"
+                        HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
-                <!-- Nom -->
-
-                <StackPanel
-                        Grid.Row="1"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
-
-                    <TextBlock Text="Nom de la séance"/>
-
-                    <TextBox
-                            PlaceholderText="Ex. Yoga du mardi soir"/>
-
+                <StackPanel>
+                    <TextBlock Text="Date" Margin="0,0,0,6"/>
+                    <DatePicker
+                        x:Name="dateSeance"
+                        HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
-                <!-- Date -->
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <StackPanel
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="0,0,15,15">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Heure de début" Margin="0,0,0,6"/>
+                        <TimePicker
+                            x:Name="heureDebut"
+                            Time="09:00:00"/>
+                    </StackPanel>
 
-                    <TextBlock Text="Date"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Heure de fin" Margin="0,0,0,6"/>
+                        <TimePicker
+                            x:Name="heureFin"
+                            Time="10:00:00"/>
+                    </StackPanel>
+                </Grid>
 
-                    <DatePicker/>
-
-                </StackPanel>
-
-                <!-- Heure début -->
-
-                <StackPanel
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Margin="15,0,0,15">
-
-                    <TextBlock Text="Heure de début"/>
-
-                    <TimePicker/>
-
-                </StackPanel>
-
-                <!-- Heure fin -->
-
-                <StackPanel
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="0,0,15,15">
-
-                    <TextBlock Text="Heure de fin"/>
-
-                    <TimePicker/>
-
-                </StackPanel>
-
-                <!-- Salle -->
-
-                <StackPanel
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Margin="15,0,0,15">
-
-                    <TextBlock Text="Salle"/>
-
-                    <ComboBox>
-
-                        <ComboBoxItem Content="Salle A"/>
-                        <ComboBoxItem Content="Salle B"/>
-                        <ComboBoxItem Content="Salle C"/>
-                        <ComboBoxItem Content="Gymnase"/>
-                        <ComboBoxItem Content="Piscine"/>
-
-                    </ComboBox>
-
-                </StackPanel>
-
-                <!-- Capacité -->
-
-                <StackPanel
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="0,0,15,15">
-
-                    <TextBlock Text="Nombre maximal de participants"/>
+                <StackPanel>
+                    <TextBlock
+                        Text="Nombre maximal de participants"
+                        Margin="0,0,0,6"/>
 
                     <NumberBox
-                            SpinButtonPlacementMode="Inline"
-                            SmallChange="1"/>
-
+                        x:Name="nbPlaces"
+                        Value="20"
+                        Minimum="1"
+                        SpinButtonPlacementMode="Inline"
+                        SmallChange="1"/>
                 </StackPanel>
 
-                <!-- Animateur -->
-
-                <StackPanel
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Margin="15,0,0,15">
-
-                    <TextBlock Text="Responsable / Animateur"/>
-
-                    <TextBox
-                            PlaceholderText="Nom de l'animateur"/>
-
-                </StackPanel>
-
-                <!-- Description -->
-
-                <StackPanel
-                        Grid.Row="5"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
-
-                    <TextBlock Text="Notes ou informations complémentaires"/>
-
-                    <TextBox
-                            Height="100"
-                            AcceptsReturn="True"
-                            TextWrapping="Wrap"
-                            PlaceholderText="Informations complémentaires concernant la séance"/>
-
-                </StackPanel>
-
-                <!-- Statut inscriptions -->
-
-                <StackPanel
-                        Grid.Row="6"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
-
-                    <ToggleSwitch
-                            Header="Accepter les inscriptions"
-                            IsOn="True"/>
-
-                </StackPanel>
-
-                <!-- Visibilité -->
-
-                <StackPanel
-                        Grid.Row="7"
-                        Grid.ColumnSpan="2">
-
-                    <ToggleSwitch
-                            Header="Afficher cette séance dans la section publique"
-                            IsOn="True"/>
-
-                </StackPanel>
-
-            </Grid>
-
+            </StackPanel>
         </Border>
 
         <!-- Boutons -->
-
         <StackPanel
-                Grid.Row="2"
-                Orientation="Horizontal"
-                HorizontalAlignment="Right"
-                Spacing="12"
-                Margin="0,25,0,0">
+            Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Spacing="12"
+            Margin="0,25,0,0">
 
             <Button
-                    Content="Annuler"
-                    MinWidth="120"/>
+                Content="Annuler"
+                MinWidth="120"
+                Click="BtnAnnuler_Click"/>
 
             <Button
-                    Content="Réinitialiser"
-                    MinWidth="120"/>
+                Content="Réinitialiser"
+                MinWidth="120"
+                Click="BtnReinitialiser_Click"/>
 
             <Button
-                    Content="Créer la séance"
-                    MinWidth="170"
-                    Style="{StaticResource AccentButtonStyle}"/>
+                Content="Créer la séance"
+                MinWidth="170"
+                Style="{StaticResource AccentButtonStyle}"
+                Click="BtnCreer_Click"/>
 
         </StackPanel>
 

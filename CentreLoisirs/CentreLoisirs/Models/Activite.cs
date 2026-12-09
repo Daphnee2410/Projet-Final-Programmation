@@ -6,15 +6,11 @@ namespace CentreLoisirs.Models
 {
     internal class Activite
     {
-        public int IdActivite { get; set; }
-        public string Nom {  get; set; }
-        public string ImageUrl { get; set; }
+        public string Nom { get; set; }
         public decimal CoutOrganisation { get; set; }
         public decimal PrixVente { get; set; }
-        public int IdCategorie { get; set; }
-        public string NomCategorie { get; set; }
+        public string NomType { get; set; }
         public decimal NoteMoyenne { get; set; }
-    
 
         public string NoteMoyenneFormatee
         {
@@ -31,11 +27,11 @@ namespace CentreLoisirs.Models
             get { return PrixVente.ToString("F2"); }
         }
 
-        public string ToString()
+        // Méthode qui transforme une activité en texte pour le CSV
+        public override string ToString()
         {
-            return $"{IdActivite};{Nom};{ImageUrl};{CoutOrganisation};{PrixVente};{IdCategorie};{NomCategorie};{NoteMoyenne}";
+            return $"{Nom};{CoutOrganisation};{PrixVente};{NomType};{NoteMoyenne}";
         }
-
     }
 }
 
