@@ -872,5 +872,28 @@ namespace CentreLoisirs.Singletons
             return liste;
         }
 
+
+        // Méthode qui retourne la moyenne générale des appréciations
+        public async Task<decimal> chargerMoyenneGenerale()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT moyenne_generale
+        FROM vue_moyenne_generale_notes";
+
+            await con.OpenAsync();
+
+            object resultat = await commande.ExecuteScalarAsync();
+
+            if (resultat != null && resultat != DBNull.Value)
+                return Convert.ToDecimal(resultat);
+
+            return 0;
+        }
+
     }
 }

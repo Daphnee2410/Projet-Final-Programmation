@@ -328,6 +328,37 @@
                     </StackPanel>
 
 
+                    <!--  Moyenne générale des appréciations  -->
+                    <Border
+                        Margin="0,25,0,0"
+                        Padding="20"
+                        Background="#303642"
+                        CornerRadius="12">
+
+                        <StackPanel Spacing="8">
+
+                            <TextBlock
+                                FontSize="17"
+                                FontWeight="SemiBold"
+                                Text="Moyenne générale des appréciations" />
+
+                            <TextBlock
+                                x:Name="txtMoyenneGenerale"
+                                FontSize="30"
+                                FontWeight="Bold"
+                                Foreground="#70C7A0"
+                                Text="Chargement..." />
+
+                            <TextBlock
+                                FontSize="13"
+                                Opacity="0.65"
+                                Text="Note moyenne de toutes les activités sur 5" />
+
+                        </StackPanel>
+                    </Border>
+
+
+
                 </StackPanel>
             </Border>
 

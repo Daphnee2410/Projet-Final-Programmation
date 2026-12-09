@@ -32,15 +32,17 @@ namespace CentreLoisirs.Views
                 txtNombreInscriptions.Text = inscriptions.ToString();
 
                 // Charger l'activité ayant le plus de séances
-                txtActivitePlusSeances.Text =
-                    await db.activiteAvecPlusDeSeances();
+                txtActivitePlusSeances.Text = await db.activiteAvecPlusDeSeances();
 
-                ListeStatistiquesActivites.ItemsSource =
-    await db.chargerStatistiquesActivites();
+                ListeStatistiquesActivites.ItemsSource = await db.chargerStatistiquesActivites();
 
                 // Charger les prix moyens par participant
-                ListePrixMoyenActivites.ItemsSource =
-                    await db.chargerPrixMoyenActivites();
+                ListePrixMoyenActivites.ItemsSource = await db.chargerPrixMoyenActivites();
+
+                // Charger la moyenne générale des appréciations
+                decimal moyenne = await db.chargerMoyenneGenerale();
+
+                txtMoyenneGenerale.Text = moyenne.ToString("F1") + " / 5";
 
             }
             catch (Exception ex)
