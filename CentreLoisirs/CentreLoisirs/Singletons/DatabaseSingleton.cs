@@ -711,6 +711,48 @@ namespace CentreLoisirs.Singletons
             return null;
         }
 
+
+        // Méthode qui authentifie un adhérent avec son numéro et son mot de passe
+        public async Task<Adherent?> authentifierAdherent(string numeroId, string motDePasse)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT numero_id, nom, prenom, adresse, date_naissance, age
+        FROM Adherent
+        WHERE numero_id = @numero
+        AND mdp = @motDePasse";
+
+            commande.Parameters.AddWithValue("@numero", numeroId);
+            commande.Parameters.AddWithValue("@motDePasse", motDePasse);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            if (await r.ReadAsync())
+            {
+                Adherent adherent = new Adherent
+                {
+                    NumeroIdentification = r.GetString("numero_id"),
+                    Nom = r.GetString("nom"),
+                    Prenom = r.GetString("prenom"),
+                    Adresse = r.GetString("adresse"),
+                    DateNaissance = r.GetDateTime("date_naissance"),
+                    Age = r["age"] == DBNull.Value ? 0 : Convert.ToInt32(r["age"])
+                };
+
+                return adherent;
+            }
+
+            return null;
+        }
+
+
+
         // Méthode qui charge les participants d'une séance
         public async Task<List<Adherent>> chargerParticipants(int idSeance)
         {

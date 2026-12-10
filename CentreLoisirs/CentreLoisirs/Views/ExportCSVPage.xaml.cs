@@ -62,7 +62,6 @@ namespace CentreLoisirs.Views
                         a.DateNaissance.ToString("yyyy-MM-dd") +
                         separateur + a.Age);
                 }
-                lignes.Add("DEBUG - Nombre de lignes CSV : " + lignes.Count);
 
                 lignes.Add("");
             }

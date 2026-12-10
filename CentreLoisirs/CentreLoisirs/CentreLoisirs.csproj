@@ -22,6 +22,7 @@
     <None Remove="Views\AjoutAdminPage.xaml" />
     <None Remove="Views\AjoutSeancePage.xaml" />
     <None Remove="Views\CategoriesPage.xaml" />
+    <None Remove="Views\ConnexionAdherentPage.xaml" />
     <None Remove="Views\ConnexionAdminPage.xaml" />
     <None Remove="Views\DetailsActivitePage.xaml" />
     <None Remove="Views\DetailsAdherent.xaml" />
@@ -32,6 +33,7 @@
     <None Remove="Views\ModifierSeancePage.xaml" />
     <None Remove="Views\PageAccueil.xaml" />
     <None Remove="Views\PageAjoutAdherent.xaml" />
+    <None Remove="Views\PageConnexion.xaml" />
     <None Remove="Views\PageModifierAdherent.xaml" />
     <None Remove="Views\ParticipantsSeancePage.xaml" />
     <None Remove="Views\StatistiquesPage.xaml" />
@@ -79,6 +81,16 @@
   <ItemGroup>
     <Folder Include="Helpers\" />
     <Folder Include="Singletons\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\ConnexionAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\PageConnexion.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\ExportCSVPage.xaml">

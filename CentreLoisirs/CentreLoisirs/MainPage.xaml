@@ -4,18 +4,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:CentreLoisirs"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <!--
-        This is the main content area of your application.
-        Add your UI elements here — for example, controls, layouts, and data-bound views.
-        Use 'dotnet new winui-page' to create additional pages and navigate to them via
-        the Frame in MainWindow (RootFrame).
-    -->
     <Grid>
-
         <NavigationView
             x:Name="NavView"
             IsBackButtonVisible="Collapsed"
@@ -42,31 +34,37 @@
                     Tag="Accueil" />
 
                 <NavigationViewItem
+                    x:Name="ItemAdherents"
                     Content="Adhérents"
                     Icon="Contact"
                     Tag="Adherents" />
 
                 <NavigationViewItem
+                    x:Name="ItemActivites"
                     Content="Activités"
                     Icon="Favorite"
                     Tag="Activites" />
 
                 <NavigationViewItem
+                    x:Name="ItemCategories"
                     Content="Catégories"
                     Icon="Folder"
                     Tag="Categories" />
 
                 <NavigationViewItem
+                    x:Name="ItemSeances"
                     Content="Séances"
                     Icon="Calendar"
                     Tag="Seances" />
 
                 <NavigationViewItem
+                    x:Name="ItemStatistiques"
                     Content="Statistiques"
                     Icon="AllApps"
                     Tag="Statistiques" />
 
                 <NavigationViewItem
+                    x:Name="ItemExportation"
                     Content="Exportation CSV"
                     Icon="Save"
                     Tag="Exportation" />
@@ -74,21 +72,17 @@
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>
-
                 <NavigationViewItem
-                    Content="Connexion administrateur"
-                    Icon="Admin"
-                    Tag="ConnexionAdmin" />
-
-                <NavigationViewItem
-                    Content="Déconnexion"
-                    Icon="SwitchApps"
-                    Tag="Deconnexion" />
-
+                    x:Name="ItemConnexion"
+                    Content="Connexion"
+                    Icon="Contact"
+                    Tag="Connexion" />
             </NavigationView.FooterMenuItems>
 
+            <!--  Zone qui affiche les différentes pages  -->
             <Frame x:Name="ContentFrame" />
 
         </NavigationView>
     </Grid>
 </Page>
+
