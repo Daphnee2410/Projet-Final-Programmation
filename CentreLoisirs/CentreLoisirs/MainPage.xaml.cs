@@ -46,6 +46,7 @@ namespace CentreLoisirs
             Instance.ItemSeances.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
             Instance.ItemStatistiques.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
             Instance.ItemExportation.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
+            Instance.ItemAjoutAdmin.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
 
             // Le même bouton sert à se connecter et à se déconnecter
             Instance.ItemConnexion.Content = utilisateurConnecte ? "Déconnexion" : "Connexion";
@@ -145,6 +146,10 @@ namespace CentreLoisirs
 
                 case "Exportation":
                     ContentFrame.Navigate(typeof(ExportCSVPage));
+                    break;
+
+                case "AjoutAdmin":
+                    ContentFrame.Navigate(typeof(AjoutAdminPage));
                     break;
             }
         }

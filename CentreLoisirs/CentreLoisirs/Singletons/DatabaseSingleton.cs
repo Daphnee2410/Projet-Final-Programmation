@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using CentreLoisirs.Models;
+using Microsoft.UI.Xaml.Media.Imaging;
 using MySql.Data.MySqlClient;
 
 namespace CentreLoisirs.Singletons
@@ -330,7 +331,8 @@ namespace CentreLoisirs.Singletons
             }
         }
 
-        // Méthode qui charge toutes les activités avec leur type et leur note moyenne
+
+        // Méthode qui charge toutes les activités avec leur type, leur image et leur note moyenne
         public async Task chargerActivites()
         {
             List<Activite> tempListe = new List<Activite>();
@@ -340,23 +342,25 @@ namespace CentreLoisirs.Singletons
 
             commande.Connection = con;
             commande.CommandText = @"
-        SELECT
-            Activite.nom,
-            Activite.cout_org,
-            Activite.prix_vente,
-            Activite.nom_type,
-            AVG(Inscription.note_du_client) AS note_moyenne
-        FROM Activite
-        LEFT JOIN Seance
-            ON Activite.nom = Seance.nom_activite
-        LEFT JOIN Inscription
-            ON Seance.id = Inscription.seance_id
-        GROUP BY
-            Activite.nom,
-            Activite.cout_org,
-            Activite.prix_vente,
-            Activite.nom_type
-        ORDER BY Activite.nom";
+SELECT
+    Activite.nom,
+    Activite.url_image,
+    Activite.cout_org,
+    Activite.prix_vente,
+    Activite.nom_type,
+    AVG(Inscription.note_du_client) AS note_moyenne
+FROM Activite
+LEFT JOIN Seance
+    ON Activite.nom = Seance.nom_activite
+LEFT JOIN Inscription
+    ON Seance.id = Inscription.seance_id
+GROUP BY
+    Activite.nom,
+    Activite.url_image,
+    Activite.cout_org,
+    Activite.prix_vente,
+    Activite.nom_type
+ORDER BY Activite.nom";
 
             await con.OpenAsync();
 
@@ -375,6 +379,16 @@ namespace CentreLoisirs.Singletons
                     activite.NoteMoyenne = 0;
                 else
                     activite.NoteMoyenne = r.GetDecimal("note_moyenne");
+
+                if (r["url_image"] != DBNull.Value)
+                {
+                    activite.ImageUrl = r.GetString("url_image");
+
+                    if (Uri.TryCreate(activite.ImageUrl, UriKind.Absolute, out Uri uri))
+                    {
+                        activite.Image = new BitmapImage(uri);
+                    }
+                }
 
                 tempListe.Add(activite);
             }
@@ -1119,6 +1133,37 @@ namespace CentreLoisirs.Singletons
             commande.Parameters.AddWithValue("@nomActivite", nomActivite);
 
             await commande.ExecuteNonQueryAsync();
+        }
+
+
+        // Méthode qui ajoute un nouvel administrateur dans la base de données
+        public async Task<bool> ajouterAdministrateur(string nomUtilisateur, string motDePasse)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            await con.OpenAsync();
+
+            using MySqlCommand verification = new MySqlCommand(
+                "SELECT COUNT(*) FROM Administrateur WHERE nom_utilisateur = @nom",
+                con);
+
+            verification.Parameters.AddWithValue("@nom", nomUtilisateur);
+
+            int existe = Convert.ToInt32(await verification.ExecuteScalarAsync());
+
+            if (existe > 0)
+                return false;
+
+            using MySqlCommand commande = new MySqlCommand(
+                @"INSERT INTO Administrateur (nom_utilisateur, mot_de_passe)
+          VALUES (@nom, @motDePasse)",
+                con);
+
+            commande.Parameters.AddWithValue("@nom", nomUtilisateur);
+            commande.Parameters.AddWithValue("@motDePasse", motDePasse);
+
+            await commande.ExecuteNonQueryAsync();
+
+            return true;
         }
 
     }

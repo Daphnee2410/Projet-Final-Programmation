@@ -35,13 +35,11 @@
                             Text="Découvrez nos activités, consultez les séances disponibles et inscrivez-vous facilement."
                             TextWrapping="Wrap" />
                     </StackPanel>
-
-                    <FontIcon
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        FontSize="90"
-                        Glyph="&#xE80F;"
-                        Opacity="0.5" />
+                    <Image
+                        Width="264"
+                        Height="150"
+                        Source="{Binding Image}"
+                        Stretch="UniformToFill" />
                 </Grid>
             </Border>
 
@@ -87,11 +85,11 @@
 
                             <StackPanel Spacing="12">
 
-                                <FontIcon
-                                    HorizontalAlignment="Center"
-                                    FontSize="38"
-                                    Glyph="&#xE734;"
-                                    Opacity="0.7" />
+                                <Image
+                                    Width="264"
+                                    Height="150"
+                                    Source="{Binding Image}"
+                                    Stretch="UniformToFill" />
 
                                 <TextBlock
                                     FontSize="21"

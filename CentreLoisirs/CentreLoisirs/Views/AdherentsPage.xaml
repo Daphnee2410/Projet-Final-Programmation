@@ -6,10 +6,12 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#F7F5FF"
     Loaded="Page_Loaded"
     mc:Ignorable="d">
 
     <ScrollViewer>
+
         <Grid Padding="30">
 
             <Grid.RowDefinitions>
@@ -19,110 +21,185 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
+            <!--  Titre  -->
+
             <TextBlock
-                Margin="0,0,0,20"
-                FontSize="30"
+                Grid.Row="0"
+                Margin="0,0,0,25"
+                FontSize="32"
                 FontWeight="Bold"
+                Foreground="#374151"
                 Text="Gestion des adhérents" />
 
-            <StackPanel
+            <!--  Actions  -->
+
+            <Border
                 Grid.Row="1"
-                Orientation="Horizontal"
-                Spacing="10"
-                Margin="0,0,0,20">
+                Margin="0,0,0,20"
+                Padding="20"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="16">
 
-                <Button
-                    HorizontalAlignment="Left"
-                    Click="btnActualiser_Click"
-                    Content="Actualiser" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
 
-                <Button
-                    HorizontalAlignment="Left"
-                    Click="btnExporterCSV_Click"
-                    Content="Exporter CSV" />
+                    <Button
+                        Background="#7C3AED"
+                        BorderThickness="0"
+                        Click="btnActualiser_Click"
+                        Content="Actualiser"
+                        Foreground="White" />
 
-            </StackPanel>
+                    <Button
+                        Background="#DB2777"
+                        BorderThickness="0"
+                        Click="btnExporterCSV_Click"
+                        Content="Exporter CSV"
+                        Foreground="White" />
 
-            <StackPanel
+                </StackPanel>
+
+            </Border>
+
+            <!--  Formulaire  -->
+
+            <Border
                 Grid.Row="2"
                 Margin="0,0,0,25"
-                Spacing="10">
+                Padding="25"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="16">
 
-                <TextBlock
-                    FontSize="20"
-                    FontWeight="SemiBold"
-                    Text="Ajouter un adhérent" />
+                <StackPanel Spacing="12">
 
-                <TextBox
-                    x:Name="txtNom"
-                    Header="Nom"
-                    PlaceholderText="Entrez le nom" />
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Ajouter un adhérent" />
 
-                <TextBox
-                    x:Name="txtPrenom"
-                    Header="Prénom"
-                    PlaceholderText="Entrez le prénom" />
+                    <TextBox
+                        x:Name="txtNom"
+                        Header="Nom"
+                        PlaceholderText="Entrez le nom" />
 
-                <TextBox
-                    x:Name="txtAdresse"
-                    Header="Adresse"
-                    PlaceholderText="Entrez l'adresse" />
+                    <TextBox
+                        x:Name="txtPrenom"
+                        Header="Prénom"
+                        PlaceholderText="Entrez le prénom" />
 
-                <CalendarDatePicker
-                    x:Name="dateNaissance"
-                    DateFormat="{}{day.integer} {month.full} {year.full}"
-                    Header="Date de naissance" />
+                    <TextBox
+                        x:Name="txtAdresse"
+                        Header="Adresse"
+                        PlaceholderText="Entrez l'adresse" />
 
-                <Button
-                    x:Name="btnAjouter"
-                    HorizontalAlignment="Left"
-                    Click="btnAjouter_Click"
-                    Content="Ajouter" />
+                    <CalendarDatePicker
+                        x:Name="dateNaissance"
+                        DateFormat="{}{day.integer}/{month.integer}/{year.full}"
+                        Header="Date de naissance" />
 
-                <TextBlock
-                    x:Name="txtErreur"
-                    Foreground="Red"
-                    TextWrapping="Wrap"
-                    Visibility="Collapsed" />
-            </StackPanel>
+                    <Button
+                        x:Name="btnAjouter"
+                        Width="150"
+                        HorizontalAlignment="Left"
+                        Background="#7C3AED"
+                        BorderThickness="0"
+                        Click="btnAjouter_Click"
+                        Content="Ajouter"
+                        Foreground="White" />
+
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Foreground="#DC2626"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed" />
+
+                </StackPanel>
+
+            </Border>
+
+            <!--  Liste  -->
 
             <StackPanel Grid.Row="3" Spacing="10">
 
                 <TextBlock
-                    FontSize="20"
+                    FontSize="22"
                     FontWeight="SemiBold"
+                    Foreground="#374151"
                     Text="Liste des adhérents" />
 
                 <ListView x:Name="listeAdherents">
 
                     <ListView.ItemTemplate>
+
                         <DataTemplate>
-                            <StackPanel Padding="10" Spacing="5">
-                                <TextBlock
-                                    FontSize="18"
-                                    FontWeight="Bold"
-                                    Text="{Binding Nom}" />
-                                <TextBlock Text="{Binding Prenom}" />
-                                <TextBlock Text="{Binding NumeroIdentification}" />
-                                <TextBlock Text="{Binding Adresse}" />
-                                <TextBlock Text="{Binding Age}" />
 
-                                <Button
-                                    HorizontalAlignment="Left"
-                                    Click="btnModifier_Click"
-                                    Content="Modifier" />
+                            <Border
+                                Margin="0,0,0,15"
+                                Padding="20"
+                                Background="White"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                CornerRadius="16">
 
-                                <Button
-                                    HorizontalAlignment="Left"
-                                    Click="btnSupprimer_Click"
-                                    Content="Supprimer" />
+                                <StackPanel Spacing="8">
 
-                                <Button
-                                    HorizontalAlignment="Right"
-                                    Click="btnDetails_Click"
-                                    Content="Détails" />
-                            </StackPanel>
+                                    <TextBlock
+                                        FontSize="22"
+                                        FontWeight="Bold"
+                                        Foreground="#374151"
+                                        Text="{Binding Nom}" />
+
+                                    <TextBlock
+                                        FontSize="16"
+                                        Foreground="#6B7280"
+                                        Text="{Binding Prenom}" />
+
+                                    <TextBlock Foreground="#6B7280" Text="{Binding NumeroIdentification}" />
+
+                                    <TextBlock Foreground="#6B7280" Text="{Binding Adresse}" />
+
+                                    <TextBlock Foreground="#6B7280" Text="{Binding Age}" />
+
+                                    <Border
+                                        Height="1"
+                                        Margin="0,5,0,5"
+                                        Background="#E5E7EB" />
+
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+
+                                        <Button
+                                            Background="#7C3AED"
+                                            BorderThickness="0"
+                                            Click="btnModifier_Click"
+                                            Content="Modifier"
+                                            Foreground="White" />
+
+                                        <Button
+                                            Background="#DC2626"
+                                            BorderThickness="0"
+                                            Click="btnSupprimer_Click"
+                                            Content="Supprimer"
+                                            Foreground="White" />
+
+                                        <Button
+                                            Background="#2563EB"
+                                            BorderThickness="0"
+                                            Click="btnDetails_Click"
+                                            Content="Détails"
+                                            Foreground="White" />
+
+                                    </StackPanel>
+
+                                </StackPanel>
+
+                            </Border>
+
                         </DataTemplate>
+
                     </ListView.ItemTemplate>
 
                 </ListView>
@@ -130,5 +207,7 @@
             </StackPanel>
 
         </Grid>
+
     </ScrollViewer>
+
 </Page>

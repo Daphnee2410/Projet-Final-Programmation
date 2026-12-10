@@ -1,6 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace CentreLoisirs.Models
 {
@@ -11,6 +11,9 @@ namespace CentreLoisirs.Models
         public decimal PrixVente { get; set; }
         public string NomType { get; set; }
         public decimal NoteMoyenne { get; set; }
+
+        public string ImageUrl { get; set; }
+        public BitmapImage Image { get; set; }
 
         public string NoteMoyenneFormatee
         {
@@ -34,4 +37,3 @@ namespace CentreLoisirs.Models
         }
     }
 }
-

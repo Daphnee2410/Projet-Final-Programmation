@@ -1,105 +1,135 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="CentreLoisirs.Views.ConnexionAdminPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:CentreLoisirs.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#F7F5FF"
     mc:Ignorable="d">
 
     <Grid>
+
         <Border
             Width="500"
             Padding="35"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
+            Background="White"
+            BorderBrush="#FBCFE8"
             BorderThickness="1"
             CornerRadius="20">
 
+            <Border.Shadow>
+                <ThemeShadow />
+            </Border.Shadow>
+
             <StackPanel Spacing="18">
 
-                <!-- Icône -->
+                <!--  Icône  -->
 
-                <Viewbox
-                    Width="80"
-                    Height="80"
-                    HorizontalAlignment="Center">
+                <Border
+                    Width="60"
+                    Height="60"
+                    HorizontalAlignment="Center"
+                    Background="#FDF2F8"
+                    CornerRadius="30">
 
-                    <FontIcon Glyph="&#xE72E;"/>
+                    <Viewbox Margin="14">
 
-                </Viewbox>
+                        <FontIcon Foreground="#DB2777" Glyph="&#xE72E;" />
 
-                <!-- Titre -->
+                    </Viewbox>
+
+                </Border>
+
+                <!--  Titre  -->
 
                 <TextBlock
                     HorizontalAlignment="Center"
-                    FontSize="32"
+                    FontSize="30"
                     FontWeight="Bold"
-                    Text="Connexion Administrateur"/>
+                    Foreground="#374151"
+                    Text="Connexion administrateur" />
 
                 <TextBlock
                     HorizontalAlignment="Center"
-                    TextAlignment="Center"
-                    Opacity="0.7"
-                    Text="Accédez à l'espace d'administration du Centre de Loisirs."/>
+                    Foreground="#6B7280"
+                    Text="Accédez à l'espace d'administration du centre."
+                    TextAlignment="Center" />
 
-                <!-- Nom utilisateur -->
+                <!--  Nom utilisateur  -->
 
-                <TextBox
-                    x:Name="txtNomUtilisateur"
-                    Header="Nom d'utilisateur"
-                    PlaceholderText="Entrez votre nom d'utilisateur"/>
+                <TextBlock
+                    FontWeight="SemiBold"
+                    Foreground="#374151"
+                    Text="Nom d'utilisateur" />
 
-                <!-- Mot de passe -->
+                <TextBox x:Name="txtNomUtilisateur" PlaceholderText="Entrez votre nom d'utilisateur" />
 
-                <PasswordBox
-                    x:Name="txtMotPasse"
-                    Header="Mot de passe"/>
+                <!--  Mot de passe  -->
 
-                <!-- Se souvenir -->
+                <TextBlock
+                    FontWeight="SemiBold"
+                    Foreground="#374151"
+                    Text="Mot de passe" />
 
-                <CheckBox
-                    Content="Se souvenir de moi"/>
+                <PasswordBox x:Name="txtMotPasse" />
 
-                <!-- Message d'erreur -->
+                <!--  Se souvenir  -->
+
+                <CheckBox Content="Se souvenir de moi" Foreground="#374151" />
+
+                <!--  Erreur  -->
 
                 <TextBlock
                     x:Name="txtErreur"
-                    Foreground="Red"
+                    Foreground="#DC2626"
                     TextWrapping="Wrap"
-                    Visibility="Collapsed"/>
+                    Visibility="Collapsed" />
 
-                <!-- Boutons -->
+                <!--  Bouton connexion  -->
 
                 <Button
                     Height="45"
-                    Content="Connexion"
+                    Background="#DB2777"
+                    BorderThickness="0"
                     Click="BtnConnexion_Click"
-                    Style="{StaticResource AccentButtonStyle}"/>
+                    Content="Connexion"
+                    Foreground="White" />
+
+                <!--  Bouton mot de passe oublié  -->
 
                 <Button
+                    HorizontalAlignment="Center"
+                    Background="Transparent"
+                    BorderThickness="0"
                     Content="Mot de passe oublié ?"
-                    HorizontalAlignment="Center"/>
+                    Foreground="#DB2777" />
 
-                <!-- Informations -->
+                <!--  Zone information  -->
 
                 <Border
                     Margin="0,10,0,0"
                     Padding="15"
-                    CornerRadius="10">
+                    Background="#FDF2F8"
+                    BorderBrush="#FBCFE8"
+                    BorderThickness="1"
+                    CornerRadius="12">
 
                     <StackPanel>
 
                         <TextBlock
                             FontWeight="SemiBold"
-                            Text="Accès administrateur"/>
+                            Foreground="#374151"
+                            Text="Accès administrateur" />
 
                         <TextBlock
-                            Margin="0,5,0,0"
-                            TextWrapping="Wrap"
-                            Opacity="0.7"
-                            Text="Cette section permet la gestion des adhérents, des activités, des séances, des inscriptions, des statistiques et des exportations CSV."/>
+                            Margin="0,8,0,0"
+                            Foreground="#6B7280"
+                            Text="Cette section permet la gestion des adhérents, des activités, des séances, des inscriptions, des statistiques et des exportations CSV."
+                            TextWrapping="Wrap" />
 
                     </StackPanel>
 
@@ -109,6 +139,6 @@
 
         </Border>
 
-
     </Grid>
+
 </Page>

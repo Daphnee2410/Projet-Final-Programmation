@@ -69,6 +69,12 @@
                     Icon="Save"
                     Tag="Exportation" />
 
+                <NavigationViewItem
+                    x:Name="ItemAjoutAdmin"
+                    Content="Gestion des administrateurs"
+                    Icon="People"
+                    Tag="AjoutAdmin" />
+
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>

@@ -6,110 +6,220 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shapes="using:Microsoft.UI.Xaml.Shapes"
+    Background="#F7F5FF"
     Loaded="Page_Loaded"
     mc:Ignorable="d">
 
-    <Grid Padding="20">
+    <Grid Padding="30">
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel
+        <!--  En-tête  -->
+
+        <Border
             Grid.Row="0"
-            Margin="0,0,0,15"
-            Spacing="5">
+            Margin="0,0,0,20"
+            Padding="25"
+            Background="White"
+            BorderBrush="#DDD6FE"
+            BorderThickness="1"
+            CornerRadius="20">
 
-            <TextBlock
-                FontSize="28"
-                FontWeight="Bold"
-                Text="Gestion des activités" />
+            <StackPanel Spacing="15">
 
-            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock
+                    FontSize="32"
+                    FontWeight="Bold"
+                    Foreground="#374151"
+                    Text="Gestion des activités" />
 
-                <TextBox
-                    x:Name="txtNomActivite"
-                    Width="200"
-                    PlaceholderText="Nom de l'activité" />
+                <TextBlock Foreground="#6B7280" Text="Ajoutez, modifiez et gérez les activités du centre." />
 
-                <TextBox
-                    x:Name="txtCoutOrganisation"
-                    Width="150"
-                    PlaceholderText="Coût d'organisation" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
 
-                <TextBox
-                    x:Name="txtPrixVente"
-                    Width="150"
-                    PlaceholderText="Prix de vente" />
+                    <TextBox
+                        x:Name="txtNomActivite"
+                        Width="220"
+                        Margin="0,0,10,10"
+                        PlaceholderText="Nom de l'activité" />
 
-                <ComboBox
-                    x:Name="cmbType"
-                    Width="180"
-                    PlaceholderText="Type d'activité" />
+                    <TextBox
+                        x:Name="txtCoutOrganisation"
+                        Width="180"
+                        Margin="0,0,10,10"
+                        PlaceholderText="Coût d'organisation" />
 
-                <Button
-                    x:Name="btnAjouter"
-                    Click="AjouterActivite_Click"
-                    Content="Ajouter" />
+                    <TextBox
+                        x:Name="txtPrixVente"
+                        Width="180"
+                        Margin="0,0,10,10"
+                        PlaceholderText="Prix de vente" />
 
-                <Button
-                    x:Name="btnExporterCSV"
-                    Click="btnExporterCSV_Click"
-                    Content="Exporter CSV" />
+                    <ComboBox
+                        x:Name="cmbType"
+                        Width="220"
+                        Margin="0,0,10,10"
+                        PlaceholderText="Type d'activité" />
+
+                    <Button
+                        x:Name="btnAjouter"
+                        Margin="0,0,10,10"
+                        Padding="20,10"
+                        Background="#7C3AED"
+                        BorderThickness="0"
+                        Click="AjouterActivite_Click"
+                        Content="Ajouter"
+                        Foreground="White" />
+
+                    <Button
+                        x:Name="btnExporterCSV"
+                        Margin="0,0,10,10"
+                        Padding="20,10"
+                        Background="#DB2777"
+                        BorderThickness="0"
+                        Click="btnExporterCSV_Click"
+                        Content="Exporter CSV"
+                        Foreground="White" />
+
+                </StackPanel>
+
+                <TextBlock x:Name="txtErreur" Foreground="#DC2626" />
 
             </StackPanel>
 
-            <TextBlock x:Name="txtErreur" Foreground="Red" />
+        </Border>
 
-        </StackPanel>
+        <!--  Liste  -->
 
         <ListView x:Name="listeActivites" Grid.Row="1">
 
             <ListView.ItemTemplate>
+
                 <DataTemplate>
 
                     <Border
-                        Margin="0,0,0,10"
-                        Padding="15"
-                        Background="#2B2B2B"
-                        CornerRadius="8">
+                        Margin="0,0,0,15"
+                        Padding="20"
+                        Background="White"
+                        BorderBrush="#E5E7EB"
+                        BorderThickness="1"
+                        CornerRadius="18">
 
-                        <StackPanel Spacing="6">
+                        <StackPanel Spacing="10">
 
                             <TextBlock
-                                FontSize="20"
+                                FontSize="24"
                                 FontWeight="Bold"
+                                Foreground="#374151"
                                 Text="{Binding Nom}" />
 
-                            <TextBlock FontSize="14" Text="{Binding NomType}" />
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Foreground="#7C3AED"
+                                Text="{Binding NomType}" />
 
-                            <TextBlock FontSize="14" Text="Note moyenne :" />
+                            <Rectangle
+                                Height="1"
+                                Margin="0,5,0,5"
+                                Fill="#E5E7EB" />
 
-                            <TextBlock FontSize="14" Text="{Binding NoteMoyenneFormatee}" />
+                            <Grid ColumnSpacing="20">
 
-                            <TextBlock FontSize="14" Text="Coût d'organisation :" />
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
 
-                            <TextBlock FontSize="14" Text="{Binding CoutOrganisationFormate}" />
+                                <StackPanel Grid.Column="0">
 
-                            <TextBlock FontSize="14" Text="Prix de vente :" />
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Foreground="#6B7280"
+                                        Text="Note moyenne" />
 
-                            <TextBlock FontSize="14" Text="{Binding PrixVenteFormate}" />
+                                    <TextBlock
+                                        FontSize="16"
+                                        Foreground="#374151"
+                                        Text="{Binding NoteMoyenneFormatee}" />
 
-                            <Button Click="btnModifier_Click" Content="Modifier" />
+                                </StackPanel>
 
-                            <Button Click="btnSupprimer_Click" Content="Supprimer" />
+                                <StackPanel Grid.Column="1">
 
-                            <Button
-                                MinWidth="120"
-                                Click="btnDetails_Click"
-                                Content="Détails" />
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Foreground="#6B7280"
+                                        Text="Coût d'organisation" />
+
+                                    <TextBlock
+                                        FontSize="16"
+                                        Foreground="#374151"
+                                        Text="{Binding CoutOrganisationFormate}" />
+
+                                </StackPanel>
+
+                            </Grid>
+
+                            <StackPanel Margin="0,5,0,0">
+
+                                <TextBlock
+                                    FontWeight="SemiBold"
+                                    Foreground="#6B7280"
+                                    Text="Prix de vente" />
+
+                                <TextBlock
+                                    FontSize="16"
+                                    Foreground="#374151"
+                                    Text="{Binding PrixVenteFormate}" />
+
+                            </StackPanel>
+
+                            <StackPanel
+                                Margin="0,10,0,0"
+                                Orientation="Horizontal"
+                                Spacing="12">
+
+                                <Button
+                                    Padding="15,8"
+                                    Background="#7C3AED"
+                                    BorderThickness="0"
+                                    Click="btnModifier_Click"
+                                    Content="Modifier"
+                                    Foreground="White" />
+
+                                <Button
+                                    Padding="15,8"
+                                    Background="#DC2626"
+                                    BorderThickness="0"
+                                    Click="btnSupprimer_Click"
+                                    Content="Supprimer"
+                                    Foreground="White" />
+
+                                <Button
+                                    MinWidth="120"
+                                    Padding="15,8"
+                                    Background="#2563EB"
+                                    BorderThickness="0"
+                                    Click="btnDetails_Click"
+                                    Content="Détails"
+                                    Foreground="White" />
+
+                            </StackPanel>
 
                         </StackPanel>
+
                     </Border>
 
                 </DataTemplate>
+
             </ListView.ItemTemplate>
 
         </ListView>
+
     </Grid>
+
 </Page>

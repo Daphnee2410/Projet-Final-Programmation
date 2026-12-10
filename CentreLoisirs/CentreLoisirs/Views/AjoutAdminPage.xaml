@@ -1,214 +1,152 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="CentreLoisirs.Views.AjoutAdminPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:CentreLoisirs.Views"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    Background="#F7F5FF">
 
     <Grid Padding="30">
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Titre -->
+        <!--  Titre  -->
 
-        <StackPanel Margin="0,0,0,30">
-
-            <TextBlock
-                    Text="Nouvel administrateur"
-                    FontSize="30"
-                    FontWeight="Bold"/>
+        <StackPanel Margin="0,0,0,25" Spacing="6">
 
             <TextBlock
-                    Text="Créer un nouveau compte administrateur."
-                    Opacity="0.7"/>
+                FontSize="32"
+                FontWeight="Bold"
+                Foreground="#374151"
+                Text="Nouvel administrateur" />
+
+            <TextBlock Foreground="#6B7280" Text="Créer un nouveau compte administrateur." />
 
         </StackPanel>
 
-        <!-- Formulaire -->
+        <!--  Formulaire  -->
 
         <Border
-                Grid.Row="1"
-                Padding="25"
-                BorderThickness="1"
-                CornerRadius="16">
+            Grid.Row="1"
+            Padding="25"
+            Background="White"
+            BorderBrush="#FBCFE8"
+            BorderThickness="1"
+            CornerRadius="16">
 
-            <Grid>
+            <StackPanel
+                MaxWidth="550"
+                HorizontalAlignment="Left"
+                Spacing="20">
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                <Border
+                    Width="60"
+                    Height="60"
+                    HorizontalAlignment="Left"
+                    Background="#FDF2F8"
+                    CornerRadius="30">
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+                    <Viewbox Margin="14">
 
-                <!-- Prénom -->
+                        <FontIcon Foreground="#DB2777" Glyph="&#xE72E;" />
 
-                <StackPanel
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        Margin="0,0,15,15">
+                    </Viewbox>
 
-                    <TextBlock Text="Prénom"/>
+                </Border>
 
-                    <TextBox
-                            PlaceholderText="Entrer le prénom"/>
+                <StackPanel Spacing="5">
 
-                </StackPanel>
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Nom d'utilisateur" />
 
-                <!-- Nom -->
-
-                <StackPanel
-                        Grid.Row="0"
-                        Grid.Column="1"
-                        Margin="15,0,0,15">
-
-                    <TextBlock Text="Nom"/>
-
-                    <TextBox
-                            PlaceholderText="Entrer le nom"/>
+                    <TextBox x:Name="txtNomUtilisateur" PlaceholderText="Ex. admin03" />
 
                 </StackPanel>
 
-                <!-- Nom utilisateur -->
+                <StackPanel Spacing="5">
 
-                <StackPanel
-                        Grid.Row="1"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Mot de passe" />
 
-                    <TextBlock Text="Nom d'utilisateur"/>
-
-                    <TextBox
-                            PlaceholderText="admin01"/>
+                    <PasswordBox x:Name="txtMotDePasse" />
 
                 </StackPanel>
 
-                <!-- Courriel -->
+                <StackPanel Spacing="5">
 
-                <StackPanel
-                        Grid.Row="2"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Confirmer le mot de passe" />
 
-                    <TextBlock Text="Courriel"/>
-
-                    <TextBox
-                            PlaceholderText="admin@centreloisirs.ca"/>
+                    <PasswordBox x:Name="txtConfirmation" />
 
                 </StackPanel>
 
-                <!-- Mot de passe -->
+                <Border
+                    Padding="12"
+                    Background="#FDF2F8"
+                    BorderBrush="#FBCFE8"
+                    BorderThickness="1"
+                    CornerRadius="10">
 
-                <StackPanel
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="0,0,15,15">
+                    <TextBlock
+                        Foreground="#6B7280"
+                        Text="Les administrateurs disposent d'un accès complet à la gestion des adhérents, activités, séances, inscriptions et exportations."
+                        TextWrapping="Wrap" />
 
-                    <TextBlock Text="Mot de passe"/>
+                </Border>
 
-                    <PasswordBox />
+                <TextBlock
+                    x:Name="txtMessage"
+                    Foreground="#DC2626"
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
 
-                </StackPanel>
-
-                <!-- Confirmation -->
-
-                <StackPanel
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Margin="15,0,0,15">
-
-                    <TextBlock Text="Confirmer le mot de passe"/>
-
-                    <PasswordBox />
-
-                </StackPanel>
-
-                <!-- Rôle -->
-
-                <StackPanel
-                        Grid.Row="4"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
-
-                    <TextBlock Text="Rôle"/>
-
-                    <ComboBox>
-
-                        <ComboBoxItem Content="Administrateur"/>
-                        <ComboBoxItem Content="Super administrateur"/>
-
-                    </ComboBox>
-
-                </StackPanel>
-
-                <!-- Téléphone -->
-
-                <StackPanel
-                        Grid.Row="5"
-                        Grid.ColumnSpan="2"
-                        Margin="0,0,0,15">
-
-                    <TextBlock Text="Téléphone"/>
-
-                    <TextBox
-                            PlaceholderText="(819) 555-1234"/>
-
-                </StackPanel>
-
-                <!-- Actif -->
-
-                <StackPanel
-                        Grid.Row="6"
-                        Grid.ColumnSpan="2">
-
-                    <ToggleSwitch
-                            Header="Compte actif"
-                            IsOn="True"/>
-
-                </StackPanel>
-
-            </Grid>
+            </StackPanel>
 
         </Border>
 
-        <!-- Boutons -->
+        <!--  Boutons  -->
 
         <StackPanel
-                Grid.Row="2"
-                Orientation="Horizontal"
-                HorizontalAlignment="Right"
-                Spacing="12"
-                Margin="0,25,0,0">
+            Grid.Row="2"
+            Margin="0,25,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="12">
 
             <Button
-                    Content="Annuler"
-                    MinWidth="120"/>
+                MinWidth="120"
+                Background="#E5E7EB"
+                Click="BtnAnnuler_Click"
+                Content="Annuler"
+                Foreground="#374151" />
 
             <Button
-                    Content="Réinitialiser"
-                    MinWidth="120"/>
+                MinWidth="120"
+                Background="#F3E8FF"
+                Click="BtnReinitialiser_Click"
+                Content="Réinitialiser"
+                Foreground="#7C3AED" />
 
             <Button
-                    Content="Créer l'administrateur"
-                    MinWidth="200"
-                    Style="{StaticResource AccentButtonStyle}"/>
+                MinWidth="200"
+                Background="#DB2777"
+                BorderThickness="0"
+                Click="BtnCreer_Click"
+                Content="Créer l'administrateur"
+                Foreground="White" />
 
         </StackPanel>
 
     </Grid>
+
 </Page>
