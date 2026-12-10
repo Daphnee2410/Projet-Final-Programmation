@@ -933,5 +933,36 @@ namespace CentreLoisirs.Singletons
             return liste;
         }
 
+
+        // Méthode qui récupère les administrateurs pour l'exportation CSV
+        public async Task<List<string[]>> chargerAdministrateursExport()
+        {
+            List<string[]> administrateurs = new List<string[]>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = @"
+        SELECT id_administrateur, nom_utilisateur
+        FROM Administrateur
+        ORDER BY nom_utilisateur";
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                administrateurs.Add(new string[]
+                {
+            r["id_administrateur"].ToString(),
+            r["nom_utilisateur"].ToString()
+                });
+            }
+
+            return administrateurs;
+        }
+
     }
 }
