@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Threading.Tasks;
 using CentreLoisirs;
 using CentreLoisirs.Models;
 using CentreLoisirs.Singletons;
@@ -35,12 +34,7 @@ namespace CentreLoisirs.Views
             {
                 await bd.chargerActivites();
 
-                activitesAffichees.Clear();
-
-                foreach (Activite activite in bd.ListeActivites)
-                {
-                    activitesAffichees.Add(activite);
-                }
+                actualiserListeActivites();
 
                 txtNombreAdherents.Text =
                     (await bd.nombreAdherents()).ToString();
@@ -58,24 +52,14 @@ namespace CentreLoisirs.Views
             }
             catch (Exception ex)
             {
-                ContentDialog dialogue = new ContentDialog
-                {
-                    Title = "Erreur",
-                    Content = ex.Message,
-                    CloseButtonText = "OK",
-                    XamlRoot = this.XamlRoot
-                };
-
-                await dialogue.ShowAsync();
+                await afficherMessage("Erreur", ex.Message);
             }
         }
 
-        // Méthode qui recherche les activités selon le texte entré
-        private void TxtRecherche_TextChanged(
-            AutoSuggestBox sender,
-            AutoSuggestBoxTextChangedEventArgs args)
+        // Méthode qui actualise les activités affichées selon la recherche
+        private void actualiserListeActivites()
         {
-            string recherche = sender.Text.Trim().ToLower();
+            string recherche = txtRecherche.Text.Trim().ToLower();
 
             activitesAffichees.Clear();
 
@@ -94,35 +78,35 @@ namespace CentreLoisirs.Views
                 : Visibility.Collapsed;
         }
 
+        // Méthode qui recherche les activités selon le texte entré
+        private void TxtRecherche_TextChanged(
+            AutoSuggestBox sender,
+            AutoSuggestBoxTextChangedEventArgs args)
+        {
+            actualiserListeActivites();
+        }
+
         // Méthode qui affiche les séances de l'activité sélectionnée et permet de s'inscrire
         private async void BtnConsulterSeances_Click(
             object sender, RoutedEventArgs e)
         {
             Button bouton = sender as Button;
-
             Activite activite = bouton?.DataContext as Activite;
 
             if (activite == null)
                 return;
 
-            // Vérifie que l'utilisateur est connecté comme adhérent
             if (MainPage.AdherentConnecte == null)
             {
-                ContentDialog messageConnexion = new ContentDialog
-                {
-                    Title = "Connexion requise",
-                    Content = "Vous devez être connecté comme adhérent pour vous inscrire à une séance.",
-                    CloseButtonText = "OK",
-                    XamlRoot = this.XamlRoot
-                };
+                await afficherMessage(
+                    "Connexion requise",
+                    "Vous devez être connecté comme adhérent pour vous inscrire à une séance.");
 
-                await messageConnexion.ShowAsync();
                 return;
             }
 
             try
             {
-                // Charge les séances de la base de données
                 await bd.chargerSeances();
 
                 List<Seance> seances = bd.ListeSeances
@@ -131,19 +115,13 @@ namespace CentreLoisirs.Views
 
                 if (seances.Count == 0)
                 {
-                    ContentDialog aucuneSeance = new ContentDialog
-                    {
-                        Title = "Aucune séance",
-                        Content = "Aucune séance n'est disponible pour cette activité.",
-                        CloseButtonText = "OK",
-                        XamlRoot = this.XamlRoot
-                    };
+                    await afficherMessage(
+                        "Aucune séance",
+                        "Aucune séance n'est disponible pour cette activité.");
 
-                    await aucuneSeance.ShowAsync();
                     return;
                 }
 
-                // Crée la liste des séances à afficher
                 ComboBox choixSeance = new ComboBox
                 {
                     Width = 350,
@@ -153,12 +131,10 @@ namespace CentreLoisirs.Views
 
                 foreach (Seance seance in seances)
                 {
-                    string description =
+                    choixSeance.Items.Add(
                         "Séance #" + seance.IdSeance +
                         " | " + seance.DateHeureDebut.ToString("yyyy-MM-dd HH:mm") +
-                        " | Places disponibles : " + seance.PlacesDisponibles;
-
-                    choixSeance.Items.Add(description);
+                        " | Places disponibles : " + seance.PlacesDisponibles);
                 }
 
                 choixSeance.SelectedIndex = 0;
@@ -181,7 +157,6 @@ namespace CentreLoisirs.Views
 
                 contenu.Children.Add(choixSeance);
 
-                // Affiche la fenêtre de choix et d'inscription
                 ContentDialog dialogue = new ContentDialog
                 {
                     Title = "Choisir une séance",
@@ -200,60 +175,140 @@ namespace CentreLoisirs.Views
                 if (choixSeance.SelectedIndex < 0)
                     return;
 
-                // Récupère la séance sélectionnée
                 Seance seanceChoisie = seances[choixSeance.SelectedIndex];
 
-                // Vérifie si la séance possède encore des places
                 if (seanceChoisie.PlacesDisponibles <= 0)
                 {
-                    ContentDialog complet = new ContentDialog
-                    {
-                        Title = "Séance complète",
-                        Content = "Il ne reste plus de places disponibles pour cette séance.",
-                        CloseButtonText = "OK",
-                        XamlRoot = this.XamlRoot
-                    };
+                    await afficherMessage(
+                        "Séance complète",
+                        "Il ne reste plus de places disponibles pour cette séance.");
 
-                    await complet.ShowAsync();
                     return;
                 }
 
-                // Inscrit l'adhérent dans la séance choisie
                 await bd.inscrireAdherent(
                     seanceChoisie.IdSeance,
-                    MainPage.AdherentConnecte.NumeroIdentification
-                );
+                    MainPage.AdherentConnecte.NumeroIdentification);
 
-                // Actualise les séances et les statistiques
                 await bd.chargerSeances();
 
-                txtNombreSeances.Text =
-                    (await bd.nombreSeances()).ToString();
-
-                ContentDialog confirmation = new ContentDialog
-                {
-                    Title = "Inscription réussie",
-                    Content = "Vous êtes maintenant inscrit à la séance du " +
-                              seanceChoisie.DateHeureDebut.ToString("yyyy-MM-dd HH:mm") +
-                              " pour l'activité " + activite.Nom + ".",
-                    CloseButtonText = "Super !",
-                    XamlRoot = this.XamlRoot
-                };
-
-                await confirmation.ShowAsync();
+                await afficherMessage(
+                    "Inscription réussie",
+                    "Vous êtes maintenant inscrit à la séance du " +
+                    seanceChoisie.DateHeureDebut.ToString("yyyy-MM-dd HH:mm") +
+                    " pour l'activité " + activite.Nom + ".");
             }
             catch (Exception ex)
             {
-                ContentDialog erreur = new ContentDialog
+                await afficherMessage("Inscription impossible", ex.Message);
+            }
+        }
+
+        // Méthode qui permet à un adhérent d'évaluer une activité
+        private async void BtnEvaluerActivite_Click(
+            object sender, RoutedEventArgs e)
+        {
+            Button bouton = sender as Button;
+            Activite activite = bouton?.DataContext as Activite;
+
+            if (activite == null)
+                return;
+
+            if (MainPage.AdherentConnecte == null)
+            {
+                await afficherMessage(
+                    "Connexion requise",
+                    "Vous devez être connecté comme adhérent pour évaluer une activité.");
+
+                return;
+            }
+
+            try
+            {
+                ComboBox choixNote = new ComboBox
                 {
-                    Title = "Inscription impossible",
-                    Content = ex.Message,
-                    CloseButtonText = "OK",
+                    Width = 250,
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    PlaceholderText = "Choisissez une note"
+                };
+
+                choixNote.Items.Add("1 étoile");
+                choixNote.Items.Add("2 étoiles");
+                choixNote.Items.Add("3 étoiles");
+                choixNote.Items.Add("4 étoiles");
+                choixNote.Items.Add("5 étoiles");
+
+                choixNote.SelectedIndex = 4;
+
+                StackPanel contenu = new StackPanel
+                {
+                    Spacing = 12
+                };
+
+                contenu.Children.Add(new TextBlock
+                {
+                    Text = "Activité : " + activite.Nom,
+                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold
+                });
+
+                contenu.Children.Add(new TextBlock
+                {
+                    Text = "Quelle note souhaitez-vous attribuer à cette activité ?"
+                });
+
+                contenu.Children.Add(choixNote);
+
+                ContentDialog dialogue = new ContentDialog
+                {
+                    Title = "Évaluer l'activité",
+                    Content = contenu,
+                    PrimaryButtonText = "Enregistrer ma note",
+                    CloseButtonText = "Annuler",
+                    DefaultButton = ContentDialogButton.Primary,
                     XamlRoot = this.XamlRoot
                 };
 
-                await erreur.ShowAsync();
+                ContentDialogResult resultat = await dialogue.ShowAsync();
+
+                if (resultat != ContentDialogResult.Primary)
+                    return;
+
+                int note = choixNote.SelectedIndex + 1;
+
+                await bd.noterActivite(
+                    MainPage.AdherentConnecte.NumeroIdentification,
+                    activite.Nom,
+                    note);
+
+                // Recharge les activités pour actualiser les moyennes
+                await bd.chargerActivites();
+
+                actualiserListeActivites();
+
+                await afficherMessage(
+                    "Évaluation enregistrée",
+                    "Merci ! Votre note de " + note +
+                    "/5 a été enregistrée pour " + activite.Nom + ".");
             }
+            catch (Exception ex)
+            {
+                await afficherMessage("Évaluation impossible", ex.Message);
+            }
+        }
+
+        // Méthode qui affiche un message dans une fenêtre
+        private async System.Threading.Tasks.Task afficherMessage(
+            string titre, string message)
+        {
+            ContentDialog dialogue = new ContentDialog
+            {
+                Title = titre,
+                Content = message,
+                CloseButtonText = "OK",
+                XamlRoot = this.XamlRoot
+            };
+
+            await dialogue.ShowAsync();
         }
     }
 }

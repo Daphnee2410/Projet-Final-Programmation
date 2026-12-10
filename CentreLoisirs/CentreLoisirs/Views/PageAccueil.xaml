@@ -111,11 +111,18 @@
                                     <TextBlock FontWeight="SemiBold" Text="{Binding PrixVente}" />
                                     <TextBlock FontWeight="SemiBold" Text="$" />
                                 </StackPanel>
-                                
+
                                 <Button
                                     HorizontalAlignment="Stretch"
                                     Click="BtnConsulterSeances_Click"
                                     Content="Consulter les séances" />
+
+
+                                <Button
+                                    HorizontalAlignment="Stretch"
+                                    Click="BtnEvaluerActivite_Click"
+                                    Content="Évaluer l'activité" />
+
 
                             </StackPanel>
                         </Border>

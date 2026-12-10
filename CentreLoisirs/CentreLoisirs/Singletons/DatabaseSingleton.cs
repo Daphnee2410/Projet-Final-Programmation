@@ -1121,6 +1121,5 @@ namespace CentreLoisirs.Singletons
             await commande.ExecuteNonQueryAsync();
         }
 
-
     }
 }
