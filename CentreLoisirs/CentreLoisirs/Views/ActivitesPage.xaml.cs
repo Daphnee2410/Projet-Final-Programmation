@@ -165,5 +165,14 @@ namespace CentreLoisirs.Views
                 await FileIO.WriteLinesAsync(fichier, lignes);
             }
         }
+
+        // Méthode qui ouvre les détails de l'activité sélectionnée
+        private void btnDetails_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = sender as Button;
+            Activite activite = bouton.DataContext as Activite;
+
+            Frame.Navigate(typeof(DetailsActivitePage), activite);
+        }
     }
 }

@@ -99,6 +99,11 @@
 
                             <Button Click="btnSupprimer_Click" Content="Supprimer" />
 
+                            <Button
+                                MinWidth="120"
+                                Click="btnDetails_Click"
+                                Content="Détails" />
+
                         </StackPanel>
                     </Border>
 
