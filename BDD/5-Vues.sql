@@ -1,9 +1,10 @@
+
 /*
 Sujet: Project final (Gestion des activites d'un centre de loisirs)
 Fichier: 5-Vues.sql
 Date: 11-28-2026
 Étudiantes : Laura Caleno Et Daphnée Lebel
- */
+*/
 
 -- VUE 1 : Participant ayant le plus de séances
 
@@ -20,13 +21,17 @@ GROUP BY
     a.numero_id,
     a.nom,
     a.prenom
-HAVING COUNT(i.id) >= ALL (
-    SELECT COUNT(*)
-    FROM inscription
-    GROUP BY numero_adherent
+HAVING COUNT(i.id) = (
+    SELECT MAX(statistiques.nombre_seances)
+    FROM (
+        SELECT COUNT(*) AS nombre_seances
+        FROM inscription
+        GROUP BY numero_adherent
+    ) AS statistiques
 );
 
 SELECT * FROM vue_participant_plus_actif;
+
 
 -- VUE 2 : Prix moyen des activités par participant
 
@@ -50,6 +55,7 @@ GROUP BY
 
 SELECT * FROM vue_prix_moyen_par_participant;
 
+
 -- VUE 3 : Notes d'appréciation pour chaque activité
 
 CREATE OR REPLACE VIEW vue_notes_par_activite AS
@@ -69,6 +75,7 @@ INNER JOIN adherent a
 WHERE i.note_du_client IS NOT NULL;
 
 SELECT * FROM vue_notes_par_activite;
+
 
 -- VUE 4 : Moyenne générale des notes
 
@@ -95,6 +102,7 @@ LEFT JOIN inscription i
 GROUP BY ac.nom;
 
 SELECT * FROM vue_participants_par_activite;
+
 
 -- VUE 6 : Moyenne des participants par mois
 
@@ -123,6 +131,7 @@ GROUP BY
     statistiques.mois;
 
 SELECT * FROM vue_moyenne_participants_par_mois;
+
 
 -- VUE 7 : Prix moyen par activité pour chaque participant
 

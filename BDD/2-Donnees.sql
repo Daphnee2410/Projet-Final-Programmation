@@ -6,186 +6,189 @@ Date: 11-28-2026
  */
 
 -- 1. Administrateurs
+-- Mot de passe en clair pour correspondre a l'authentification actuelle de l'application.
+
 INSERT INTO Administrateur (nom_utilisateur, mot_de_passe)
-VALUES ('admin01', SHA2('Centre2026!', 256)),
-       ('admin02', SHA2('Centre2026!', 256));
+VALUES
+    ('admin01', 'admin'),
+    ('admin02', 'admin')
+ON DUPLICATE KEY UPDATE
+    mot_de_passe = VALUES(mot_de_passe);
 
 
--- 2. Categories
-INSERT INTO Categorie (nom)
-VALUES ('Escalade'),
-       ('Raquette'),
-       ('Cirque'),
-       ('Tricot'),
-       ('Danse'),
-       ('Musique'),
-       ('Natation'),
-       ('Yoga'),
-       ('Cuisine'),
-       ('Photographie');
+-- 2. Types d'activites
+
+INSERT IGNORE INTO TypeActivite (nom_type)
+VALUES
+    ('Sport'),
+    ('Loisir'),
+    ('Autre'),
+    ('Culture'),
+    ('Bien-etre');
 
 
--- 3. Activites
-INSERT INTO Activite
-    (nom, image_url, cout_organisation, prix_vente, id_categorie)
-VALUES ('Escalade debutant', 'https://example.com/escalade.jpg', 150, 225,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Escalade')),
+-- 3. Categories
 
-       ('Raquette en foret', 'https://example.com/raquette.jpg', 80, 120,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Raquette')),
-
-       ('Cirque pour adultes', 'https://example.com/cirque.jpg', 100, 160,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Cirque')),
-
-       ('Atelier tricot', 'https://example.com/tricot.jpg', 30, 55,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Tricot')),
-
-       ('Danse contemporaine', 'https://example.com/danse.jpg', 60, 95,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Danse')),
-
-       ('Initiation guitare', 'https://example.com/guitare.jpg', 90, 140,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Musique')),
-
-       ('Natation adulte', 'https://example.com/natation.jpg', 70, 110,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Natation')),
-
-       ('Yoga relaxation', 'https://example.com/yoga.jpg', 40, 70,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Yoga')),
-
-       ('Cuisine italienne', 'https://example.com/cuisine.jpg', 85, 130,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Cuisine')),
-
-       ('Photographie numerique', 'https://example.com/photo.jpg', 50, 90,
-        (SELECT id_categorie FROM Categorie WHERE nom = 'Photographie'));
+INSERT IGNORE INTO Categorie (nom)
+VALUES
+    ('Sport'),
+    ('Loisir'),
+    ('Culture'),
+    ('Bien-être'),
+    ('Arts');
 
 
--- 4. Adherents
--- Le numero et l'age sont generes par le trigger
+-- 4. Activites
+-- Images reelles utilisees pour illustrer les activites.
+
+INSERT INTO Activite (nom, image_url, cout_org, prix_vente, nom_type)
+VALUES
+    ('Badminton',
+     'https://images.unsplash.com/photo-1785488806636-abe2e1a29c5f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=1200',
+     8.00, 12.00, 'Sport'),
+
+    ('Basketball',
+     'https://images.unsplash.com/photo-1636662978233-bbaf957292c9?auto=format&fit=crop&fit=crop&w=1200&q=80',
+     7.00, 11.00, 'Sport'),
+
+    ('Bricolage',
+     'https://i0.wp.com/cairosworkshop.com/wp-content/uploads/2023/04/IMG_0581.jpg?fit=2000%2C1333&ssl=1',
+     9.00, 14.00, 'Autre'),
+
+    ('Cuisine',
+     'https://cdn.dorik.com/627d4e23b22ee00011a32572/64eb7b98b8f9d40029aafd1c/images/cours-cuisine_fyfelshi.jpg',
+     12.00, 18.00, 'Loisir'),
+
+    ('Danse',
+     'https://www.wstudio.app/baile/hero-baile-image.jpg',
+     7.00, 11.00, 'Loisir'),
+
+    ('Échecs',
+     'https://images.unsplash.com/photo-1646109324562-aab0ec63a54f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=80&w=1200',
+     5.00, 8.00, 'Loisir'),
+
+    ('Football',
+     'https://www.soccerlandcatalunya.com/media/items/medium/32cd5-football04.jpg',
+     6.00, 10.00, 'Sport'),
+
+    ('Jardinage',
+     'https://images.unsplash.com/photo-1597868165956-03a6827955b1?fit=fillmax&fm=jpg&ixlib=rb-4.0.3&q=80',
+     5.00, 9.00, 'Autre'),
+
+    ('Yoga',
+     'https://images.squarespace-cdn.com/content/v1/55df87ece4b0e7ba5dab91fb/1637697567097-2P6V28F33XZZA62C6TF1/IMG_3100.jpg?format=1000w',
+     6.00, 10.00, 'Bien-etre'),
+
+    ('Photographie',
+     'https://images.unsplash.com/photo-1661668724998-fd8c24e1cd1a?auto=format&fit=crop&fm=jpg&ixlib=rb-4.0.3&q=80&w=1200',
+     8.00, 13.00, 'Culture')
+
+ON DUPLICATE KEY UPDATE
+    image_url = VALUES(image_url),
+    cout_org = VALUES(cout_org),
+    prix_vente = VALUES(prix_vente),
+    nom_type = VALUES(nom_type);
+
+
+-- 5. Adherents
+-- Le trigger calcule l'age et genere le numero si numero_id est vide.
+-- L'age est NULL pour laisser le trigger effectuer le calcul.
+-- Le mot de passe de test est test123 pour les comptes de demonstration.
 
 INSERT INTO Adherent
-    (numero_identification, nom, prenom, adresse, date_naissance)
-VALUES ('', 'Trudel', 'Alice', '125 rue des Fleurs, Trois-Rivieres', '2003-05-15'),
-       ('', 'Martin', 'Lucas', '45 rue Notre-Dame, Trois-Rivieres', '2001-08-22'),
-       ('', 'Gagnon', 'Emma', '89 avenue Royale, Trois-Rivieres', '1999-03-10'),
-       ('', 'Roy', 'Nathan', '12 rue Saint-Paul, Trois-Rivieres', '2004-11-02'),
-       ('', 'Cote', 'Camille', '78 boulevard des Chenaux, Trois-Rivieres', '2000-06-18'),
-       ('', 'Bouchard', 'Thomas', '34 rue Laviolette, Trois-Rivieres', '2002-09-12'),
-       ('', 'Fortin', 'Lea', '56 rue Sainte-Cecile, Trois-Rivieres', '2005-01-25'),
-       ('', 'Morin', 'Gabriel', '91 rue Fusey, Trois-Rivieres', '1998-12-04'),
-       ('', 'Lavoie', 'Sarah', '23 rue des Pins, Trois-Rivieres', '2003-07-30'),
-       ('', 'Pelletier', 'Alex', '67 rue Saint-Maurice, Trois-Rivieres', '2001-04-09');
+    (numero_id, nom, prenom, adresse, date_naissance, age, mdp)
+VALUES
+    ('', 'Trudel', 'Alice', '125 rue des Fleurs, Trois-Rivieres', '2003-05-15', NULL, 'test123'),
+    ('', 'Martin', 'Lucas', '45 rue Notre-Dame, Trois-Rivieres', '2001-08-22', NULL, 'test123'),
+    ('', 'Gagnon', 'Emma', '89 avenue Royale, Trois-Rivieres', '1999-03-10', NULL, 'test123'),
+    ('', 'Roy', 'Nathan', '12 rue Saint-Paul, Trois-Rivieres', '2004-11-02', NULL, 'test123'),
+    ('', 'Cote', 'Camille', '78 boulevard des Chenaux, Trois-Rivieres', '2000-06-18', NULL, 'test123'),
+    ('', 'Bouchard', 'Thomas', '34 rue Laviolette, Trois-Rivieres', '2002-09-12', NULL, 'test123'),
+    ('', 'Fortin', 'Lea', '56 rue Sainte-Cecile, Trois-Rivieres', '2005-01-25', NULL, 'test123'),
+    ('', 'Morin', 'Gabriel', '91 rue Fusey, Trois-Rivieres', '1998-12-04', NULL, 'test123'),
+    ('', 'Lavoie', 'Sarah', '23 rue des Pins, Trois-Rivieres', '2003-07-30', NULL, 'test123'),
+    ('', 'Pelletier', 'Alex', '67 rue Saint-Maurice, Trois-Rivieres', '2001-04-09', NULL, 'test123');
 
 
--- 5. Seances
+-- 6. Seances
+
 INSERT INTO Seance
-(id_activite, date_heure_debut, date_heure_fin,
- places_max, places_disponibles)
-VALUES ((SELECT id_activite FROM Activite WHERE nom = 'Escalade debutant'),
-        '2026-12-02 09:00:00', '2026-12-02 11:00:00', 15, 15),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Raquette en foret'),
-        '2026-12-03 10:00:00', '2026-12-03 12:00:00', 12, 12),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Cirque pour adultes'),
-        '2026-12-04 14:00:00', '2026-12-04 16:00:00', 10, 10),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Atelier tricot'),
-        '2026-12-05 13:00:00', '2026-12-05 15:00:00', 12, 12),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Danse contemporaine'),
-        '2026-12-06 18:00:00', '2026-12-06 19:30:00', 15, 15),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Initiation guitare'),
-        '2026-12-07 10:00:00', '2026-12-07 12:00:00', 10, 10),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Natation adulte'),
-        '2026-12-08 09:00:00', '2026-12-08 10:30:00', 15, 15),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Yoga relaxation'),
-        '2026-12-09 17:00:00', '2026-12-09 18:00:00', 12, 12),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Cuisine italienne'),
-        '2026-12-10 15:00:00', '2026-12-10 17:00:00', 10, 10),
-
-       ((SELECT id_activite FROM Activite WHERE nom = 'Photographie numerique'),
-        '2026-12-11 13:00:00', '2026-12-11 15:00:00', 12, 12);
+    (date, heure, duree_minutes, nb_place_max, nb_place_occupe, nom_activite)
+VALUES
+    ('2026-12-10', '09:00:00', 120, 15, 0, 'Badminton'),
+    ('2026-12-11', '10:00:00', 120, 12, 0, 'Basketball'),
+    ('2026-12-12', '14:00:00', 120, 10, 0, 'Bricolage'),
+    ('2026-12-13', '13:00:00', 120, 12, 0, 'Cuisine'),
+    ('2026-12-14', '18:00:00', 90, 15, 0, 'Danse'),
+    ('2026-12-15', '10:00:00', 120, 10, 0, 'Échecs'),
+    ('2026-12-16', '09:00:00', 90, 15, 0, 'Football'),
+    ('2026-12-17', '17:00:00', 60, 12, 0, 'Jardinage'),
+    ('2026-12-18', '15:00:00', 120, 10, 0, 'Yoga'),
+    ('2026-12-19', '13:00:00', 120, 12, 0, 'Photographie');
 
 
--- 6. Inscriptions
--- Le trigger diminue automatiquement les places disponibles
--- Recuperer les identifiants des adherents
-SET @alice = (SELECT numero_identification
-              FROM Adherent
-              WHERE prenom = 'Alice');
-SET @lucas = (SELECT numero_identification
-              FROM Adherent
-              WHERE prenom = 'Lucas');
-SET @emma = (SELECT numero_identification
-             FROM Adherent
-             WHERE prenom = 'Emma');
-SET @nathan = (SELECT numero_identification
-               FROM Adherent
-               WHERE prenom = 'Nathan');
-SET @camille = (SELECT numero_identification
-                FROM Adherent
-                WHERE prenom = 'Camille');
-SET @thomas = (SELECT numero_identification
-               FROM Adherent
-               WHERE prenom = 'Thomas');
-SET @lea = (SELECT numero_identification
-            FROM Adherent
-            WHERE prenom = 'Lea');
-SET @gabriel = (SELECT numero_identification
-                FROM Adherent
-                WHERE prenom = 'Gabriel');
-SET @sarah = (SELECT numero_identification
-              FROM Adherent
-              WHERE prenom = 'Sarah');
-SET @alex = (SELECT numero_identification
-             FROM Adherent
-             WHERE prenom = 'Alex');
 
--- Inserer les inscriptions
+-- 7. Inscriptions
+-- Les triggers mettent a jour le nombre de places occupees.
 
-INSERT INTO Inscription
-    (numero_identification, id_seance, note)
-VALUES (@alice, 1, 4.5),
-       (@lucas, 2, 4.0),
-       (@emma, 3, 5.0),
-       (@nathan, 4, 3.5),
-       (@camille, 5, 4.5),
-       (@thomas, 6, 4.0),
-       (@lea, 7, 5.0),
-       (@gabriel, 8, 4.5),
-       (@sarah, 9, 4.0),
-       (@alex, 10, 4.5);
+DROP TEMPORARY TABLE IF EXISTS tmp_inscriptions;
 
--- Verification des donnees
+CREATE TEMPORARY TABLE tmp_inscriptions AS
+SELECT
+    s.id AS seance_id,
+    a.numero_id AS numero_adherent,
+    v.note
+FROM
+(
+    SELECT 'Alice' AS prenom, 'Badminton' AS activite, 4.5 AS note
+    UNION ALL SELECT 'Lucas', 'Basketball', 4.0
+    UNION ALL SELECT 'Emma', 'Bricolage', 5.0
+    UNION ALL SELECT 'Nathan', 'Cuisine', 3.5
+    UNION ALL SELECT 'Camille', 'Danse', 4.5
+    UNION ALL SELECT 'Thomas', 'Échecs', 4.0
+    UNION ALL SELECT 'Lea', 'Football', 5.0
+    UNION ALL SELECT 'Gabriel', 'Jardinage', 4.5
+    UNION ALL SELECT 'Sarah', 'Yoga', 4.0
+    UNION ALL SELECT 'Alex', 'Photographie', 4.5
+) AS v
+INNER JOIN Adherent a
+    ON a.prenom = v.prenom
+INNER JOIN Seance s
+    ON s.nom_activite = v.activite;
 
-SELECT 'Administrateur' AS table_nom, COUNT(*) AS total
-FROM Administrateur
+INSERT INTO Inscription (
+    seance_id,
+    numero_adherent,
+    note_du_client
+)
+SELECT
+    t.seance_id,
+    t.numero_adherent,
+    t.note
+FROM tmp_inscriptions t
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM Inscription i
+    WHERE i.numero_adherent = t.numero_adherent
+      AND i.seance_id = t.seance_id
+);
 
+DROP TEMPORARY TABLE IF EXISTS tmp_inscriptions;
+
+
+-- 8. Verification des donnees
+
+SELECT 'Administrateur' AS table_nom, COUNT(*) AS total FROM Administrateur
 UNION ALL
-
-SELECT 'Adherent', COUNT(*)
-FROM Adherent
-
+SELECT 'Adherent', COUNT(*) FROM Adherent
 UNION ALL
-
-SELECT 'Categorie', COUNT(*)
-FROM Categorie
-
+SELECT 'TypeActivite', COUNT(*) FROM TypeActivite
 UNION ALL
-
-SELECT 'Activite', COUNT(*)
-FROM Activite
-
+SELECT 'Categorie', COUNT(*) FROM Categorie
 UNION ALL
-
-SELECT 'Seance', COUNT(*)
-FROM Seance
-
+SELECT 'Activite', COUNT(*) FROM Activite
 UNION ALL
-
-SELECT 'Inscription', COUNT(*)
-FROM Inscription;
+SELECT 'Seance', COUNT(*) FROM Seance
+UNION ALL
+SELECT 'Inscription', COUNT(*) FROM Inscription;

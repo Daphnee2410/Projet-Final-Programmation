@@ -1,148 +1,147 @@
+
 /*
 Sujet: Project final (Gestion des activites d'un centre de loisirs)
 Fichier: 3-Triggers.sql
 Date: 11-28-2026
 Étudiantes : Laura Caleno Et Daphnée Lebel
- */
+*/
+
+DELIMITER $$
 
 -- 1. generation automatique du numéro et l'âge
-DELIMITER $$
+
+DROP TRIGGER IF EXISTS trg_adherent_before_insert$$
+
 CREATE TRIGGER trg_adherent_before_insert
-    BEFORE INSERT
-    ON Adherent
-    FOR EACH ROW
+BEFORE INSERT ON Adherent
+FOR EACH ROW
 BEGIN
     DECLARE v_numero VARCHAR(20);
     DECLARE v_existe INT DEFAULT 1;
 
-    -- Verifier que l'adherent a au moins 18 ans
-    SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.date_naissance, CURDATE());
-
-    IF NEW.age < 18 THEN
+    IF NEW.date_naissance IS NULL THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'L adherent doit avoir au moins 18 ans.';
+            SET MESSAGE_TEXT = 'La date de naissance est obligatoire.';
     END IF;
 
-    -- Generer un numero unique
-    WHILE v_existe > 0
-        DO
-
-            SET v_numero = CONCAT(
-                    UPPER(LEFT(NEW.prenom, 1)),
-                    UPPER(LEFT(NEW.nom, 1)),
-                    '-',
-                    YEAR(NEW.date_naissance),
-                    '-',
-                    LPAD(FLOOR(100 + RAND() * 900), 3, '0')
-                           );
-
-            SELECT COUNT(*)
-            INTO v_existe
-            FROM Adherent
-            WHERE numero_identification = v_numero;
-
-        END WHILE;
-
-    SET NEW.numero_identification = v_numero;
-
-END$$
-
--- 2. Recalcul de l'âge lors d'une modification
-
-CREATE TRIGGER trg_adherent_before_update
-    BEFORE UPDATE
-    ON Adherent
-    FOR EACH ROW
-BEGIN
-
-    SET NEW.age = TIMESTAMPDIFF(
-            YEAR,
-            NEW.date_naissance,
-            CURDATE()
-                  );
+    SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.date_naissance, CURDATE());
 
     IF NEW.age < 18 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Un adherent doit avoir au moins 18 ans.';
     END IF;
 
+    IF NEW.numero_id IS NULL OR TRIM(NEW.numero_id) = '' THEN
+        WHILE v_existe > 0 DO
+            SET v_numero = CONCAT(
+                UPPER(LEFT(NEW.prenom, 1)),
+                UPPER(LEFT(NEW.nom, 1)),
+                '-',
+                YEAR(NEW.date_naissance),
+                '-',
+                LPAD(FLOOR(100 + RAND() * 900), 3, '0')
+            );
+
+            SELECT COUNT(*) INTO v_existe
+            FROM Adherent
+            WHERE numero_id = v_numero;
+        END WHILE;
+
+        SET NEW.numero_id = v_numero;
+    END IF;
 END$$
+
+
+-- 2. Recalcul de l'âge lors d'une modification
+
+DROP TRIGGER IF EXISTS trg_adherent_before_update$$
+
+CREATE TRIGGER trg_adherent_before_update
+BEFORE UPDATE ON Adherent
+FOR EACH ROW
+BEGIN
+    IF NEW.date_naissance IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'La date de naissance est obligatoire.';
+    END IF;
+
+    SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.date_naissance, CURDATE());
+
+    IF NEW.age < 18 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Un adherent doit avoir au moins 18 ans.';
+    END IF;
+END$$
+
 
 -- 3. Verification des inscriptions
 
+DROP TRIGGER IF EXISTS trg_inscription_before_insert$$
+
 CREATE TRIGGER trg_inscription_before_insert
-    BEFORE INSERT
-    ON Inscription
-    FOR EACH ROW
+BEFORE INSERT ON Inscription
+FOR EACH ROW
 BEGIN
-    DECLARE v_places INT;
-    DECLARE v_activite INT;
+    DECLARE v_places_max INT DEFAULT NULL;
+    DECLARE v_places_occupees INT DEFAULT NULL;
+    DECLARE v_activite VARCHAR(100) DEFAULT NULL;
     DECLARE v_nombre INT DEFAULT 0;
 
-    -- Recuperer les places et l'activite de la seance
-    SELECT places_disponibles, id_activite
-    INTO v_places, v_activite
+    SELECT nb_place_max, nb_place_occupe, nom_activite
+    INTO v_places_max, v_places_occupees, v_activite
     FROM Seance
-    WHERE id_seance = NEW.id_seance;
+    WHERE id = NEW.seance_id
+    FOR UPDATE;
 
-    -- Verifier que la seance existe
     IF v_activite IS NULL THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'La seance selectionnee nexiste pas.';
     END IF;
 
-    -- Verifier les places disponibles
-    IF v_places <= 0 THEN
-        SIGNAL SQLSTATE '45001'
+    IF v_places_occupees >= v_places_max THEN
+        SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Il ne reste plus de places disponibles.';
     END IF;
 
-    -- Verifier si l'adherent participe deja a cette activite
-    SELECT COUNT(*)
-    INTO v_nombre
+    SELECT COUNT(*) INTO v_nombre
     FROM Inscription i
-             INNER JOIN Seance s
-                        ON i.id_seance = s.id_seance
-    WHERE i.numero_identification = NEW.numero_identification
-      AND s.id_activite = v_activite;
+    INNER JOIN Seance s ON s.id = i.seance_id
+    WHERE i.numero_adherent = NEW.numero_adherent
+      AND s.nom_activite = v_activite;
 
     IF v_nombre > 0 THEN
-        SIGNAL SQLSTATE '45002'
+        SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'L adherent est deja inscrit a cette activite.';
     END IF;
-
 END$$
+
 
 -- 4. Disminution des places après une inscription
 
+DROP TRIGGER IF EXISTS trg_inscription_after_insert$$
+
 CREATE TRIGGER trg_inscription_after_insert
-    AFTER INSERT
-    ON Inscription
-    FOR EACH ROW
+AFTER INSERT ON Inscription
+FOR EACH ROW
 BEGIN
-
     UPDATE Seance
-    SET places_disponibles = places_disponibles - 1
-    WHERE id_seance = NEW.id_seance;
-
+    SET nb_place_occupe = nb_place_occupe + 1
+    WHERE id = NEW.seance_id;
 END$$
 
 
 -- 5. Liberation d'une place après une annulation
 
+DROP TRIGGER IF EXISTS trg_inscription_after_delete$$
+
 CREATE TRIGGER trg_inscription_after_delete
-    AFTER DELETE
-    ON Inscription
-    FOR EACH ROW
+AFTER DELETE ON Inscription
+FOR EACH ROW
 BEGIN
-
     UPDATE Seance
-    SET places_disponibles =
-            LEAST(places_disponibles + 1, places_max)
-    WHERE id_seance = OLD.id_seance;
-
+    SET nb_place_occupe = GREATEST(nb_place_occupe - 1, 0)
+    WHERE id = OLD.seance_id;
 END$$
-
 
 DELIMITER ;
 
