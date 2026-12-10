@@ -6,75 +6,143 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#F7F5FF"
     Loaded="Page_Loaded"
     mc:Ignorable="d">
 
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
 
-    <Grid Padding="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+        <Grid Padding="30">
 
-        <TextBlock
-            Margin="0,0,0,15"
-            FontSize="28"
-            FontWeight="Bold"
-            Text="Gestion des catégories" />
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
+            <!--  Titre  -->
 
-        <StackPanel
-            Grid.Row="1"
-            Margin="0,0,0,15"
-            Spacing="5">
+            <StackPanel Grid.Row="0" Margin="0,0,0,25">
 
-            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock
+                    FontSize="32"
+                    FontWeight="Bold"
+                    Foreground="#374151"
+                    Text="Gestion des catégories" />
 
-                <TextBox
-                    x:Name="txtNomCategorie"
-                    Width="250"
-                    PlaceholderText="Nom de la catégorie" />
-
-                <Button
-                    x:Name="btnAjouter"
-                    Click="btnAjouter_Click"
-                    Content="Ajouter" />
+                <TextBlock Foreground="#6B7280" Text="Ajoutez et gérez les catégories d'activités." />
 
             </StackPanel>
 
-            <TextBlock x:Name="txtErreur" Foreground="Red" />
+            <!--  Ajout catégorie  -->
 
-        </StackPanel>
+            <Border
+                Grid.Row="1"
+                Margin="0,0,0,25"
+                Padding="20"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="16">
 
+                <StackPanel Spacing="10">
 
-        <ListView x:Name="listeCategories" Grid.Row="2">
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Nouvelle catégorie" />
 
-            <ListView.ItemTemplate>
-                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
 
-                    <StackPanel
-                        Padding="10"
-                        Orientation="Horizontal"
-                        Spacing="15">
+                        <TextBox
+                            x:Name="txtNomCategorie"
+                            Width="300"
+                            PlaceholderText="Nom de la catégorie" />
 
-                        <TextBlock
-                            Width="250"
-                            VerticalAlignment="Center"
-                            FontSize="20"
-                            FontWeight="Bold"
-                            Text="{Binding Nom}" />
-
-                        <Button Click="btnModifier_Click" Content="Modifier" />
-
-                        <Button Click="btnSupprimer_Click" Content="Supprimer" />
+                        <Button
+                            x:Name="btnAjouter"
+                            Background="#7C3AED"
+                            BorderThickness="0"
+                            Click="btnAjouter_Click"
+                            Content="Ajouter"
+                            Foreground="White" />
 
                     </StackPanel>
 
-                </DataTemplate>
-            </ListView.ItemTemplate>
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Foreground="#DC2626"
+                        TextWrapping="Wrap" />
 
-        </ListView>
-    </Grid>
+                </StackPanel>
+
+            </Border>
+
+            <!--  Liste  -->
+
+            <StackPanel Grid.Row="2" Spacing="10">
+
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="SemiBold"
+                    Foreground="#374151"
+                    Text="Liste des catégories" />
+
+                <ListView x:Name="listeCategories">
+
+                    <ListView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border
+                                Margin="0,0,0,12"
+                                Padding="18"
+                                Background="White"
+                                BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                CornerRadius="14">
+
+                                <StackPanel Spacing="12">
+
+                                    <TextBlock
+                                        FontSize="22"
+                                        FontWeight="Bold"
+                                        Foreground="#374151"
+                                        Text="{Binding Nom}" />
+
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+
+                                        <Button
+                                            Background="#7C3AED"
+                                            BorderThickness="0"
+                                            Click="btnModifier_Click"
+                                            Content="Modifier"
+                                            Foreground="White" />
+
+                                        <Button
+                                            Background="#DC2626"
+                                            BorderThickness="0"
+                                            Click="btnSupprimer_Click"
+                                            Content="Supprimer"
+                                            Foreground="White" />
+
+                                    </StackPanel>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </ListView.ItemTemplate>
+
+                </ListView>
+
+            </StackPanel>
+
+        </Grid>
+
+    </ScrollViewer>
 
 </Page>

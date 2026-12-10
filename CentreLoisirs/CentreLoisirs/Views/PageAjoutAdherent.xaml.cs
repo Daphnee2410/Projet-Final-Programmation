@@ -1,31 +1,99 @@
+
+using System;
+using CentreLoisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CentreLoisirs.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class PageAjoutAdherent : Page
     {
+        private DatabaseSingleton bd;
+
         public PageAjoutAdherent()
         {
             InitializeComponent();
+
+            bd = DatabaseSingleton.getInstance();
+        }
+
+        // Méthode qui ajoute un nouvel adhérent
+        private async void BtnEnregistrer_Click(object sender, RoutedEventArgs e)
+        {
+            string prenom = txtPrenom.Text.Trim();
+            string nom = txtNom.Text.Trim();
+            string adresse = txtAdresse.Text.Trim();
+            DateTime naissance = dateNaissance.Date.DateTime;
+
+            txtErreur.Text = "";
+
+            if (string.IsNullOrWhiteSpace(prenom))
+            {
+                txtErreur.Text = "Veuillez entrer le prénom.";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(nom))
+            {
+                txtErreur.Text = "Veuillez entrer le nom.";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(adresse))
+            {
+                txtErreur.Text = "Veuillez entrer l'adresse.";
+                return;
+            }
+
+            if (naissance.Date >= DateTime.Today)
+            {
+                txtErreur.Text = "Veuillez entrer une date de naissance valide.";
+                return;
+            }
+
+            try
+            {
+                await bd.ajouterAdherent(
+                    nom,
+                    prenom,
+                    adresse,
+                    naissance
+                );
+
+                ContentDialog confirmation = new ContentDialog
+                {
+                    Title = "Adhérent ajouté",
+                    Content = "Le nouvel adhérent a été ajouté avec succès.",
+                    CloseButtonText = "OK",
+                    XamlRoot = this.XamlRoot
+                };
+
+                await confirmation.ShowAsync();
+
+                if (Frame.CanGoBack)
+                    Frame.GoBack();
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Text = "Erreur : " + ex.Message;
+            }
+        }
+
+        // Méthode qui réinitialise le formulaire
+        private void BtnReinitialiser_Click(object sender, RoutedEventArgs e)
+        {
+            txtPrenom.Text = "";
+            txtNom.Text = "";
+            txtAdresse.Text = "";
+            dateNaissance.Date = DateTimeOffset.Now;
+            txtErreur.Text = "";
+        }
+
+        // Méthode qui retourne à la page précédente
+        private void BtnAnnuler_Click(object sender, RoutedEventArgs e)
+        {
+            if (Frame.CanGoBack)
+                Frame.GoBack();
         }
     }
 }

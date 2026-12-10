@@ -17,6 +17,12 @@ namespace CentreLoisirs.Views
             Frame.Navigate(typeof(ConnexionAdherentPage));
         }
 
+        // Méthode qui ouvre la page de création d'un compte adhérent
+        private void BtnCreerCompte_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(PageAjoutAdherent));
+        }
+
         // Méthode qui ouvre la page de connexion d'un administrateur
         private void BtnConnexionAdmin_Click(object sender, RoutedEventArgs e)
         {
@@ -24,3 +30,4 @@ namespace CentreLoisirs.Views
         }
     }
 }
+

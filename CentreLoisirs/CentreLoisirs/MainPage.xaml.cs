@@ -17,6 +17,8 @@ namespace CentreLoisirs
         // Instance principale de l'application
         private static MainPage? Instance { get; set; }
 
+
+
         public MainPage()
         {
             InitializeComponent();
@@ -47,7 +49,7 @@ namespace CentreLoisirs
             Instance.ItemStatistiques.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
             Instance.ItemExportation.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
             Instance.ItemAjoutAdmin.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
-
+            Instance.ItemAjoutAdherent.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
             // Le même bouton sert à se connecter et à se déconnecter
             Instance.ItemConnexion.Content = utilisateurConnecte ? "Déconnexion" : "Connexion";
             Instance.ItemConnexion.Tag = utilisateurConnecte ? "Deconnexion" : "Connexion";
@@ -150,6 +152,10 @@ namespace CentreLoisirs
 
                 case "AjoutAdmin":
                     ContentFrame.Navigate(typeof(AjoutAdminPage));
+                    break;
+
+                case "AjoutAdherent":
+                    ContentFrame.Navigate(typeof(PageAjoutAdherent));
                     break;
             }
         }

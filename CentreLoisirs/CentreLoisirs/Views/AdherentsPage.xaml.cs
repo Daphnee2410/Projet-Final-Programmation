@@ -16,8 +16,6 @@ namespace CentreLoisirs.Views
     public sealed partial class AdherentsPage : Page
     {
         DatabaseSingleton bd;
-        string numeroAdherentAModifier = "";
-
         public AdherentsPage()
         {
             InitializeComponent();
@@ -37,11 +35,12 @@ namespace CentreLoisirs.Views
             await bd.chargerAdherents();
         }
 
+
         private async void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
-            string nom = txtNom.Text;
-            string prenom = txtPrenom.Text;
-            string adresse = txtAdresse.Text;
+            string nom = txtNom.Text.Trim();
+            string prenom = txtPrenom.Text.Trim();
+            string adresse = txtAdresse.Text.Trim();
 
             txtErreur.Visibility = Visibility.Collapsed;
 
@@ -75,9 +74,9 @@ namespace CentreLoisirs.Views
 
             DateTime date = dateNaissance.Date.Value.Date;
 
-            if (date > DateTime.Today)
+            if (date >= DateTime.Today)
             {
-                txtErreur.Text = "La date de naissance ne peut pas être dans le futur.";
+                txtErreur.Text = "Veuillez entrer une date de naissance valide.";
                 txtErreur.Visibility = Visibility.Visible;
                 return;
             }
@@ -89,43 +88,37 @@ namespace CentreLoisirs.Views
                 return;
             }
 
-            if (numeroAdherentAModifier == "")
+            try
             {
                 await bd.ajouterAdherent(nom, prenom, adresse, date);
+
+                txtNom.Text = "";
+                txtPrenom.Text = "";
+                txtAdresse.Text = "";
+                dateNaissance.Date = null;
+
+                await bd.chargerAdherents();
             }
-            else
+            catch (Exception ex)
             {
-                await bd.modifierAdherent(numeroAdherentAModifier, nom, prenom, adresse, date);
+                txtErreur.Text = "Erreur : " + ex.Message;
+                txtErreur.Visibility = Visibility.Visible;
             }
-
-            numeroAdherentAModifier = "";
-
-            txtNom.Text = "";
-            txtPrenom.Text = "";
-            txtAdresse.Text = "";
-            dateNaissance.Date = null;
-
-            btnAjouter.Content = "Ajouter";
-
-            await bd.chargerAdherents();
         }
 
+
+        // Méthode qui ouvre la page de modification de l'adhérent sélectionné
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
             Button bouton = (Button)sender;
-
             Adherent adherent = (Adherent)bouton.DataContext;
 
-            numeroAdherentAModifier = adherent.NumeroIdentification;
-
-            txtNom.Text = adherent.Nom;
-            txtPrenom.Text = adherent.Prenom;
-            txtAdresse.Text = adherent.Adresse;
-
-            dateNaissance.Date = adherent.DateNaissance;
-
-            btnAjouter.Content = "Enregistrer modification";
+            if (adherent != null)
+            {
+                Frame.Navigate(typeof(PageModifierAdherent), adherent);
+            }
         }
+
 
         private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {

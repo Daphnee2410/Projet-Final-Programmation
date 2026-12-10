@@ -6,39 +6,183 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#F7F5FF"
     mc:Ignorable="d">
 
-    <ScrollViewer>
-        <StackPanel Padding="30" Spacing="15">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
 
-            <TextBlock
-                FontSize="30"
-                FontWeight="Bold"
-                Text="Détails de l'adhérent" />
+        <StackPanel Padding="30" Spacing="20">
 
-            <TextBlock
-                x:Name="txtNom"
-                FontSize="22"
-                FontWeight="SemiBold" />
+            <!--  En-tête  -->
 
-            <TextBlock x:Name="txtNumero" />
-            <TextBlock x:Name="txtAdresse" />
-            <TextBlock x:Name="txtDateNaissance" />
-            <TextBlock x:Name="txtAge" />
+            <Grid>
 
-            <TextBlock
-                Margin="0,20,0,0"
-                FontSize="20"
-                FontWeight="SemiBold"
-                Text="Activités auxquelles l'adhérent a participé" />
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <ListView x:Name="listeActivites" />
+                <StackPanel>
 
-            <Button
-                HorizontalAlignment="Left"
-                Click="btnRetour_Click"
-                Content="Retour" />
+                    <TextBlock
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#374151"
+                        Text="Détails de l'adhérent" />
+
+                    <TextBlock Foreground="#6B7280" Text="Consultation des informations de l'adhérent." />
+
+                </StackPanel>
+
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Background="#E5E7EB"
+                    Click="btnRetour_Click"
+                    Content="Retour"
+                    Foreground="#374151" />
+
+            </Grid>
+
+            <!--  Carte adhérent  -->
+
+            <Border
+                Padding="25"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="16">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border
+                        Width="100"
+                        Height="100"
+                        Background="#F3E8FF"
+                        CornerRadius="50">
+
+                        <Viewbox Margin="20">
+
+                            <FontIcon Foreground="#7C3AED" Glyph="&#xE77B;" />
+
+                        </Viewbox>
+
+                    </Border>
+
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="25,0,0,0"
+                        VerticalAlignment="Center"
+                        Spacing="8">
+
+                        <TextBlock
+                            x:Name="txtNom"
+                            FontSize="28"
+                            FontWeight="Bold"
+                            Foreground="#374151" />
+
+                        <TextBlock x:Name="txtNumero" Foreground="#6B7280" />
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+            <!--  Informations  -->
+
+            <Border
+                Padding="20"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="16">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Informations personnelles" />
+
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Adresse" />
+
+                    <TextBlock x:Name="txtAdresse" Foreground="#6B7280" />
+
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Date de naissance" />
+
+                    <TextBlock x:Name="txtDateNaissance" Foreground="#6B7280" />
+
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Âge" />
+
+                    <TextBlock x:Name="txtAge" Foreground="#6B7280" />
+
+                </StackPanel>
+
+            </Border>
+
+            <!--  Activités  -->
+
+            <Border
+                Padding="20"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="16">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Activités auxquelles l'adhérent a participé" />
+
+                    <ListView x:Name="listeActivites">
+
+                        <ListView.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border
+                                    Margin="0,0,0,10"
+                                    Padding="15"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E5E7EB"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+
+                                    <ContentPresenter />
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+
+                </StackPanel>
+
+            </Border>
 
         </StackPanel>
+
     </ScrollViewer>
+
 </Page>

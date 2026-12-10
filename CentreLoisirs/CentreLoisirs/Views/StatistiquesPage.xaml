@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#F7F5FF"
     mc:Ignorable="d">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
@@ -18,19 +19,24 @@
             </Grid.RowDefinitions>
 
             <!--  En-tête  -->
+
             <StackPanel Spacing="6">
+
                 <TextBlock
-                    FontSize="30"
+                    FontSize="32"
                     FontWeight="Bold"
+                    Foreground="#374151"
                     Text="Tableau de bord" />
 
                 <TextBlock
                     FontSize="15"
-                    Opacity="0.65"
+                    Foreground="#6B7280"
                     Text="Vue d'ensemble des statistiques du centre de loisirs" />
+
             </StackPanel>
 
-            <!--  Cartes des compteurs  -->
+            <!--  Compteurs  -->
+
             <Grid Grid.Row="1" Margin="0,30,0,30">
 
                 <Grid.ColumnDefinitions>
@@ -40,177 +46,202 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!--  Adhérents  -->
                 <Border
                     Grid.Column="0"
                     Margin="0,0,10,0"
                     Padding="22"
-                    Background="#303642"
+                    Background="White"
+                    BorderBrush="#DDD6FE"
+                    BorderThickness="1"
                     CornerRadius="14">
 
                     <StackPanel Spacing="12">
+
                         <FontIcon
                             FontSize="25"
-                            Foreground="#72A7E8"
+                            Foreground="#2563EB"
                             Glyph="&#xE77B;" />
 
-                        <TextBlock
-                            FontSize="15"
-                            Opacity="0.75"
-                            Text="Adhérents" />
+                        <TextBlock Foreground="#6B7280" Text="Adhérents" />
 
                         <TextBlock
                             x:Name="txtNombreAdherents"
                             FontSize="34"
                             FontWeight="Bold"
+                            Foreground="#374151"
                             Text="0" />
+
                     </StackPanel>
+
                 </Border>
 
-                <!--  Activités  -->
                 <Border
                     Grid.Column="1"
                     Margin="10,0"
                     Padding="22"
-                    Background="#303642"
+                    Background="White"
+                    BorderBrush="#DDD6FE"
+                    BorderThickness="1"
                     CornerRadius="14">
 
                     <StackPanel Spacing="12">
+
                         <FontIcon
                             FontSize="25"
-                            Foreground="#70C7A0"
+                            Foreground="#16A34A"
                             Glyph="&#xE7C3;" />
 
-                        <TextBlock
-                            FontSize="15"
-                            Opacity="0.75"
-                            Text="Activités" />
+                        <TextBlock Foreground="#6B7280" Text="Activités" />
 
                         <TextBlock
                             x:Name="txtNombreActivites"
                             FontSize="34"
                             FontWeight="Bold"
+                            Foreground="#374151"
                             Text="0" />
+
                     </StackPanel>
+
                 </Border>
 
-                <!--  Séances  -->
                 <Border
                     Grid.Column="2"
                     Margin="10,0"
                     Padding="22"
-                    Background="#303642"
+                    Background="White"
+                    BorderBrush="#DDD6FE"
+                    BorderThickness="1"
                     CornerRadius="14">
 
                     <StackPanel Spacing="12">
+
                         <FontIcon
                             FontSize="25"
-                            Foreground="#D8A2F0"
+                            Foreground="#7C3AED"
                             Glyph="&#xE823;" />
 
-                        <TextBlock
-                            FontSize="15"
-                            Opacity="0.75"
-                            Text="Séances" />
+                        <TextBlock Foreground="#6B7280" Text="Séances" />
 
                         <TextBlock
                             x:Name="txtNombreSeances"
                             FontSize="34"
                             FontWeight="Bold"
+                            Foreground="#374151"
                             Text="0" />
+
                     </StackPanel>
+
                 </Border>
 
-                <!--  Inscriptions  -->
                 <Border
                     Grid.Column="3"
                     Margin="10,0,0,0"
                     Padding="22"
-                    Background="#303642"
+                    Background="White"
+                    BorderBrush="#DDD6FE"
+                    BorderThickness="1"
                     CornerRadius="14">
 
                     <StackPanel Spacing="12">
+
                         <FontIcon
                             FontSize="25"
-                            Foreground="#E9B76A"
+                            Foreground="#F59E0B"
                             Glyph="&#xE716;" />
 
-                        <TextBlock
-                            FontSize="15"
-                            Opacity="0.75"
-                            Text="Inscriptions" />
+                        <TextBlock Foreground="#6B7280" Text="Inscriptions" />
 
                         <TextBlock
                             x:Name="txtNombreInscriptions"
                             FontSize="34"
                             FontWeight="Bold"
+                            Foreground="#374151"
                             Text="0" />
+
                     </StackPanel>
+
                 </Border>
 
             </Grid>
 
-            <!--  Statistiques par activité  -->
+            <!--  Statistiques  -->
+
             <Border
                 Grid.Row="2"
                 Padding="25"
-                Background="#292D37"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
                 CornerRadius="16">
 
                 <StackPanel Spacing="18">
 
-                    <StackPanel Spacing="5">
+                    <StackPanel>
+
                         <TextBlock
                             FontSize="23"
                             FontWeight="Bold"
+                            Foreground="#374151"
                             Text="Statistiques par activité" />
 
                         <TextBlock
                             FontSize="14"
-                            Opacity="0.65"
+                            Foreground="#6B7280"
                             Text="Nombre de participants et appréciation moyenne de chaque activité" />
+
                     </StackPanel>
 
-                    <!--  Activité avec le plus de séances  -->
+                    <!--  Activité vedette  -->
+
                     <Border
                         Padding="18"
-                        Background="#303642"
+                        Background="#F8FAFC"
+                        BorderBrush="#E5E7EB"
+                        BorderThickness="1"
                         CornerRadius="12">
 
-                        <StackPanel Spacing="8">
+                        <StackPanel>
 
-                            <TextBlock
-                                FontSize="15"
-                                Opacity="0.7"
-                                Text="Activité avec le plus de séances" />
+                            <TextBlock Foreground="#6B7280" Text="Activité avec le plus de séances" />
 
                             <TextBlock
                                 x:Name="txtActivitePlusSeances"
                                 FontSize="21"
                                 FontWeight="Bold"
+                                Foreground="#374151"
                                 Text="Chargement..." />
 
                         </StackPanel>
+
                     </Border>
+
+                    <!--  Activités  -->
 
                     <ItemsControl x:Name="ListeStatistiquesActivites">
 
                         <ItemsControl.ItemsPanel>
+
                             <ItemsPanelTemplate>
+
                                 <ItemsWrapGrid
                                     ItemHeight="125"
                                     ItemWidth="350"
                                     Orientation="Horizontal" />
+
                             </ItemsPanelTemplate>
+
                         </ItemsControl.ItemsPanel>
 
                         <ItemsControl.ItemTemplate>
+
                             <DataTemplate>
 
                                 <Border
                                     Margin="5"
                                     Padding="18"
-                                    Background="#383E4B"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E5E7EB"
+                                    BorderThickness="1"
                                     CornerRadius="12">
 
                                     <StackPanel Spacing="10">
@@ -218,213 +249,234 @@
                                         <TextBlock
                                             FontSize="17"
                                             FontWeight="SemiBold"
-                                            Text="{Binding NomActivite}"
-                                            TextTrimming="CharacterEllipsis" />
+                                            Foreground="#374151"
+                                            Text="{Binding NomActivite}" />
 
                                         <Grid>
+
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
 
-                                            <TextBlock
-                                                FontSize="14"
-                                                Opacity="0.7"
-                                                Text="Participants" />
+                                            <TextBlock Foreground="#6B7280" Text="Participants" />
 
                                             <TextBlock
                                                 Grid.Column="1"
-                                                FontSize="14"
                                                 FontWeight="Bold"
+                                                Foreground="#374151"
                                                 Text="{Binding NombreParticipants}" />
+
                                         </Grid>
 
                                         <Grid>
+
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
 
-                                            <TextBlock
-                                                FontSize="14"
-                                                Opacity="0.7"
-                                                Text="Note moyenne" />
+                                            <TextBlock Foreground="#6B7280" Text="Note moyenne" />
 
                                             <TextBlock
                                                 Grid.Column="1"
-                                                FontSize="14"
                                                 FontWeight="Bold"
+                                                Foreground="#7C3AED"
                                                 Text="{Binding NoteMoyenneFormatee}" />
+
                                         </Grid>
 
                                     </StackPanel>
+
                                 </Border>
 
                             </DataTemplate>
+
                         </ItemsControl.ItemTemplate>
+
                     </ItemsControl>
 
-                    <!--  Prix moyen par participant  -->
-                    <StackPanel Margin="0,25,0,0" Spacing="15">
+                    <!--  Prix moyen  -->
 
-                        <StackPanel Spacing="5">
-                            <TextBlock
-                                FontSize="23"
-                                FontWeight="Bold"
-                                Text="Prix moyen par participant" />
+                    <StackPanel Margin="0,25,0,0">
 
-                            <TextBlock
-                                FontSize="14"
-                                Opacity="0.65"
-                                Text="Prix moyen des activités pour chaque adhérent inscrit" />
-                        </StackPanel>
+                        <TextBlock
+                            FontSize="23"
+                            FontWeight="Bold"
+                            Foreground="#374151"
+                            Text="Prix moyen par participant" />
 
-                        <ItemsControl x:Name="ListePrixMoyenActivites">
-
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <ItemsWrapGrid
-                                        ItemHeight="145"
-                                        ItemWidth="350"
-                                        Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-
-                                    <Border
-                                        Margin="5"
-                                        Padding="18"
-                                        Background="#383E4B"
-                                        CornerRadius="12">
-
-                                        <StackPanel Spacing="9">
-
-                                            <TextBlock
-                                                FontSize="17"
-                                                FontWeight="SemiBold"
-                                                Text="{Binding NomActivite}" />
-
-                                            <TextBlock FontSize="14" Text="{Binding NomComplet}" />
-
-                                            <TextBlock
-                                                FontSize="12"
-                                                Opacity="0.65"
-                                                Text="{Binding NumeroAdherent}" />
-                                            <TextBlock
-                                                FontSize="15"
-                                                FontWeight="Bold"
-                                                Foreground="#70C7A0"
-                                                Text="{Binding PrixMoyenFormate}" />
-
-                                        </StackPanel>
-                                    </Border>
-
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="#6B7280"
+                            Text="Prix moyen des activités pour chaque adhérent inscrit" />
 
                     </StackPanel>
 
+                    <ItemsControl x:Name="ListePrixMoyenActivites">
 
-                    <!--  Moyenne générale des appréciations  -->
+                        <ItemsControl.ItemsPanel>
+
+                            <ItemsPanelTemplate>
+
+                                <ItemsWrapGrid
+                                    ItemHeight="145"
+                                    ItemWidth="350"
+                                    Orientation="Horizontal" />
+
+                            </ItemsPanelTemplate>
+
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border
+                                    Margin="5"
+                                    Padding="18"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E5E7EB"
+                                    BorderThickness="1"
+                                    CornerRadius="12">
+
+                                    <StackPanel Spacing="9">
+
+                                        <TextBlock
+                                            FontSize="17"
+                                            FontWeight="SemiBold"
+                                            Foreground="#374151"
+                                            Text="{Binding NomActivite}" />
+
+                                        <TextBlock Foreground="#374151" Text="{Binding NomComplet}" />
+
+                                        <TextBlock Foreground="#6B7280" Text="{Binding NumeroAdherent}" />
+
+                                        <TextBlock
+                                            FontWeight="Bold"
+                                            Foreground="#16A34A"
+                                            Text="{Binding PrixMoyenFormate}" />
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                    <!--  Moyenne générale  -->
+
                     <Border
                         Margin="0,25,0,0"
                         Padding="20"
-                        Background="#303642"
+                        Background="#F8FAFC"
+                        BorderBrush="#E5E7EB"
+                        BorderThickness="1"
                         CornerRadius="12">
 
-                        <StackPanel Spacing="8">
+                        <StackPanel>
 
                             <TextBlock
                                 FontSize="17"
                                 FontWeight="SemiBold"
+                                Foreground="#374151"
                                 Text="Moyenne générale des appréciations" />
 
                             <TextBlock
                                 x:Name="txtMoyenneGenerale"
                                 FontSize="30"
                                 FontWeight="Bold"
-                                Foreground="#70C7A0"
+                                Foreground="#16A34A"
                                 Text="Chargement..." />
 
                             <TextBlock
                                 FontSize="13"
-                                Opacity="0.65"
+                                Foreground="#6B7280"
                                 Text="Note moyenne de toutes les activités sur 5" />
 
                         </StackPanel>
+
                     </Border>
 
+                    <!--  Moyenne participants par mois  -->
 
-                    <!--  Moyenne des participants par mois  -->
-                    <StackPanel Margin="0,25,0,0" Spacing="15">
+                    <StackPanel Margin="0,25,0,0">
 
-                        <StackPanel Spacing="5">
-                            <TextBlock
-                                FontSize="23"
-                                FontWeight="Bold"
-                                Text="Moyenne des participants par mois" />
+                        <TextBlock
+                            FontSize="23"
+                            FontWeight="Bold"
+                            Foreground="#374151"
+                            Text="Moyenne des participants par mois" />
 
-                            <TextBlock
-                                FontSize="14"
-                                Opacity="0.65"
-                                Text="Nombre moyen de participants aux séances pour chaque mois" />
-                        </StackPanel>
-
-                        <ItemsControl x:Name="ListeMoyenneParticipantsMois">
-
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <ItemsWrapGrid
-                                        ItemHeight="110"
-                                        ItemWidth="250"
-                                        Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-
-                                    <Border
-                                        Margin="5"
-                                        Padding="18"
-                                        Background="#383E4B"
-                                        CornerRadius="12">
-
-                                        <StackPanel Spacing="10">
-
-                                            <TextBlock
-                                                FontSize="17"
-                                                FontWeight="SemiBold"
-                                                Text="{Binding NomMois}" />
-
-                                            <TextBlock
-                                                FontSize="25"
-                                                FontWeight="Bold"
-                                                Foreground="#70C7A0"
-                                                Text="{Binding MoyenneFormatee}" />
-
-                                            <TextBlock
-                                                FontSize="13"
-                                                Opacity="0.65"
-                                                Text="Participants en moyenne" />
-
-                                        </StackPanel>
-                                    </Border>
-
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="#6B7280"
+                            Text="Nombre moyen de participants aux séances pour chaque mois" />
 
                     </StackPanel>
 
+                    <ItemsControl x:Name="ListeMoyenneParticipantsMois">
 
+                        <ItemsControl.ItemsPanel>
+
+                            <ItemsPanelTemplate>
+
+                                <ItemsWrapGrid
+                                    ItemHeight="110"
+                                    ItemWidth="250"
+                                    Orientation="Horizontal" />
+
+                            </ItemsPanelTemplate>
+
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border
+                                    Margin="5"
+                                    Padding="18"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E5E7EB"
+                                    BorderThickness="1"
+                                    CornerRadius="12">
+
+                                    <StackPanel Spacing="10">
+
+                                        <TextBlock
+                                            FontSize="17"
+                                            FontWeight="SemiBold"
+                                            Foreground="#374151"
+                                            Text="{Binding NomMois}" />
+
+                                        <TextBlock
+                                            FontSize="25"
+                                            FontWeight="Bold"
+                                            Foreground="#16A34A"
+                                            Text="{Binding MoyenneFormatee}" />
+
+                                        <TextBlock Foreground="#6B7280" Text="Participants en moyenne" />
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
 
                 </StackPanel>
+
             </Border>
 
         </Grid>
+
     </ScrollViewer>
+
 </Page>

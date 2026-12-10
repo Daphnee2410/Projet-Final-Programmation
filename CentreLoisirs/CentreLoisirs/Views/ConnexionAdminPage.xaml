@@ -9,136 +9,136 @@
     Background="#F7F5FF"
     mc:Ignorable="d">
 
-    <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
 
-        <Border
-            Width="500"
-            Padding="35"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Background="White"
-            BorderBrush="#FBCFE8"
-            BorderThickness="1"
-            CornerRadius="20">
+        <Grid MinHeight="800">
 
-            <Border.Shadow>
-                <ThemeShadow />
-            </Border.Shadow>
+            <Border
+                Width="500"
+                Padding="35"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="White"
+                BorderBrush="#FBCFE8"
+                BorderThickness="1"
+                CornerRadius="20">
 
-            <StackPanel Spacing="18">
+                <StackPanel Spacing="18">
 
-                <!--  Icône  -->
+                    <!--  Icône  -->
 
-                <Border
-                    Width="60"
-                    Height="60"
-                    HorizontalAlignment="Center"
-                    Background="#FDF2F8"
-                    CornerRadius="30">
+                    <Border
+                        Width="60"
+                        Height="60"
+                        HorizontalAlignment="Center"
+                        Background="#FDF2F8"
+                        CornerRadius="30">
 
-                    <Viewbox Margin="14">
+                        <Viewbox Margin="14">
 
-                        <FontIcon Foreground="#DB2777" Glyph="&#xE72E;" />
+                            <FontIcon Foreground="#DB2777" Glyph="&#xE72E;" />
 
-                    </Viewbox>
+                        </Viewbox>
 
-                </Border>
+                    </Border>
 
-                <!--  Titre  -->
+                    <!--  Titre  -->
 
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    FontSize="30"
-                    FontWeight="Bold"
-                    Foreground="#374151"
-                    Text="Connexion administrateur" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="30"
+                        FontWeight="Bold"
+                        Foreground="#374151"
+                        Text="Connexion administrateur" />
 
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    Foreground="#6B7280"
-                    Text="Accédez à l'espace d'administration du centre."
-                    TextAlignment="Center" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="#6B7280"
+                        Text="Accédez à l'espace d'administration du centre."
+                        TextAlignment="Center" />
 
-                <!--  Nom utilisateur  -->
+                    <!--  Utilisateur  -->
 
-                <TextBlock
-                    FontWeight="SemiBold"
-                    Foreground="#374151"
-                    Text="Nom d'utilisateur" />
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Nom d'utilisateur" />
 
-                <TextBox x:Name="txtNomUtilisateur" PlaceholderText="Entrez votre nom d'utilisateur" />
+                    <TextBox x:Name="txtNomUtilisateur" PlaceholderText="Entrez votre nom d'utilisateur" />
 
-                <!--  Mot de passe  -->
+                    <!--  Mot de passe  -->
 
-                <TextBlock
-                    FontWeight="SemiBold"
-                    Foreground="#374151"
-                    Text="Mot de passe" />
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Mot de passe" />
 
-                <PasswordBox x:Name="txtMotPasse" />
+                    <PasswordBox x:Name="txtMotPasse" />
 
-                <!--  Se souvenir  -->
+                    <!--  Se souvenir  -->
 
-                <CheckBox Content="Se souvenir de moi" Foreground="#374151" />
+                    <CheckBox Content="Se souvenir de moi" Foreground="#374151" />
 
-                <!--  Erreur  -->
+                    <!--  Message erreur  -->
 
-                <TextBlock
-                    x:Name="txtErreur"
-                    Foreground="#DC2626"
-                    TextWrapping="Wrap"
-                    Visibility="Collapsed" />
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Foreground="#DC2626"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed" />
 
-                <!--  Bouton connexion  -->
+                    <!--  Connexion  -->
 
-                <Button
-                    Height="45"
-                    Background="#DB2777"
-                    BorderThickness="0"
-                    Click="BtnConnexion_Click"
-                    Content="Connexion"
-                    Foreground="White" />
+                    <Button
+                        Height="45"
+                        Background="#DB2777"
+                        BorderThickness="0"
+                        Click="BtnConnexion_Click"
+                        Content="Connexion"
+                        Foreground="White" />
 
-                <!--  Bouton mot de passe oublié  -->
+                    <!--  Mot de passe oublié  -->
 
-                <Button
-                    HorizontalAlignment="Center"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Content="Mot de passe oublié ?"
-                    Foreground="#DB2777" />
+                    <Button
+                        HorizontalAlignment="Center"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Content="Mot de passe oublié ?"
+                        Foreground="#DB2777" />
 
-                <!--  Zone information  -->
+                    <!--  Info  -->
 
-                <Border
-                    Margin="0,10,0,0"
-                    Padding="15"
-                    Background="#FDF2F8"
-                    BorderBrush="#FBCFE8"
-                    BorderThickness="1"
-                    CornerRadius="12">
+                    <Border
+                        Margin="0,10,0,0"
+                        Padding="15"
+                        Background="#FDF2F8"
+                        BorderBrush="#FBCFE8"
+                        BorderThickness="1"
+                        CornerRadius="12">
 
-                    <StackPanel>
+                        <StackPanel>
 
-                        <TextBlock
-                            FontWeight="SemiBold"
-                            Foreground="#374151"
-                            Text="Accès administrateur" />
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Foreground="#374151"
+                                Text="Accès administrateur" />
 
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            Foreground="#6B7280"
-                            Text="Cette section permet la gestion des adhérents, des activités, des séances, des inscriptions, des statistiques et des exportations CSV."
-                            TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                Foreground="#6B7280"
+                                Text="Cette section permet la gestion des adhérents, des activités, des séances, des inscriptions, des statistiques et des exportations CSV."
+                                TextWrapping="Wrap" />
 
-                    </StackPanel>
+                        </StackPanel>
 
-                </Border>
+                    </Border>
 
-            </StackPanel>
+                </StackPanel>
 
-        </Border>
+            </Border>
 
-    </Grid>
+        </Grid>
+
+    </ScrollViewer>
 
 </Page>

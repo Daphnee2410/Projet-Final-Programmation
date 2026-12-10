@@ -6,9 +6,10 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CentreLoisirs.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#F7F5FF"
     mc:Ignorable="d">
 
-    <Grid Padding="24">
+    <Grid Padding="30">
 
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -16,34 +17,40 @@
         </Grid.RowDefinitions>
 
         <!--  En-tête  -->
-        <Grid Margin="0,0,0,20">
+
+        <Grid Margin="0,0,0,25">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel Spacing="5">
+            <StackPanel>
 
                 <TextBlock
-                    FontSize="30"
+                    FontSize="32"
                     FontWeight="Bold"
+                    Foreground="#374151"
                     Text="Gestion des séances" />
 
-                <TextBlock Opacity="0.7" Text="Planification et gestion des séances d'activités." />
+                <TextBlock Foreground="#6B7280" Text="Planification et gestion des séances d'activités." />
 
             </StackPanel>
 
             <Button
                 Grid.Column="1"
                 Height="42"
-                MinWidth="160"
+                MinWidth="170"
+                Background="#7C3AED"
+                BorderThickness="0"
                 Click="BtnNouvelleSeance_Click"
-                Content="Nouvelle séance" />
+                Content="Nouvelle séance"
+                Foreground="White" />
 
         </Grid>
 
-        <!--  Liste dynamique des séances  -->
+        <!--  Liste  -->
+
         <ListView
             x:Name="SeancesListView"
             Grid.Row="1"
@@ -52,12 +59,16 @@
             SelectionMode="None">
 
             <ListView.ItemContainerStyle>
+
                 <Style TargetType="ListViewItem">
+
                     <Setter Property="Padding" Value="0" />
                     <Setter Property="Margin" Value="0" />
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+
                 </Style>
+
             </ListView.ItemContainerStyle>
 
             <ListView.ItemTemplate>
@@ -65,68 +76,108 @@
                 <DataTemplate>
 
                     <Border
-                        Margin="0,0,0,12"
-                        Padding="20"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        Margin="0,0,0,15"
+                        Padding="22"
+                        Background="White"
+                        BorderBrush="#DDD6FE"
                         BorderThickness="1"
-                        CornerRadius="12">
+                        CornerRadius="16">
 
                         <Grid>
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="280" />
                             </Grid.ColumnDefinitions>
 
                             <!--  Informations  -->
-                            <StackPanel VerticalAlignment="Center" Spacing="7">
+
+                            <StackPanel VerticalAlignment="Center" Spacing="8">
 
                                 <TextBlock
-                                    FontSize="22"
+                                    FontSize="24"
                                     FontWeight="Bold"
+                                    Foreground="#374151"
                                     Text="{Binding NomActivite}" />
 
                                 <TextBlock
-                                    FontSize="13"
-                                    Opacity="0.7"
+                                    FontWeight="SemiBold"
+                                    Foreground="#7C3AED"
                                     Text="{Binding IdSeance}" />
 
-                                <TextBlock Text="{Binding DateHeureDebut}" />
+                                <TextBlock Foreground="#6B7280" Text="{Binding DateHeureDebut}" />
 
-                                <TextBlock Text="{Binding DateHeureFin}" />
+                                <TextBlock Foreground="#6B7280" Text="{Binding DateHeureFin}" />
+
+                                <Border
+                                    Height="1"
+                                    Margin="0,4,0,4"
+                                    Background="#E5E7EB" />
 
                                 <TextBlock
-                                    Margin="0,5,0,0"
                                     FontWeight="SemiBold"
+                                    Foreground="#374151"
                                     Text="{Binding NombreParticipants}" />
 
-                                <TextBlock Opacity="0.7" Text="{Binding PlacesDisponibles}" />
+                                <TextBlock Foreground="#6B7280" Text="{Binding PlacesDisponibles}" />
 
                             </StackPanel>
 
                             <!--  Actions  -->
-                            <StackPanel
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                Spacing="8">
+
+                            <Grid Grid.Column="1" Margin="20,0,0,0">
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
 
                                 <Button
-                                    MinWidth="120"
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Margin="0,0,8,8"
+                                    Background="#2563EB"
+                                    BorderThickness="0"
+                                    Click="BtnDetails_Click"
+                                    Content="Détails"
+                                    Foreground="White" />
+
+                                <Button
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Margin="8,0,0,8"
+                                    Background="#7C3AED"
+                                    BorderThickness="0"
                                     Click="BtnParticipants_Click"
-                                    Content="Participants" />
+                                    Content="Participants"
+                                    Foreground="White" />
 
                                 <Button
-                                    MinWidth="120"
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Margin="0,8,8,0"
+                                    Background="#F59E0B"
+                                    BorderThickness="0"
                                     Click="BtnModifier_Click"
-                                    Content="Modifier" />
+                                    Content="Modifier"
+                                    Foreground="White" />
 
                                 <Button
-                                    MinWidth="120"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="8,8,0,0"
+                                    Background="#DC2626"
+                                    BorderThickness="0"
                                     Click="BtnSupprimer_Click"
-                                    Content="Supprimer" />
+                                    Content="Supprimer"
+                                    Foreground="White" />
 
-                            </StackPanel>
+                            </Grid>
 
                         </Grid>
 

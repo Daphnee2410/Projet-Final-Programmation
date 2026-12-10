@@ -423,31 +423,77 @@ ORDER BY Activite.nom";
             await chargerActivites();
         }
 
+
         // Méthode qui modifie une activité
-        public async Task modifierActivite(string ancienNom, string nom, decimal coutOrganisation, decimal prixVente, string nomType)
+        public async Task modifierActivite(
+            string ancienNom,
+            string nom,
+            decimal coutOrganisation,
+            decimal prixVente,
+            string nomType,
+            string urlImage)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
-            using MySqlCommand commande = new MySqlCommand();
-
-            commande.Connection = con;
-            commande.CommandText = @"
-        UPDATE Activite
-        SET nom = @nom,
-            cout_org = @coutOrganisation,
-            prix_vente = @prixVente,
-            nom_type = @nomType
-        WHERE nom = @ancienNom";
-
-            commande.Parameters.AddWithValue("@ancienNom", ancienNom);
-            commande.Parameters.AddWithValue("@nom", nom);
-            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
-            commande.Parameters.AddWithValue("@prixVente", prixVente);
-            commande.Parameters.AddWithValue("@nomType", nomType);
 
             await con.OpenAsync();
-            await commande.ExecuteNonQueryAsync();
 
-            await chargerActivites();
+            using MySqlTransaction transaction = await con.BeginTransactionAsync();
+
+            try
+            {
+                // Modifier les informations de l'activité
+                using MySqlCommand commande = new MySqlCommand();
+
+                commande.Connection = con;
+                commande.Transaction = transaction;
+
+                commande.CommandText = @"
+            UPDATE Activite
+            SET nom = @nom,
+                cout_org = @coutOrganisation,
+                prix_vente = @prixVente,
+                nom_type = @nomType,
+                url_image = @urlImage
+            WHERE nom = @ancienNom";
+
+                commande.Parameters.AddWithValue("@ancienNom", ancienNom);
+                commande.Parameters.AddWithValue("@nom", nom);
+                commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
+                commande.Parameters.AddWithValue("@prixVente", prixVente);
+                commande.Parameters.AddWithValue("@nomType", nomType);
+                commande.Parameters.AddWithValue(
+                    "@urlImage",
+                    string.IsNullOrWhiteSpace(urlImage) ? DBNull.Value : urlImage);
+
+                await commande.ExecuteNonQueryAsync();
+
+                // Mettre à jour le nom de l'activité dans les séances associées
+                using MySqlCommand commandeSeances = new MySqlCommand();
+
+                commandeSeances.Connection = con;
+                commandeSeances.Transaction = transaction;
+
+                commandeSeances.CommandText = @"
+            UPDATE Seance
+            SET nom_activite = @nom
+            WHERE nom_activite = @ancienNom";
+
+                commandeSeances.Parameters.AddWithValue("@nom", nom);
+                commandeSeances.Parameters.AddWithValue("@ancienNom", ancienNom);
+
+                await commandeSeances.ExecuteNonQueryAsync();
+
+                await transaction.CommitAsync();
+
+                // Actualiser les listes
+                await chargerActivites();
+                await chargerSeances();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
 
         // Méthode qui supprime une activité
@@ -1082,6 +1128,27 @@ ORDER BY Activite.nom";
                 await transaction.RollbackAsync();
                 throw;
             }
+        }
+
+
+        // Méthode qui retire un adhérent d'une séance
+        public async Task supprimerInscription(int idSeance, string numeroAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = @"
+        DELETE FROM Inscription
+        WHERE seance_id = @idSeance
+        AND numero_adherent = @numero";
+
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+            commande.Parameters.AddWithValue("@numero", numeroAdherent);
+
+            await con.OpenAsync();
+
+            await commande.ExecuteNonQueryAsync();
         }
 
 

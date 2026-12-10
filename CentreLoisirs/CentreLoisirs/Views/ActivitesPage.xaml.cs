@@ -12,7 +12,6 @@ namespace CentreLoisirs.Views
     public sealed partial class ActivitesPage : Page
     {
         DatabaseSingleton bd;
-        string nomActiviteAModifier = "";
 
         public ActivitesPage()
         {
@@ -31,7 +30,8 @@ namespace CentreLoisirs.Views
             await bd.chargerActivites();
         }
 
-        // Méthode qui ajoute ou modifie une activité
+
+        // Méthode qui ajoute une activité
         private async void AjouterActivite_Click(object sender, RoutedEventArgs e)
         {
             string nom = txtNomActivite.Text.Trim();
@@ -75,20 +75,12 @@ namespace CentreLoisirs.Views
 
             try
             {
-                if (nomActiviteAModifier == "")
-                {
-                    await bd.ajouterActivite(
-                        nom, coutOrganisation, prixVente, nomType);
-                }
-                else
-                {
-                    await bd.modifierActivite(
-                        nomActiviteAModifier, nom,
-                        coutOrganisation, prixVente, nomType);
-
-                    nomActiviteAModifier = "";
-                    btnAjouter.Content = "Ajouter";
-                }
+                await bd.ajouterActivite(
+                    nom,
+                    coutOrganisation,
+                    prixVente,
+                    nomType
+                );
 
                 txtNomActivite.Text = "";
                 txtCoutOrganisation.Text = "";
@@ -102,23 +94,20 @@ namespace CentreLoisirs.Views
             }
         }
 
-        // Méthode qui prépare une activité pour sa modification
+
+
+        // Méthode qui ouvre la page de modification de l'activité sélectionnée
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
-            Button bouton = (Button)sender;
-            Activite activite = (Activite)bouton.DataContext;
+            Button bouton = sender as Button;
+            Activite activite = bouton.DataContext as Activite;
 
-            nomActiviteAModifier = activite.Nom;
-
-            txtNomActivite.Text = activite.Nom;
-            txtCoutOrganisation.Text = activite.CoutOrganisation.ToString();
-            txtPrixVente.Text = activite.PrixVente.ToString();
-
-            cmbType.SelectedItem = activite.NomType;
-
-            btnAjouter.Content = "Enregistrer";
-            txtErreur.Text = "";
+            if (activite != null)
+            {
+                Frame.Navigate(typeof(ModifierActivitePage), activite);
+            }
         }
+
 
         // Méthode qui supprime une activité
         private async void btnSupprimer_Click(object sender, RoutedEventArgs e)

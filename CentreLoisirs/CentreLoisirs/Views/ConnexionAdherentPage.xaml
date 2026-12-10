@@ -5,100 +5,100 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="#F7F5FF">
 
-    <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="450" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+        <Grid MinHeight="700">
 
-        <Border
-            Grid.Column="1"
-            Padding="35"
-            VerticalAlignment="Center"
-            Background="White"
-            BorderBrush="#DDD6FE"
-            BorderThickness="1"
-            CornerRadius="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="450" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-            <Border.Shadow>
-                <ThemeShadow />
-            </Border.Shadow>
+            <Border
+                Grid.Column="1"
+                Padding="35"
+                VerticalAlignment="Center"
+                Background="White"
+                BorderBrush="#DDD6FE"
+                BorderThickness="1"
+                CornerRadius="20">
 
-            <StackPanel Spacing="18">
+                <StackPanel Spacing="18">
 
-                <Border
-                    Width="60"
-                    Height="60"
-                    HorizontalAlignment="Center"
-                    Background="#F3E8FF"
-                    CornerRadius="30">
+                    <Border
+                        Width="60"
+                        Height="60"
+                        HorizontalAlignment="Center"
+                        Background="#F3E8FF"
+                        CornerRadius="30">
 
-                    <Viewbox Margin="14">
+                        <Viewbox Margin="14">
 
-                        <FontIcon Foreground="#7C3AED" Glyph="&#xE77B;" />
+                            <FontIcon Foreground="#7C3AED" Glyph="&#xE77B;" />
 
-                    </Viewbox>
+                        </Viewbox>
 
-                </Border>
+                    </Border>
 
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    FontSize="30"
-                    FontWeight="Bold"
-                    Foreground="#374151"
-                    Text="Centre de Loisirs" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="30"
+                        FontWeight="Bold"
+                        Foreground="#374151"
+                        Text="Centre de Loisirs" />
 
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    FontSize="18"
-                    FontWeight="SemiBold"
-                    Foreground="#6B7280"
-                    Text="Connexion adhérent" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Foreground="#6B7280"
+                        Text="Connexion adhérent" />
 
-                <TextBlock
-                    FontWeight="SemiBold"
-                    Foreground="#374151"
-                    Text="Numéro d'identification" />
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Numéro d'identification" />
 
-                <TextBox x:Name="txtNumero" PlaceholderText="Ex. : AT-2005-001" />
+                    <TextBox x:Name="txtNumero" PlaceholderText="Ex. : AT-2005-001" />
 
-                <TextBlock
-                    FontWeight="SemiBold"
-                    Foreground="#374151"
-                    Text="Mot de passe" />
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        Foreground="#374151"
+                        Text="Mot de passe" />
 
-                <PasswordBox x:Name="txtMotDePasse" />
+                    <PasswordBox x:Name="txtMotDePasse" />
 
-                <TextBlock
-                    x:Name="txtErreur"
-                    Foreground="#DC2626"
-                    TextWrapping="Wrap"
-                    Visibility="Collapsed" />
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Foreground="#DC2626"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed" />
 
-                <Button
-                    Padding="12"
-                    HorizontalAlignment="Stretch"
-                    Background="#7C3AED"
-                    BorderThickness="0"
-                    Click="BtnConnexion_Click"
-                    Content="Se connecter"
-                    Foreground="White" />
+                    <Button
+                        Padding="12"
+                        HorizontalAlignment="Stretch"
+                        Background="#7C3AED"
+                        BorderThickness="0"
+                        Click="BtnConnexion_Click"
+                        Content="Se connecter"
+                        Foreground="White" />
 
-                <Button
-                    Padding="12"
-                    HorizontalAlignment="Stretch"
-                    Background="#E5E7EB"
-                    BorderBrush="#D1D5DB"
-                    Click="BtnRetour_Click"
-                    Content="Retour"
-                    Foreground="#374151" />
+                    <Button
+                        Padding="12"
+                        HorizontalAlignment="Stretch"
+                        Background="#E5E7EB"
+                        BorderBrush="#D1D5DB"
+                        Click="BtnRetour_Click"
+                        Content="Retour"
+                        Foreground="#374151" />
 
-            </StackPanel>
+                </StackPanel>
 
-        </Border>
+            </Border>
 
-    </Grid>
+        </Grid>
+
+    </ScrollViewer>
 
 </Page>

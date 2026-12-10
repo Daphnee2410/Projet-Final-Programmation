@@ -91,6 +91,16 @@
                             Content="Connexion"
                             Foreground="White" />
 
+                        <Button
+                            x:Name="BtnCreerCompte"
+                            Padding="18,10"
+                            HorizontalAlignment="Stretch"
+                            Background="#E9D5FF"
+                            BorderThickness="0"
+                            Click="BtnCreerCompte_Click"
+                            Content="Créer un compte"
+                            Foreground="#6D28D9" />
+
                     </StackPanel>
 
                 </Border>

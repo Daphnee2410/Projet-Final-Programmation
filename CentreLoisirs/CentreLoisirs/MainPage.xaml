@@ -7,7 +7,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Background="#F7F5FF">
+
         <NavigationView
             x:Name="NavView"
             IsBackButtonVisible="Collapsed"
@@ -74,6 +75,12 @@
                     Content="Gestion des administrateurs"
                     Icon="People"
                     Tag="AjoutAdmin" />
+
+                <NavigationViewItem
+                    x:Name="ItemAjoutAdherent"
+                    Content="Ajouter un adhérent"
+                    Icon="AddFriend"
+                    Tag="AjoutAdherent" />
 
             </NavigationView.MenuItems>
 
