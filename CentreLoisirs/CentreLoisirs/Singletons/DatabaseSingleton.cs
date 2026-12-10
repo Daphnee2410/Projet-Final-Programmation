@@ -1006,5 +1006,121 @@ namespace CentreLoisirs.Singletons
             return administrateurs;
         }
 
+
+        // Méthode qui inscrit un adhérent à une séance
+        public async Task inscrireAdherent(int idSeance, string numeroAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+
+            await con.OpenAsync();
+
+            using MySqlTransaction transaction = await con.BeginTransactionAsync();
+
+            try
+            {
+                // Vérifier si l'adhérent est déjà inscrit à une séance de cette activité
+                using MySqlCommand verification = new MySqlCommand();
+
+                verification.Connection = con;
+                verification.Transaction = transaction;
+
+                verification.CommandText = @"
+            SELECT COUNT(*)
+            FROM Inscription i
+            INNER JOIN Seance s
+                ON i.seance_id = s.id
+            INNER JOIN Seance seanceChoisie
+                ON seanceChoisie.id = @idSeance
+            WHERE i.numero_adherent = @numero
+            AND s.nom_activite = seanceChoisie.nom_activite";
+
+                verification.Parameters.AddWithValue("@idSeance", idSeance);
+                verification.Parameters.AddWithValue("@numero", numeroAdherent);
+
+                int dejaInscrit = Convert.ToInt32(
+                    await verification.ExecuteScalarAsync());
+
+                if (dejaInscrit > 0)
+                {
+                    throw new Exception(
+                        "Vous êtes déjà inscrit à une séance de cette activité.");
+                }
+
+                // Ajouter l'inscription
+                using MySqlCommand commande = new MySqlCommand();
+
+                commande.Connection = con;
+                commande.Transaction = transaction;
+
+                commande.CommandText = @"
+            INSERT INTO Inscription (seance_id, numero_adherent)
+            VALUES (@idSeance, @numero)";
+
+                commande.Parameters.AddWithValue("@idSeance", idSeance);
+                commande.Parameters.AddWithValue("@numero", numeroAdherent);
+
+                await commande.ExecuteNonQueryAsync();
+
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
+
+
+        // Méthode qui permet à un adhérent de noter une activité à laquelle il participe
+        public async Task noterActivite(string numeroAdherent, string nomActivite, int note)
+        {
+            if (note < 1 || note > 5)
+                throw new Exception("La note doit être comprise entre 1 et 5.");
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            // Vérifier que l'adhérent est inscrit à une séance de cette activité
+            commande.CommandText = @"
+        SELECT COUNT(*)
+        FROM Inscription i
+        INNER JOIN Seance s
+            ON i.seance_id = s.id
+        WHERE i.numero_adherent = @numero
+        AND s.nom_activite = @nomActivite";
+
+            commande.Parameters.AddWithValue("@numero", numeroAdherent);
+            commande.Parameters.AddWithValue("@nomActivite", nomActivite);
+
+            await con.OpenAsync();
+
+            int inscriptionExiste = Convert.ToInt32(
+                await commande.ExecuteScalarAsync());
+
+            if (inscriptionExiste == 0)
+                throw new Exception(
+                    "Vous devez être inscrit à cette activité pour pouvoir la noter.");
+
+            // Enregistrer la note de l'adhérent
+            commande.Parameters.Clear();
+
+            commande.CommandText = @"
+        UPDATE Inscription i
+        INNER JOIN Seance s
+            ON i.seance_id = s.id
+        SET i.note_du_client = @note
+        WHERE i.numero_adherent = @numero
+        AND s.nom_activite = @nomActivite";
+
+            commande.Parameters.AddWithValue("@note", note);
+            commande.Parameters.AddWithValue("@numero", numeroAdherent);
+            commande.Parameters.AddWithValue("@nomActivite", nomActivite);
+
+            await commande.ExecuteNonQueryAsync();
+        }
+
+
     }
 }
