@@ -104,3 +104,13 @@ HAVING COUNT(*) > 1;
 -- Test 8 : Verification de l'existence des triggers
 
 SHOW TRIGGERS;
+
+-- Test 9 : Verification de la duree des seances
+-- Resultat attendu : aucune ligne.
+
+SELECT id,
+       nom_activite,
+       duree_minutes
+FROM Seance
+WHERE duree_minutes IS NULL
+   OR duree_minutes <= 0;
