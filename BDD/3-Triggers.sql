@@ -1,14 +1,14 @@
 
 /*
-Sujet: Project final (Gestion des activites d'un centre de loisirs)
+Sujet: Projet final (Gestion des activités d'un centre de loisirs)
 Fichier: 3-Triggers.sql
 Date: 11-28-2026
-Étudiantes : Laura Caleno Et Daphnée Lebel
+Étudiantes : Laura Caleno et Daphnée Lebel
 */
 
 DELIMITER $$
 
--- 1. generation automatique du numéro et l'âge
+-- 1. Génération automatique du numéro et de l'âge
 
 DROP TRIGGER IF EXISTS trg_adherent_before_insert$$
 
@@ -27,7 +27,7 @@ BEGIN
     SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.date_naissance, CURDATE());
 
     IF NEW.age < 18 THEN
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45001'
             SET MESSAGE_TEXT = 'Un adherent doit avoir au moins 18 ans.';
     END IF;
 
@@ -68,13 +68,13 @@ BEGIN
     SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.date_naissance, CURDATE());
 
     IF NEW.age < 18 THEN
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45001'
             SET MESSAGE_TEXT = 'Un adherent doit avoir au moins 18 ans.';
     END IF;
 END$$
 
 
--- 3. Verification des inscriptions
+-- 3. Vérification des inscriptions
 
 DROP TRIGGER IF EXISTS trg_inscription_before_insert$$
 
@@ -94,12 +94,12 @@ BEGIN
     FOR UPDATE;
 
     IF v_activite IS NULL THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'La seance selectionnee nexiste pas.';
+        SIGNAL SQLSTATE '45002'
+            SET MESSAGE_TEXT = 'La seance selectionnee n''existe pas.';
     END IF;
 
     IF v_places_occupees >= v_places_max THEN
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45003'
             SET MESSAGE_TEXT = 'Il ne reste plus de places disponibles.';
     END IF;
 
@@ -110,13 +110,14 @@ BEGIN
       AND s.nom_activite = v_activite;
 
     IF v_nombre > 0 THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'L adherent est deja inscrit a cette activite.';
+        SIGNAL SQLSTATE '45004'
+            SET MESSAGE_TEXT = 'L''adherent est deja inscrit a cette activite.';
     END IF;
 END$$
 
 
--- 4. Disminution des places après une inscription
+-- 4. Augmentation du nombre de places occupées
+-- après une inscription
 
 DROP TRIGGER IF EXISTS trg_inscription_after_insert$$
 
@@ -130,7 +131,7 @@ BEGIN
 END$$
 
 
--- 5. Liberation d'une place après une annulation
+-- 5. Libération d'une place après une annulation
 
 DROP TRIGGER IF EXISTS trg_inscription_after_delete$$
 
