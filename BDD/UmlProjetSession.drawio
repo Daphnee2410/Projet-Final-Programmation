@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="ChatGPT">
   <diagram id="centreloisirs-final" name="UML et schema relationnel">
-    <mxGraphModel dx="2438" dy="1340" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+    <mxGraphModel dx="2588" dy="1345" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -16,7 +16,7 @@
         <mxCell id="activity_f0" parent="activity" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="&lt;u&gt;nom&lt;/u&gt; (PK)" vertex="1">
           <mxGeometry height="30" width="240" y="34" as="geometry" />
         </mxCell>
-        <mxCell id="activity_f1" parent="activity" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="image_url" vertex="1">
+        <mxCell id="activity_f1" parent="activity" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="url_image" vertex="1">
           <mxGeometry height="30" width="240" y="64" as="geometry" />
         </mxCell>
         <mxCell id="activity_f2" parent="activity" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="cout_org" vertex="1">
@@ -53,7 +53,7 @@
           <mxGeometry height="30" width="250" y="214" as="geometry" />
         </mxCell>
         <mxCell id="member" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=1;fillColor=#f5f7fa;swimlaneFillColor=#ffffff;strokeColor=#64748b;fontStyle=1;fontSize=15;align=center;" value="Adherent" vertex="1">
-          <mxGeometry height="244" width="240" x="390" y="337" as="geometry" />
+          <mxGeometry height="274" width="240" x="390" y="337" as="geometry" />
         </mxCell>
         <mxCell id="member_f0" parent="member" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="&lt;u&gt;numero_id&lt;/u&gt; (PK)" vertex="1">
           <mxGeometry height="30" width="240" y="34" as="geometry" />
@@ -75,6 +75,9 @@
         </mxCell>
         <mxCell id="member_f6" parent="member" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="mdp" vertex="1">
           <mxGeometry height="30" width="240" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="member_f7" parent="member" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontSize=13;" value="role" vertex="1">
+          <mxGeometry height="30" width="240" y="244" as="geometry" />
         </mxCell>
         <mxCell id="registration" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=1;fillColor=#f5f7fa;swimlaneFillColor=#ffffff;strokeColor=#64748b;fontStyle=1;fontSize=15;align=center;" value="Inscription" vertex="1">
           <mxGeometry height="154" width="250" x="898" y="380" as="geometry" />
@@ -175,10 +178,10 @@
         <mxCell id="schema_row_0" parent="M6qWxy0BsnQfE3eVjomZ-2" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;strokeColor=none;fillColor=none;fontSize=14;fontColor=#1e293b;" value="&lt;b&gt;TypeActivite&lt;/b&gt;: (&lt;u&gt;nom_type&lt;/u&gt;)" vertex="1">
           <mxGeometry height="64" width="510" x="25" y="97" as="geometry" />
         </mxCell>
-        <mxCell id="schema_row_1" parent="M6qWxy0BsnQfE3eVjomZ-2" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;strokeColor=none;fillColor=none;fontSize=14;fontColor=#1e293b;" value="&lt;b&gt;Adherent&lt;/b&gt;: (&lt;u&gt;numero_id&lt;/u&gt;, nom, prenom, adresse, date_naissance, age, mdp)" vertex="1">
+        <mxCell id="schema_row_1" parent="M6qWxy0BsnQfE3eVjomZ-2" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;strokeColor=none;fillColor=none;fontSize=14;fontColor=#1e293b;" value="&lt;b&gt;Adherent&lt;/b&gt;: (&lt;u&gt;numero_id&lt;/u&gt;, nom, prenom, adresse, date_naissance, age, mdp, role)" vertex="1">
           <mxGeometry height="75" width="510" x="25" y="157" as="geometry" />
         </mxCell>
-        <mxCell id="schema_row_2" parent="M6qWxy0BsnQfE3eVjomZ-2" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;strokeColor=none;fillColor=none;fontSize=14;fontColor=#1e293b;" value="&lt;b&gt;Activite&lt;/b&gt;: (&lt;u&gt;nom&lt;/u&gt;, image_url, cout_org, prix_vente, &lt;b&gt;#nom_type&lt;/b&gt;)" vertex="1">
+        <mxCell id="schema_row_2" parent="M6qWxy0BsnQfE3eVjomZ-2" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;strokeColor=none;fillColor=none;fontSize=14;fontColor=#1e293b;" value="&lt;b&gt;Activite&lt;/b&gt;: (&lt;u&gt;nom&lt;/u&gt;, url_image, cout_org, prix_vente, &lt;b&gt;#nom_type&lt;/b&gt;)" vertex="1">
           <mxGeometry height="64" width="510" x="25" y="223" as="geometry" />
         </mxCell>
         <mxCell id="schema_row_3" parent="M6qWxy0BsnQfE3eVjomZ-2" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;strokeColor=none;fillColor=none;fontSize=14;fontColor=#1e293b;" value="&lt;b&gt;Seance&lt;/b&gt;: (&lt;u&gt;id&lt;/u&gt;, date, heure, duree_minutes, nb_place_max, nb_place_occupe, &lt;b&gt;#nom_activite&lt;/b&gt;)" vertex="1">
