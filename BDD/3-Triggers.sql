@@ -8,6 +8,7 @@ Date: 11-28-2026
 
 DELIMITER $$
 
+
 -- 1. Génération automatique du numéro et de l'âge
 
 DROP TRIGGER IF EXISTS trg_adherent_before_insert$$
@@ -144,6 +145,24 @@ BEGIN
     WHERE id = OLD.seance_id;
 END$$
 
+
+-- 6. Vérification de la durée minimale d'une séance
+
+DROP TRIGGER IF EXISTS trg_seance_duree_minutes$$
+
+CREATE TRIGGER trg_seance_duree_minutes
+BEFORE INSERT ON Seance
+FOR EACH ROW
+BEGIN
+    IF NEW.duree_minutes IS NULL OR NEW.duree_minutes <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'La duree de la seance doit etre positive.';
+    END IF;
+END$$
+
+
 DELIMITER ;
+
+-- Vérification des déclencheurs créés
 
 SHOW TRIGGERS;
