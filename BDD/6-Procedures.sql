@@ -1,15 +1,14 @@
 
 /*
-Sujet: Project final (Gestion des activites d'un centre de loisirs)
+Sujet: Projet final (Gestion des activités d'un centre de loisirs)
 Fichier: 6-Procedures.sql
 Date: 11-30-2026
-Étudiantes : Laura Caleno Et Daphnée Lebel
+Étudiantes : Laura Caleno et Daphnée Lebel
 */
 
+DELIMITER $$
 
 -- 1. Ajouter un adherent
-
-DELIMITER $$
 
 DROP PROCEDURE IF EXISTS sp_AjouterAdherent$$
 
@@ -29,11 +28,12 @@ BEGIN
         OR p_mdp IS NULL OR TRIM(p_mdp) = '' THEN
 
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Tous les champs de l adherent sont obligatoires.';
+            SET MESSAGE_TEXT = 'Tous les champs de l''adherent sont obligatoires.';
 
     END IF;
 
     -- L'identifiant et l'age sont generes par le trigger.
+
     INSERT INTO Adherent (
         numero_id,
         nom,
@@ -87,7 +87,7 @@ BEGIN
         WHERE numero_id = p_numero_id
     ) THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45005'
             SET MESSAGE_TEXT = 'Adherent introuvable.';
 
     END IF;
@@ -98,7 +98,7 @@ BEGIN
         OR p_date_naissance IS NULL THEN
 
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Les informations de l adherent sont invalides.';
+            SET MESSAGE_TEXT = 'Les informations de l''adherent sont invalides.';
 
     END IF;
 
@@ -109,7 +109,7 @@ BEGIN
         date_naissance = p_date_naissance
     WHERE numero_id = p_numero_id;
 
-    -- Le trigger BEFORE UPDATE recalcule l'age automatiquement
+    -- Le trigger BEFORE UPDATE recalcule l'age automatiquement.
 
     SELECT *
     FROM Adherent
@@ -133,19 +133,19 @@ BEGIN
         WHERE numero_id = p_numero_id
     ) THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45005'
             SET MESSAGE_TEXT = 'Impossible de supprimer : adherent introuvable.';
 
     END IF;
 
-    -- Supprimer les inscriptions une par une
-    -- Le trigger AFTER DELETE liberera les places
+    -- Supprimer les inscriptions de l'adherent.
+    -- Le trigger AFTER DELETE liberera les places.
 
     DELETE
     FROM Inscription
     WHERE numero_adherent = p_numero_id;
 
-    -- Supprimer ensuite l'adherent
+    -- Supprimer ensuite l'adherent.
 
     DELETE
     FROM Adherent
@@ -175,7 +175,7 @@ BEGIN
         WHERE numero_id = p_numero_id
     ) THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45005'
             SET MESSAGE_TEXT = 'Adherent introuvable.';
 
     END IF;
@@ -188,7 +188,7 @@ BEGIN
         WHERE id = p_id_seance
     ) THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45002'
             SET MESSAGE_TEXT = 'Seance introuvable.';
 
     END IF;
@@ -197,7 +197,7 @@ BEGIN
 
     IF p_note IS NOT NULL AND (p_note < 1 OR p_note > 5) THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45006'
             SET MESSAGE_TEXT = 'La note doit etre comprise entre 1 et 5.';
 
     END IF;
@@ -216,7 +216,8 @@ BEGIN
         p_note
     );
 
-    -- Le trigger AFTER INSERT diminue les places disponibles
+    -- Le trigger AFTER INSERT augmente le nombre
+    -- de places occupees.
 
     SELECT 'Inscription effectuee avec succes.' AS resultat;
 
@@ -244,12 +245,12 @@ BEGIN
         WHERE nom = p_nom_activite
     ) THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45007'
             SET MESSAGE_TEXT = 'Activite introuvable.';
 
     END IF;
 
-    -- Verifier les dates.
+    -- Verifier la date, l'heure et la duree.
 
     IF p_date IS NULL
         OR p_heure IS NULL
@@ -257,7 +258,7 @@ BEGIN
         OR p_duree_minutes <= 0 THEN
 
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Les dates de la seance sont invalides.';
+            SET MESSAGE_TEXT = 'La date, l''heure ou la duree de la seance est invalide.';
 
     END IF;
 
@@ -265,12 +266,13 @@ BEGIN
 
     IF p_places_max IS NULL OR p_places_max <= 0 THEN
 
-        SIGNAL SQLSTATE '45000'
+        SIGNAL SQLSTATE '45008'
             SET MESSAGE_TEXT = 'Le nombre de places doit etre positif.';
 
     END IF;
 
-    -- Creer la seance (Au depart, toutes les places sont disponibles)
+    -- Creer la seance.
+    -- Au depart, toutes les places sont disponibles.
 
     INSERT INTO Seance (
         date,
@@ -295,5 +297,6 @@ BEGIN
 
 END$$
 
-
 DELIMITER ;
+
+SHOW PROCEDURE STATUS WHERE Db = DATABASE();
